@@ -1,0 +1,51 @@
+{
+  "id": "bank-alert",
+  "order": 2,
+  "title": "The bank alert",
+  "device": "phone",
+  "channel": "SMS",
+  "time": "8:17 am",
+  "message": "A transfer of $2,500 to an unknown account has been initiated. If this was not you, verify now: [link]",
+  "genuine": false,
+  "reach": 4,
+  "hint": "Does your bank ever send clickable links in a text? Where is the number on the back of your card?",
+  "flags": [
+    "Unexpected",
+    "Urgency",
+    "Asks for information",
+    "Link you don’t know",
+    "Frightening"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Tap the link quickly to stop the transfer.",
+      "outcome": "risky",
+      "loss": 2500,
+      "feedback": "The page looks like your bank. You type your login and the code that arrives. The $2,500 really does leave."
+    },
+    {
+      "id": "b",
+      "label": "Open my bank’s app and look at my transactions. If worried, call the number on the back of my card.",
+      "outcome": "safe",
+      "feedback": "No such transfer exists. The panic was the whole trick."
+    },
+    {
+      "id": "c",
+      "label": "Call the phone number in the message.",
+      "outcome": "risky",
+      "loss": 1200,
+      "feedback": "The number goes to the scammer, who walks you through “securing” your account."
+    },
+    {
+      "id": "d",
+      "label": "Put the phone down for a minute, then do what B says.",
+      "outcome": "safe",
+      "feedback": "Pausing first is the best habit of all. The deadline was never yours."
+    }
+  ],
+  "analysis": "Phishing. Banks in Singapore do not send clickable links by SMS. The message is built to make you panic and click before you think.",
+  "safeAction": "Do not click. Open your bank’s official app, check your transactions, and call the number on the back of your card.",
+  "from": "BANK-ALERT",
+  "chapter": "practice-lab-scam-or-safe"
+}

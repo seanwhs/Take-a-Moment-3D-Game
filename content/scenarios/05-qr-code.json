@@ -1,0 +1,48 @@
+{
+  "id": "qr-code",
+  "order": 5,
+  "title": "The QR code",
+  "device": "phone",
+  "channel": "QR sticker",
+  "time": "4:50 pm",
+  "message": "Scan to pay. (The sticker looks slightly newer than the meter.)",
+  "genuine": false,
+  "reach": 3,
+  "hint": "Could someone have stuck a new code over the real one? Is there another way to pay?",
+  "flags": [
+    "Somewhat unexpected",
+    "Asks for payment",
+    "QR code"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Scan it and pay. I’m in a hurry.",
+      "outcome": "risky",
+      "loss": 120,
+      "feedback": "The page is a fake payment form. You enter your card and the scammer charges S$120."
+    },
+    {
+      "id": "b",
+      "label": "Use the official parking app instead.",
+      "outcome": "safe",
+      "feedback": "The app works perfectly. No QR code needed."
+    },
+    {
+      "id": "c",
+      "label": "Scan it, but read the web address before I touch anything else.",
+      "outcome": "ok",
+      "feedback": "A good habit. Here the address is a look-alike, so you close it. Better still, skip the sticker."
+    },
+    {
+      "id": "d",
+      "label": "Peel the sticker and look underneath.",
+      "outcome": "ok",
+      "feedback": "Smart to check for tampering. Report the sticker to the carpark operator."
+    }
+  ],
+  "analysis": "QR phishing. Scammers place fake QR codes over genuine ones. The printed context can look legitimate while the code leads somewhere else.",
+  "safeAction": "Check whether the code looks tampered with. Use the official parking app. If you must scan, inspect the address before entering any payment details.",
+  "from": "Sticker on a parking meter",
+  "chapter": "practice-lab-scam-or-safe"
+}

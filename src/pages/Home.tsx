@@ -1,0 +1,104 @@
+import { Link } from 'react-router'
+import { ArrowRight, ListChecks } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { ItemCard } from '@/components/ItemCard'
+import { KIND_ICONS } from '@/components/Cover'
+import { RuleBands } from '@/components/RuleBands'
+import { Helplines } from '@/components/Helplines'
+import { KIND_META, countByKind, items, kindsPresent, startHere, itemPath } from '@/lib/library'
+import { useTitle } from '@/lib/useTitle'
+
+export default function Home() {
+  useTitle()
+  const picks = startHere(3)
+  const firstVideo = items.find((i) => i.kind === 'video')
+  const primary = firstVideo ?? picks[0]
+
+  return (
+    <>
+      <section className="mx-auto max-w-6xl px-4 pt-10 pb-4 sm:px-6 sm:pt-16">
+        <h1 className="font-display max-w-4xl text-4xl leading-[1.08] font-black tracking-tight sm:text-6xl">
+          Scams work by rushing you. You are allowed to take a moment.
+        </h1>
+        <p className="mt-5 max-w-2xl text-xl leading-relaxed">
+          Guides, comics, videos and stories that show how scams work, and what to do when one reaches you. Free to read, share and print.
+        </p>
+        <div className="mt-7 flex flex-wrap gap-3">
+          {primary && (
+            <Button asChild size="lg"><Link to={itemPath(primary)}>{primary.kind === 'video' ? 'Watch the 5-minute video' : `Start with “${primary.title}”`} <ArrowRight /></Link></Button>
+          )}
+          <Button asChild size="lg" variant="outline"><Link to="/check"><ListChecks /> Check a message</Link></Button>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6" aria-labelledby="rule-h">
+        <h2 id="rule-h" className="sr-only">The rule to remember</h2>
+        <RuleBands />
+      </section>
+
+      {picks.length > 0 && (
+        <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="start-h">
+          <h2 id="start-h" className="font-display text-3xl font-extrabold">Start here</h2>
+          <p className="text-muted-foreground mt-1 text-lg">Three good ways in. Pick whichever feels easiest.</p>
+          <div className="mt-6 grid gap-6 grid-cols-[repeat(auto-fill,minmax(17rem,1fr))]">
+            {picks.map((i, n) => <ItemCard key={i.id} item={i} eager={n === 0} />)}
+          </div>
+        </section>
+      )}
+
+      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+        <div className="bg-primary text-primary-foreground grid gap-6 rounded-2xl p-7 sm:p-10 md:grid-cols-[1.4fr_1fr] md:items-center">
+          <div className="space-y-3">
+            <h2 className="font-display text-3xl font-extrabold">Got a message you are not sure about?</h2>
+            <p className="text-lg opacity-90">
+              Answer five yes-or-no questions. You will know in a minute whether to stop and verify. Nothing you click is saved or sent anywhere.
+            </p>
+          </div>
+          <div className="md:justify-self-end">
+            <Button asChild size="lg" className="bg-pause text-primary hover:bg-pause/90"><Link to="/check">Check a message <ArrowRight /></Link></Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+        <div className="bg-card grid gap-6 rounded-2xl border-2 p-7 sm:p-10 md:grid-cols-[1.4fr_1fr] md:items-center">
+          <div className="space-y-3">
+            <h2 className="font-display text-3xl font-extrabold">Practise in The Pause Room</h2>
+            <p className="text-lg">A small 3D game. A message arrives and you decide what to do. The money is pretend, so mistakes cost nothing and teach a lot.</p>
+          </div>
+          <div className="md:justify-self-end"><Button asChild size="lg"><Link to="/play">Play the game <ArrowRight /></Link></Button></div>
+        </div>
+      </section>
+
+      {kindsPresent.length > 0 && (
+        <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="browse-h">
+          <h2 id="browse-h" className="font-display text-3xl font-extrabold">Browse everything</h2>
+          <ul className="mt-6 grid gap-4 grid-cols-[repeat(auto-fill,minmax(19rem,1fr))]">
+            {kindsPresent.map((k) => {
+              const Icon = KIND_ICONS[k]
+              const n = countByKind(k)
+              return (
+                <li key={k}>
+                  <Link to={`/library?kind=${KIND_META[k].param}`} className="bg-card hover:border-primary flex h-full items-start gap-4 rounded-xl border-2 p-5 no-underline">
+                    <span className="bg-secondary grid size-14 shrink-0 place-items-center rounded-lg"><Icon className="size-7" /></span>
+                    <span>
+                      <span className="font-display block text-xl font-bold">{KIND_META[k].plural} <span className="text-muted-foreground text-base font-medium">({n})</span></span>
+                      <span className="text-muted-foreground block">{KIND_META[k].blurb}</span>
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      )}
+
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="help-h">
+        <h2 id="help-h" className="font-display text-3xl font-extrabold">If it has already happened</h2>
+        <p className="text-muted-foreground mt-1 mb-6 max-w-2xl text-lg">Speed matters more than shame. Call your bank first, then these numbers.</p>
+        <Helplines />
+        <p className="mt-5"><Link to="/help" className="text-link font-bold">What to do in the first hour <ArrowRight className="inline size-4" /></Link></p>
+      </section>
+    </>
+  )
+}

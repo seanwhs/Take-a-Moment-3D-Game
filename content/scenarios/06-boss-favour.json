@@ -1,0 +1,51 @@
+{
+  "id": "boss-favour",
+  "order": 6,
+  "title": "The boss who needs a favour",
+  "device": "phone",
+  "channel": "WhatsApp",
+  "time": "3:15 pm",
+  "message": "In a meeting, can’t talk. Need you to buy S$800 in vouchers for client gifts and send me the codes ASAP. I’ll reimburse you Monday.",
+  "genuine": false,
+  "reach": 5,
+  "hint": "Why vouchers? Why WhatsApp? How would you reach your director the usual way?",
+  "flags": [
+    "Unexpected",
+    "Authority",
+    "Urgency",
+    "Asks for payment",
+    "Unusual channel"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Buy the vouchers. It’s my director.",
+      "outcome": "risky",
+      "loss": 800,
+      "feedback": "The account was cloned. Voucher codes are untraceable cash. The S$800 is gone."
+    },
+    {
+      "id": "b",
+      "label": "Message my director on the official work channel: “Did you just WhatsApp me about vouchers?”",
+      "outcome": "safe",
+      "feedback": "Your director replies, baffled. You have saved S$800, and told IT too."
+    },
+    {
+      "id": "c",
+      "label": "Reply asking which brand of voucher.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "You are now in a conversation with a scammer, who gets more convincing with every reply."
+    },
+    {
+      "id": "d",
+      "label": "Phone the director’s office number.",
+      "outcome": "safe",
+      "feedback": "Sixty seconds of awkwardness is cheaper than S$800."
+    }
+  ],
+  "analysis": "Authority plus urgency plus an untraceable payment is the business-email-compromise pattern in miniature. The account may be cloned or hijacked.",
+  "safeAction": "Do not buy. Call the director on the office number or the official work channel. Report the account to IT.",
+  "from": "“Director” (photo looks right)",
+  "chapter": "practice-lab-scam-or-safe"
+}

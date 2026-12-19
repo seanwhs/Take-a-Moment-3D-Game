@@ -1,0 +1,51 @@
+{
+  "id": "anxious-buyer",
+  "order": 7,
+  "title": "The anxious buyer",
+  "device": "laptop",
+  "channel": "Marketplace chat",
+  "time": "7:40 pm",
+  "message": "I’ll take the sofa at full price! My courier will collect. I’ve transferred the payment plus extra for the courier through the platform’s link below. Just click and refund the difference to my PayNow.",
+  "genuine": false,
+  "reach": 4,
+  "hint": "Has any money actually arrived in your bank account? Who sent the link?",
+  "flags": [
+    "Unexpected",
+    "Too good (overpayment)",
+    "Asks for a refund",
+    "Link you don’t know",
+    "Pressure"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Click the link, then refund the extra by PayNow.",
+      "outcome": "risky",
+      "loss": 1300,
+      "feedback": "There was never a payment. The “refund” is your real money going to the scammer."
+    },
+    {
+      "id": "b",
+      "label": "Check my bank app. If no money has arrived, nothing is refunded.",
+      "outcome": "safe",
+      "feedback": "Your account shows nothing. A screenshot is not a payment."
+    },
+    {
+      "id": "c",
+      "label": "Insist on using the platform’s own payment and chat only.",
+      "outcome": "safe",
+      "feedback": "The “buyer” vanishes the moment you refuse to leave the platform."
+    },
+    {
+      "id": "d",
+      "label": "Refund half, just in case.",
+      "outcome": "risky",
+      "loss": 650,
+      "feedback": "Half of a fake overpayment is still real money lost."
+    }
+  ],
+  "analysis": "An overpayment scam. There is no payment, the “platform link” is a phishing page, and the refund sends your real money to the scammer.",
+  "safeAction": "Refuse anything outside the platform’s payment flow. Never refund an overpayment that has not appeared in your real account.",
+  "from": "Buyer",
+  "chapter": "practice-lab-scam-or-safe"
+}

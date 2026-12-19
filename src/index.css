@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant high-contrast (&:where([data-contrast="high"], [data-contrast="high"] *));
+
+/* ───────── Design tokens ─────────
+   Ink navy for text, a cool paper background, and a traffic-light trio
+   (stop / pause / go) that carries the central rule: Don't give. Don't click. Verify. */
+:root {
+  --radius: 0.875rem;
+
+  --background: #f3f6f8;
+  --foreground: #12263a;
+  --card: #ffffff;
+  --card-foreground: #12263a;
+  --popover: #ffffff;
+  --popover-foreground: #12263a;
+  --primary: #12263a;
+  --primary-foreground: #ffffff;
+  --secondary: #e1e9ef;
+  --secondary-foreground: #12263a;
+  --muted: #e8eef2;
+  --muted-foreground: #425466;
+  --accent: #d9e5ee;
+  --accent-foreground: #12263a;
+  --destructive: #b42318;
+  --border: #b6c4d0;
+  --input: #6d8396;
+  --ring: #1d5fa8;
+  --link: #14509a;
+
+  --stop: #b42318;
+  --stop-soft: #fce9e6;
+  --pause: #f5b82e;
+  --pause-soft: #fff3d1;
+  --go: #13734a;
+  --go-soft: #e1f3ea;
+}
+
+[data-contrast="high"] {
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --primary: #000000;
+  --secondary: #ffffff;
+  --secondary-foreground: #000000;
+  --muted: #f0f0f0;
+  --muted-foreground: #1a1a1a;
+  --accent: #e6e6e6;
+  --border: #000000;
+  --input: #000000;
+  --ring: #0033cc;
+  --link: #0033cc;
+  --stop: #9b1c12;
+  --go: #0b5d38;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-link: var(--link);
+  --color-stop: var(--stop);
+  --color-stop-soft: var(--stop-soft);
+  --color-pause: var(--pause);
+  --color-pause-soft: var(--pause-soft);
+  --color-go: var(--go);
+  --color-go-soft: var(--go-soft);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+
+  --font-sans: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Literata Variable", Georgia, "Times New Roman", serif;
+}
+
+/* ───────── Base ───────── */
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    font-size: 18px;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  html[data-text-size="large"] { font-size: 21px; }
+  html[data-text-size="xlarge"] { font-size: 25px; }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    line-height: 1.6;
+    min-height: 100dvh;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  [data-contrast="high"] :focus-visible { outline-width: 4px; }
+
+  a { text-underline-offset: 0.2em; }
+  button, [role="button"], a { -webkit-tap-highlight-color: transparent; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+[data-contrast="high"] .border { border-width: 2px; }
+
+/* ───────── Reader (converted books, stories and documents) ───────── */
+.reader {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  max-width: 40rem;
+  overflow-wrap: break-word;
+}
+.reader > * + * { margin-top: 1.1em; }
+.reader h2 {
+  font-size: 1.65rem; line-height: 1.25; font-weight: 700;
+  margin-top: 2.4em; padding-top: 0.2em;
+}
+.reader h3 { font-size: 1.3rem; line-height: 1.3; font-weight: 700; margin-top: 1.9em; }
+.reader h2 strong, .reader h3 strong { font-weight: inherit; }
+.reader p strong { font-weight: 700; }
+.reader a { color: var(--link); text-decoration: underline; }
+.reader ul, .reader ol { padding-left: 1.4em; }
+.reader ul { list-style: disc; }
+.reader ol { list-style: decimal; }
+.reader li { margin-top: 0.45em; padding-left: 0.2em; }
+.reader li::marker { color: var(--muted-foreground); }
+.reader hr { border: 0; border-top: 2px solid var(--border); margin: 2.4em 0; }
+.reader blockquote {
+  border-left: 5px solid var(--pause);
+  padding: 0.2em 0 0.2em 1.1em; font-style: italic;
+}
+.reader img {
+  display: block; max-width: 100%; height: auto; border-radius: var(--radius-lg);
+  border: 1px solid var(--border); margin-inline: auto;
+}
+.reader p:has(> img:only-child) { margin-top: 1.6em; margin-bottom: 1.6em; }
+
+.reader .table-scroll {
+  overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--card); max-width: 100%;
+}
+.reader table { width: 100%; border-collapse: collapse; font-family: var(--font-sans); font-size: 0.95rem; line-height: 1.5; min-width: 30rem; }
+.reader th, .reader td { padding: 0.7em 0.9em; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+.reader th { background: var(--muted); font-weight: 700; }
+.reader tr:last-child td { border-bottom: 0; }
+.reader td p + p { margin-top: 0.5em; }
+
+/* Callout boxes. Each kind has a colour *and* a visible label, so colour is never the only cue. */
+.reader .callout {
+  font-family: var(--font-sans); font-size: 1rem; line-height: 1.6;
+  border: 1px solid var(--border); border-left-width: 8px; border-radius: var(--radius-lg);
+  padding: 1em 1.2em; background: var(--card);
+}
+.reader .callout > * + * { margin-top: 0.6em; }
+.reader .callout-label { font-weight: 800; font-size: 0.9rem; letter-spacing: 0.01em; }
+.reader .callout-takeaway { border-left-color: var(--foreground); background: var(--secondary); }
+.reader .callout-tip { border-left-color: var(--go); background: var(--go-soft); }
+.reader .callout-warning { border-left-color: var(--stop); background: var(--stop-soft); }
+.reader .callout-example { border-left-color: var(--pause); background: var(--pause-soft); }
+.reader .callout-plain { background: var(--muted); }
+[data-contrast="high"] .reader .callout { background: #fff; border-color: #000; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+  .reader { max-width: none; font-size: 12pt; }
+}

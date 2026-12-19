@@ -1,0 +1,51 @@
+{
+  "id": "relative",
+  "order": 3,
+  "title": "The relative",
+  "device": "phone",
+  "channel": "WhatsApp",
+  "time": "2:05 pm",
+  "message": "Hi Mum, this is my new number. I dropped my phone. I need $1,000 urgently for a medical bill. Please don’t tell Dad.",
+  "genuine": false,
+  "reach": 5,
+  "hint": "Why would a real child ask you to keep it secret? How could you check it is really them?",
+  "flags": [
+    "Unexpected",
+    "Urgency",
+    "Asks for money",
+    "Secrecy",
+    "Pressure"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Send the $1,000. My child needs help.",
+      "outcome": "risky",
+      "loss": 1000,
+      "feedback": "Your child was at work, perfectly fine. The money is gone within minutes."
+    },
+    {
+      "id": "b",
+      "label": "Call my child’s old number, and another family member.",
+      "outcome": "safe",
+      "feedback": "Your child answers, puzzled and safe. You have just beaten the scam."
+    },
+    {
+      "id": "c",
+      "label": "Ask the sender: “What is the name of our first pet?”",
+      "outcome": "safe",
+      "feedback": "Good thinking. A real child can answer, and a scammer cannot. Still, a call to the old number is the strongest check."
+    },
+    {
+      "id": "d",
+      "label": "Send $200 first, to be safe.",
+      "outcome": "risky",
+      "loss": 200,
+      "feedback": "A small payment proves you will pay. The next message asks for more."
+    }
+  ],
+  "analysis": "A fake-relative scam. The “new number” and the request for secrecy are classic red flags. Scammers can pick up names from social media.",
+  "safeAction": "Do not send money. Call your child’s old number, call another family member, and verify through a channel you choose.",
+  "from": "Unknown number",
+  "chapter": "practice-lab-scam-or-safe"
+}

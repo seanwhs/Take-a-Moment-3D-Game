@@ -1,0 +1,51 @@
+{
+  "id": "government-call",
+  "order": 4,
+  "title": "The government call",
+  "device": "landline",
+  "channel": "Phone call",
+  "time": "11:30 am",
+  "message": "You are linked to a money laundering investigation. To protect your assets, transfer them to a safe account. Do not tell anyone.",
+  "genuine": false,
+  "reach": 5,
+  "hint": "Would an agency ever tell you to move your money, or to keep a secret?",
+  "flags": [
+    "Unexpected",
+    "Urgency",
+    "Authority",
+    "Secrecy",
+    "Frightening"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Do as the officer says. Better safe than sorry.",
+      "outcome": "risky",
+      "loss": 8000,
+      "feedback": "The “safe account” belongs to the scammer. Your savings are moved in three transfers."
+    },
+    {
+      "id": "b",
+      "label": "Hang up. Call ScamShield 1799, and call the agency on a number I find myself.",
+      "outcome": "safe",
+      "feedback": "1799 confirms it: this is a known scam. You hung up on a criminal."
+    },
+    {
+      "id": "c",
+      "label": "Ask the caller to prove who they are, and stay on the line.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "They send a convincing “ID”. The longer you stay on the line, the more control they have. Hang up instead."
+    },
+    {
+      "id": "d",
+      "label": "Say “I will check” and hang up.",
+      "outcome": "safe",
+      "feedback": "Those three words are all you need. You are allowed to take a moment."
+    }
+  ],
+  "analysis": "Government-official impersonation. Officials never ask you to transfer money to protect it, never ask for secrecy, and never ask for banking details over the phone.",
+  "safeAction": "Hang up. Call the ScamShield Helpline on 1799. Call the agency using a number you find independently. Do not transfer money.",
+  "from": "Shows as a government agency",
+  "chapter": "practice-lab-scam-or-safe"
+}

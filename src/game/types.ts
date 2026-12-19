@@ -1,0 +1,39 @@
+export type Device = 'phone' | 'landline' | 'laptop'
+export type Outcome = 'safe' | 'ok' | 'risky'
+
+export interface Choice {
+  id: string
+  label: string
+  outcome: Outcome
+  loss?: number
+  feedback: string
+}
+
+export interface Scenario {
+  id: string
+  order: number
+  title: string
+  device: Device
+  channel: string
+  from: string
+  time: string
+  message: string
+  genuine: boolean
+  /** How far the scam gets if the player fails: 1 Hook … 5 Cash out. */
+  reach: number
+  hint: string
+  flags: string[]
+  choices: Choice[]
+  analysis: string
+  safeAction: string
+  chapter?: string
+}
+
+export interface Result {
+  choiceId: string
+  outcome: Outcome
+  loss: number
+}
+
+export const STAGES = ['Hook', 'Pressure', 'Doorway', 'Harvest', 'Cash out'] as const
+export const START_SAVINGS = 10000

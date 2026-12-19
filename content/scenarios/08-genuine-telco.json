@@ -1,0 +1,44 @@
+{
+  "id": "genuine-telco",
+  "order": 8,
+  "title": "The almost-safe message",
+  "device": "phone",
+  "channel": "SMS",
+  "time": "9:00 am",
+  "message": "Your monthly data usage is at 80%. View usage in the MyTelco app.",
+  "genuine": true,
+  "reach": 0,
+  "hint": "Count the flags. Is there a link? A deadline? A request? Not every message is a scam.",
+  "flags": [],
+  "choices": [
+    {
+      "id": "a",
+      "label": "No flags: it is probably genuine. If I want details I’ll open the app myself.",
+      "outcome": "safe",
+      "feedback": "Exactly. Zero flags, no action demanded, no link supplied. Saying “safe” with reasons is a real skill."
+    },
+    {
+      "id": "b",
+      "label": "It’s a scam! Block the sender and report it.",
+      "outcome": "ok",
+      "feedback": "Harmless, but not every message is a scam. Careful does not have to mean afraid."
+    },
+    {
+      "id": "c",
+      "label": "Reply with my NRIC to confirm my account.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "Even a genuine message never needs your NRIC by text. Never give details because a message asked."
+    },
+    {
+      "id": "d",
+      "label": "Open the MyTelco app, not the message.",
+      "outcome": "safe",
+      "feedback": "“I use the app, not the message” costs nothing and works whether the message is real or fake."
+    }
+  ],
+  "analysis": "Likely genuine. It has no link, no urgency, no request, and it matches a service you use. Learning to say “safe” with reasons matters as much as spotting danger.",
+  "safeAction": "If you want the information, open the telco’s app yourself. That habit works whether the message is real or fake.",
+  "from": "Your telco (registered sender)",
+  "chapter": "practice-lab-scam-or-safe"
+}

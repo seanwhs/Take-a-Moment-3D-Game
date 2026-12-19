@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-text-size="normal">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#12263a" />
+    <title>Take a Moment: scam safety for everyone</title>
+    <meta
+      name="description"
+      content="Plain-English guides, comics, videos and stories that help you spot a scam, stop, and verify. Free to read and print."
+    />
+    <script>
+      // Apply saved reading preferences before first paint to avoid a flash.
+      try {
+        var p = JSON.parse(localStorage.getItem('tam:prefs') || '{}')
+        if (p.textSize) document.documentElement.dataset.textSize = p.textSize
+        if (p.contrast) document.documentElement.dataset.contrast = p.contrast
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

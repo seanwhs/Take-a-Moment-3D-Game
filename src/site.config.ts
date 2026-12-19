@@ -1,0 +1,22 @@
+/**
+ * Edit this file to change the site's wording, author credit and help numbers.
+ * Everything else (books, comics, videos, stories, documents) comes from /content.
+ */
+export const siteConfig = {
+  name: 'Take a Moment',
+  tagline: 'Scam safety for everyone',
+  author: 'Sean Wong',
+  // The central rule shown on the home page. Order = Stop, Pause, Go.
+  rule: [
+    { word: 'Don’t give.', detail: 'Never hand over a code, password or money because a message asked you to.' },
+    { word: 'Don’t click.', detail: 'Leave the link, the phone number and the attachment alone.' },
+    { word: 'Verify.', detail: 'Check through a door you chose yourself: your bank’s app, or the number on your card.' },
+  ],
+  // Help numbers (Singapore). Confirm on the official sites before each release.
+  helplines: [
+    { name: 'ScamShield Helpline', number: '1799', tel: '1799', note: 'Open 24 hours. Ask if a message or call is a known scam.', site: 'https://www.scamshield.gov.sg' },
+    { name: 'Police Hotline', number: '1800-255-0000', tel: '18002550000', note: 'To report a scam or get advice.', site: 'https://www.police.gov.sg' },
+    { name: 'Report online (i-Witness)', number: '', tel: '', note: 'File a police report from home.', site: 'https://www.police.gov.sg/i-witness' },
+  ],
+  emergency: { label: 'In danger right now? Call the Police', number: '999', tel: '999' },
+} as const
