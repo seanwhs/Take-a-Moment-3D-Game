@@ -16,7 +16,8 @@ export const siteConfig = {
   helplines: [
     { name: 'ScamShield Helpline', number: '1799', tel: '1799', note: 'Open 24 hours. Ask if a message or call is a known scam.', site: 'https://www.scamshield.gov.sg' },
     { name: 'Police Hotline', number: '1800-255-0000', tel: '18002550000', note: 'To report a scam or get advice.', site: 'https://www.police.gov.sg' },
-    { name: 'Report online (i-Witness)', number: '', tel: '', note: 'File a police report from home.', site: 'https://www.police.gov.sg/i-witness' },
+    { name: 'Police report online', number: '', tel: '', note: 'If you lost money or details, lodge a report from home.', site: 'https://www.police.gov.sg/e-services/lodge-police-report' },
   ],
+  policeReportUrl: 'https://www.police.gov.sg/e-services/lodge-police-report',
   emergency: { label: 'In danger right now? Call the Police', number: '999', tel: '999' },
 } as const

@@ -5,6 +5,7 @@ import { ItemCard } from '@/components/ItemCard'
 import { KIND_ICONS } from '@/components/Cover'
 import { RuleBands } from '@/components/RuleBands'
 import { Helplines } from '@/components/Helplines'
+import { CHANNELS } from '@/lib/cleanup'
 import { KIND_META, countByKind, items, kindsPresent, startHere, itemPath } from '@/lib/library'
 import { useTitle } from '@/lib/useTitle'
 
@@ -34,6 +35,17 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6" aria-labelledby="rule-h">
         <h2 id="rule-h" className="sr-only">The rule to remember</h2>
         <RuleBands />
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6" aria-labelledby="clear-h">
+        <h2 id="clear-h" className="font-display text-3xl font-extrabold">Spotted a scam? Delete, block, report.</h2>
+        <p className="text-muted-foreground mt-1 text-lg">Choose how it reached you. If you already paid or shared a code, <Link to="/help" className="text-link font-bold">get help first</Link>.</p>
+        <ul className="mt-5 flex flex-wrap gap-3">
+          {CHANNELS.map((c) => (
+            <li key={c.id}><Button asChild size="lg" variant="outline"><Link to={`/report?via=${c.id}`}>{c.short}</Link></Button></li>
+          ))}
+        </ul>
+        <p className="mt-4"><Link to="/card" className="text-link font-bold">Make a card for your fridge</Link></p>
       </section>
 
       {picks.length > 0 && (

@@ -100,7 +100,7 @@
   }
   html {
     font-size: 18px;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 9rem;
     -webkit-text-size-adjust: 100%;
   }
   html[data-text-size="large"] { font-size: 21px; }
@@ -198,4 +198,5 @@
   .no-print { display: none !important; }
   body { background: #fff; }
   .reader { max-width: none; font-size: 12pt; }
+  html, html[data-text-size] { font-size: 14px; }
 }

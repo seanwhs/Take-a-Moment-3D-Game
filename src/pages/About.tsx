@@ -18,6 +18,7 @@ export default function About() {
           <li>Use the three <strong>A</strong> buttons at the top of the page to make all text larger.</li>
           <li><strong>High contrast</strong> switches to black on white with heavier outlines.</li>
           <li>In a comic, use the Back and Next buttons, the left and right arrow keys, or swipe.</li>
+          <li><strong>Read aloud</strong> speaks books, stories and the block-and-report steps, if your device supports it.</li>
           <li>Handouts have a Print button. A printed page on the fridge is a good reminder.</li>
         </ul>
       </section>

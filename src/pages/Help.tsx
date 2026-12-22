@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { Helplines } from '@/components/Helplines'
 import { useTitle } from '@/lib/useTitle'
 import { siteConfig } from '@/site.config'
@@ -36,6 +37,10 @@ export default function Help() {
           ))}
         </ol>
       </section>
+
+      <p className="max-w-3xl text-lg">
+        Nothing lost, and you only want to get rid of it? <Link to="/report" className="text-link font-bold">Delete, block and report it</Link>. You can also <Link to="/card" className="text-link font-bold">make a fridge card</Link> with the people to call.
+      </p>
 
       <section aria-labelledby="follow-h" className="bg-pause-soft max-w-3xl space-y-3 rounded-xl border-2 border-pause p-6">
         <h2 id="follow-h" className="font-display text-2xl font-extrabold">Expect a second scam</h2>

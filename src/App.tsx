@@ -8,6 +8,8 @@ import Library from '@/pages/Library'
 import ItemPage from '@/pages/ItemPage'
 import Check from '@/pages/Check'
 import Help from '@/pages/Help'
+import Report from '@/pages/Report'
+import FridgeCard from '@/pages/FridgeCard'
 import About from '@/pages/About'
 import NotFound from '@/pages/NotFound'
 
@@ -34,6 +36,8 @@ export default function App() {
             <Route path="/read/:kind/:slug" element={<ItemPage />} />
             <Route path="/check" element={<Check />} />
             <Route path="/play" element={<Suspense fallback={<p className="p-10 text-lg" role="status">Loading the game…</p>}><Play /></Suspense>} />
+            <Route path="/report" element={<Report />} />
+            <Route path="/card" element={<FridgeCard />} />
             <Route path="/help" element={<Help />} />
             <Route path="/about" element={<About />} />
             <Route path="*" element={<NotFound />} />

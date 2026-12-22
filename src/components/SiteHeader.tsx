@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react'
 const links = [
   ...kindsPresent.map((k) => ({ to: `/library?kind=${KIND_META[k].param}`, label: KIND_META[k].plural })),
   { to: '/play', label: 'Play' },
+  { to: '/report', label: 'Block & report' },
   { to: '/check', label: 'Check a message' },
   { to: '/help', label: 'Get help' },
 ]
@@ -39,15 +40,10 @@ export function SiteHeader() {
       </a>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Logo />
-        <nav aria-label="Main" className={`hidden items-center gap-1 ${wide ? 'xl:flex' : ''}`}>
-          {links.map((l) => (
-            <NavLink key={l.to} to={l.to} className={() => navClass(current === l.to)}>{l.label}</NavLink>
-          ))}
-        </nav>
-        <div className={`hidden ${wide ? 'xl:block' : ''}`}><ReadingControls /></div>
+        <div className={`hidden ${wide ? 'lg:block' : ''}`}><ReadingControls /></div>
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
-            <Button variant="outline" className={wide ? 'xl:hidden' : ''}><Menu /> Menu</Button>
+            <Button variant="outline" className={wide ? 'lg:hidden' : ''}><Menu /> Menu</Button>
           </SheetTrigger>
           <SheetContent>
             <SheetHeader><SheetTitle>Menu</SheetTitle></SheetHeader>
@@ -64,6 +60,12 @@ export function SiteHeader() {
           </SheetContent>
         </Sheet>
       </div>
+      {/* A second row, so every link stays visible without crowding the logo and text-size buttons. */}
+      <nav aria-label="Main" className={`mx-auto hidden max-w-6xl flex-wrap items-center gap-1 px-4 pb-2 sm:px-6 ${wide ? 'lg:flex' : ''}`}>
+        {links.map((l) => (
+          <NavLink key={l.to} to={l.to} className={() => navClass(current === l.to)}>{l.label}</NavLink>
+        ))}
+      </nav>
     </header>
   )
 }

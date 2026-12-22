@@ -1,0 +1,22 @@
+{
+  "id": "email-account",
+  "order": 9,
+  "title": "The full mailbox",
+  "device": "laptop",
+  "channel": "Email",
+  "time": "9:25 am",
+  "from": "Mail Support <support@mail-secure-check.example>",
+  "message": "Your mailbox is full. Your account will be closed in 24 hours. Sign in here to keep your emails: [link]",
+  "genuine": false,
+  "reach": 4,
+  "hint": "Look closely at the sender's address. Why would your own email company need you to sign in through a link?",
+  "flags": ["Unexpected", "Urgency", "Asks for password", "Strange address", "Link you don’t know"],
+  "choices": [
+    { "id": "a", "label": "Sign in through the link before my account closes.", "outcome": "risky", "loss": 600, "feedback": "The page copies your password. The scammer gets into your email, resets your shopping account and spends S$600." },
+    { "id": "b", "label": "Open my email the usual way and check the storage there.", "outcome": "safe", "feedback": "There is plenty of space. The deadline was invented." },
+    { "id": "c", "label": "Report it as phishing, block the sender, then delete it.", "outcome": "safe", "feedback": "Exactly right. Your report also helps the email company catch the next one." },
+    { "id": "d", "label": "Reply and ask if this is real.", "outcome": "risky", "loss": 0, "feedback": "The reply shows your address is read. Expect more, and more convincing, emails." }
+  ],
+  "analysis": "Password phishing by email. A look-alike sender and a short deadline push you to sign in on a fake page. Your email password matters most, because other passwords are reset through it.",
+  "safeAction": "Do not click. Open your email the way you always do. Report the message as phishing, block the sender and delete it."
+}

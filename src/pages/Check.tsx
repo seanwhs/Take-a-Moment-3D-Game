@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { Check as CheckIcon, Flag, Phone, RotateCcw, X } from 'lucide-react'
+import { CleanUp } from '@/components/CleanUp'
+import { CHANNELS, type Via } from '@/lib/cleanup'
 import { Button } from '@/components/ui/button'
 import { items, itemPath } from '@/lib/library'
 import { siteConfig } from '@/site.config'
@@ -21,7 +23,7 @@ const STEPS = [
   ['Leave the message', 'Do not use its link, its phone number or its reply button.'],
   ['Go to a trusted door', 'Use your bank’s app, the number on your card, or a contact already saved in your phone.'],
   ['Ask', '“I received a message asking me to do this. Did your organisation send it?”'],
-  ['Decide', 'If it is genuine, follow what the official channel tells you. If not, report it and delete it.'],
+  ['Decide', 'If it is genuine, follow what the official channel tells you. If not, report it, block the sender and delete it.'],
 ]
 
 type Answer = boolean | undefined
@@ -29,6 +31,7 @@ type Answer = boolean | undefined
 export default function Check() {
   useTitle('Check a message')
   const [answers, setAnswers] = useState<Answer[]>(FLAGS.map(() => undefined))
+  const [via, setVia] = useState<Via>('text')
   const answered = answers.filter((a) => a !== undefined).length
   const flags = answers.filter(Boolean).length
   const hotline = siteConfig.helplines[0]
@@ -51,6 +54,13 @@ export default function Check() {
       <p className="mt-3 max-w-2xl text-lg">
         Think of the message, call or email you are unsure about. Answer each question with Yes or No. Nothing you choose here is saved or sent.
       </p>
+
+      <div className="mt-6">
+        <label htmlFor="via" className="mb-2 block text-lg font-bold">How did it reach you?</label>
+        <select id="via" value={via} onChange={(e) => setVia(e.target.value as Via)} className="bg-card border-input min-h-14 w-full max-w-md rounded-lg border-2 px-3 text-lg">
+          {CHANNELS.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
+        </select>
+      </div>
 
       <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <ol className="space-y-4">
@@ -83,7 +93,7 @@ export default function Check() {
           ))}
         </ol>
 
-        <aside className="space-y-5 lg:sticky lg:top-28" aria-live="polite">
+        <aside className="space-y-5" aria-live="polite">
           {answered === 0 ? (
             <div className="bg-card rounded-xl border-2 border-dashed p-6 text-lg">Your result will appear here.</div>
           ) : (
@@ -111,6 +121,14 @@ export default function Check() {
               {book && (
                 <p><Link to={`${itemPath(book)}?c=the-verify-routine`} className="text-link font-bold">Read the full Verify Routine</Link></p>
               )}
+            </div>
+          )}
+
+          {flags >= 2 && (
+            <div className="bg-card space-y-4 rounded-xl border-2 p-6">
+              <h2 className="font-display text-2xl font-extrabold">Then clear it away</h2>
+              <p>If money or a code has already gone, <Link to="/help" className="text-link font-bold">get help first</Link> and delete nothing.</p>
+              <CleanUp key={via} via={via} />
             </div>
           )}
 

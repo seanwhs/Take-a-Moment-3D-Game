@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight, Check, CircleAlert, CircleCheck, Lightbulb, Phone, PhoneCall, RotateCcw, Laptop } from 'lucide-react'
+import { CleanUp } from '@/components/CleanUp'
+import { viaFor } from '@/lib/cleanup'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { GameStage, hasWebGL } from '@/game/GameStage'
@@ -251,6 +253,14 @@ export default function Play() {
                   <p><Link to={`${itemPath(book)}?c=${scenario.chapter}`} className="text-link font-bold">Read more in the book</Link></p>
                 )}
               </div>
+
+              {!scenario.genuine && (
+                <div className="space-y-3">
+                  <h3 className="font-display text-2xl font-bold">Now practise clearing it away</h3>
+                  {result.outcome === 'risky' && <p className="text-lg">In real life, if money or a code had gone, you would <Link to="/help" className="text-link font-bold">call your bank first</Link> and keep the evidence.</p>}
+                  <CleanUp key={scenario.id} via={viaFor(scenario.device, scenario.channel)} />
+                </div>
+              )}
 
               <div className="flex flex-wrap gap-3">
                 <Button size="lg" onClick={next}>{last ? 'See my results' : 'Next scenario'} <ArrowRight /></Button>

@@ -1,0 +1,22 @@
+{
+  "id": "job-offer",
+  "order": 10,
+  "title": "The easy job",
+  "device": "phone",
+  "channel": "WhatsApp",
+  "time": "1:10 pm",
+  "from": "Unknown number, “HR Jenny”",
+  "message": "Hi! Earn S$200 a day from home just by liking videos. No experience needed. We pay you first! Reply YES to join.",
+  "genuine": false,
+  "reach": 5,
+  "hint": "Would a real employer pay so much for so little, and find you through a stranger's message?",
+  "flags": ["Unexpected", "Too good to be true", "Unknown sender"],
+  "choices": [
+    { "id": "a", "label": "Reply YES. It costs nothing to try.", "outcome": "risky", "loss": 1500, "feedback": "You are paid a few dollars first. Then you are asked to “top up” to unlock bigger tasks. S$1,500 later, they disappear." },
+    { "id": "b", "label": "Report and block the number, then delete the chat.", "outcome": "safe", "feedback": "Clean and quick. You gave them nothing to work with." },
+    { "id": "c", "label": "Ignore it for now and ask a family member.", "outcome": "safe", "feedback": "A second opinion is a good brake. Then report, block and delete." },
+    { "id": "d", "label": "Join, but only until they ask me for money.", "outcome": "risky", "loss": 0, "feedback": "They now have your number and your interest. The early payments are designed to make you stop watching." }
+  ],
+  "analysis": "A task scam. Small early payments build trust, then you are asked to put in your own money to earn more. It never comes back.",
+  "safeAction": "Do not reply. Report the number in WhatsApp and ScamShield, block it and delete the chat. A real job never asks you to pay to work."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "investment",
+  "order": 11,
+  "title": "The investment group",
+  "device": "laptop",
+  "channel": "Chat group",
+  "time": "8:30 pm",
+  "from": "“VIP Wealth Circle” (you were added)",
+  "message": "Members made 30% this week, guaranteed! Our teacher has a few places left tonight. Transfer to the account below to start.",
+  "genuine": false,
+  "reach": 5,
+  "hint": "Can anyone honestly guarantee a return? Who added you, and who are the happy members?",
+  "flags": ["Unexpected", "Guaranteed profit", "Urgency", "Asks for money", "Added without asking"],
+  "choices": [
+    { "id": "a", "label": "Start small with S$500 and see.", "outcome": "risky", "loss": 500, "feedback": "A screen shows your money growing. It is only a picture. When you try to withdraw, you are asked for “fees”." },
+    { "id": "b", "label": "Leave the group, report it and block the admin.", "outcome": "safe", "feedback": "The happy members were the scammers talking to each other." },
+    { "id": "c", "label": "Check the company on the MAS website and ask someone I trust first.", "outcome": "safe", "feedback": "You find no licence. An independent check beats any number of screenshots." },
+    { "id": "d", "label": "Transfer my savings before the places go.", "outcome": "risky", "loss": 6000, "feedback": "The group goes silent and you are removed. The savings are gone." }
+  ],
+  "analysis": "An investment scam. Guaranteed returns, staged success stories and a closing window are all there to hurry you. Check a firm on the Monetary Authority of Singapore website before any money moves.",
+  "safeAction": "Leave the group, report it, block the organisers and delete the chat. Send nothing."
+}

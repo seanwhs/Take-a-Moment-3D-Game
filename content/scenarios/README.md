@@ -1,5 +1,8 @@
 # Scenarios (the game)
 
+The `channel` wording picks the clean-up steps shown afterwards: SMS, Email, WhatsApp / chat, Phone call,
+Marketplace / social, or QR / web.
+
 Each `.json` file here is one scenario in **The Pause Room** (`/play`). Add a file and it appears in the game.
 
 Fields: `id`, `order`, `title`, `device` (phone | landline | laptop), `channel`, `from`, `time`, `message`,

@@ -1,0 +1,22 @@
+{
+  "id": "recovery-call",
+  "order": 12,
+  "title": "The helpful rescuer",
+  "device": "landline",
+  "channel": "Phone call",
+  "time": "3:40 pm",
+  "from": "Caller says “Recovery Officer”",
+  "message": "We have traced the money you lost. To release it today, pay a S$300 processing fee and read me the code we just sent you.",
+  "genuine": false,
+  "reach": 4,
+  "hint": "Would anyone who really had your money ask you to pay first, or ask for a code?",
+  "flags": ["Unexpected", "Urgency", "Asks for money", "Asks for a code", "Too good to be true"],
+  "choices": [
+    { "id": "a", "label": "Pay the fee. It is worth it to get my money back.", "outcome": "risky", "loss": 300, "feedback": "There is no recovered money. They now know you will pay, and they call again." },
+    { "id": "b", "label": "Hang up, block the number and report it.", "outcome": "safe", "feedback": "You closed the door on a second scam." },
+    { "id": "c", "label": "Read out the code, but refuse to pay.", "outcome": "risky", "loss": 2000, "feedback": "The code was the real prize. It let them into your account." },
+    { "id": "d", "label": "Hang up and call my bank on the number on my card.", "outcome": "safe", "feedback": "Your bank knows nothing about it. You checked through your own door." }
+  ],
+  "analysis": "A recovery scam, aimed at people who have been scammed before. Nobody genuine asks for a fee or a one-time code to return your money.",
+  "safeAction": "Hang up. Block the number, report it, and speak to your bank or the Police on numbers you find yourself."
+}

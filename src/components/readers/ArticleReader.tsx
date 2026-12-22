@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { ArrowLeft, ArrowRight, List } from 'lucide-react'
+import { ReadAloud } from '@/components/ReadAloud'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { mediaUrl, type Item, type Section } from '@/lib/library'
@@ -67,7 +68,7 @@ export function ArticleReader({ item }: { item: Item }) {
     setProgress(item.id, sectionId)
     if (first.current) { first.current = false; return }
     const el = document.getElementById('reader-top')
-    window.scrollTo({ top: el ? el.getBoundingClientRect().top + window.scrollY - 90 : 0 })
+    window.scrollTo({ top: el ? el.getBoundingClientRect().top + window.scrollY - 140 : 0 })
   }, [sectionId, item.id])
 
   if (error) return <p className="bg-stop-soft rounded-lg border-2 border-stop p-4 font-medium">This text could not be loaded. Check your connection and refresh the page. You can also download the original file above.</p>
@@ -83,7 +84,7 @@ export function ArticleReader({ item }: { item: Item }) {
       {multi && (
         <>
           <aside className="no-print hidden lg:block">
-            <nav aria-label="Chapters" className="sticky top-28 max-h-[calc(100dvh-8rem)] overflow-y-auto pr-2">
+            <nav aria-label="Chapters" className="sticky top-36 max-h-[calc(100dvh-10rem)] overflow-y-auto pr-2">
               <p className="font-display mb-3 text-lg font-bold">Chapters</p>
               <ChapterList item={item} sections={sections} current={section.id} />
             </nav>
@@ -122,7 +123,8 @@ export function ArticleReader({ item }: { item: Item }) {
             )}
           </header>
         )}
-        <div className="reader" dangerouslySetInnerHTML={{ __html: html }} />
+        <div className="mb-5"><ReadAloud targetId="reader-text" resetKey={`${item.id}:${section.id}`} /></div>
+        <div id="reader-text" className="reader" dangerouslySetInnerHTML={{ __html: html }} />
 
         {multi && (
           <nav aria-label="Chapter navigation" className="no-print mt-14 grid max-w-2xl gap-3 sm:grid-cols-2">
