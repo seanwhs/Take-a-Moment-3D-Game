@@ -1,0 +1,36 @@
+{
+  "id": "clinic-reminder",
+  "order": 2.5,
+  "title": "The appointment",
+  "device": "phone",
+  "channel": "SMS",
+  "from": "Your clinic",
+  "time": "11:15 am",
+  "message": "Reminder: you have an appointment on Tuesday at 2:30 pm. Please bring your medication list.",
+  "genuine": true,
+  "reach": 0,
+  "hint": "Is it asking for money, a code or a click?",
+  "flags": [],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Note the date and check my appointment card.",
+      "outcome": "safe",
+      "feedback": "A sensible move. The message asked for nothing risky."
+    },
+    {
+      "id": "b",
+      "label": "Treat it as a scam and block the sender.",
+      "outcome": "ok",
+      "feedback": "No harm to your money, but you may miss messages you need."
+    },
+    {
+      "id": "c",
+      "label": "Check with the organisation using a number I already have.",
+      "outcome": "safe",
+      "feedback": "Checking is always fine."
+    }
+  ],
+  "analysis": "Likely genuine: no link, no payment, no code and no pressure.",
+  "safeAction": "Use your own app or saved contacts if you want to check."
+}

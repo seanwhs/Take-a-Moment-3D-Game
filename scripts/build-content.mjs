@@ -104,8 +104,7 @@ function readSidecar(dir, base) {
   try {
     return readJson(p)
   } catch (e) {
-    warn(`Could not read ${path.relative(ROOT, p)}: ${e.message}`)
-    return {}
+    throw new Error(`Invalid JSON in ${path.relative(ROOT, p)}: ${e.message}`)
   }
 }
 
@@ -471,6 +470,31 @@ async function buildVideoItem(ctx) {
   return { generated }
 }
 
+function checkScenarios() {
+  const dir = path.join(CONTENT, 'scenarios')
+  const ids = new Set()
+  for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.json'))) {
+    const fail = (why) => { throw new Error(`Scenario ${f}: ${why}`) }
+    const s = readJson(path.join(dir, f))
+    for (const k of ['id', 'title', 'device', 'channel', 'from', 'time', 'message', 'hint', 'analysis', 'safeAction']) if (!s[k]) fail(`missing "${k}"`)
+    if (ids.has(s.id)) fail(`duplicate id "${s.id}"`)
+    ids.add(s.id)
+    if (!['phone', 'landline', 'laptop'].includes(s.device)) fail('unknown device')
+    if (!Array.isArray(s.flags)) fail('"flags" must be a list')
+    const seen = new Set()
+    const walk = (list) => {
+      if (!Array.isArray(list) || !list.length) fail('needs choices')
+      for (const c of list) {
+        if (!c.id || !c.label || seen.has(c.id)) fail('each choice needs a label and a unique id')
+        seen.add(c.id)
+        if (c.then) walk(c.then.choices)
+        else if (!['safe', 'ok', 'risky'].includes(c.outcome) || !c.feedback) fail(`choice "${c.id}" needs an outcome and feedback`)
+      }
+    }
+    walk(s.choices)
+  }
+}
+
 // ─────────────────────── scan ───────────────────────
 
 function listEntries(dir) {
@@ -498,6 +522,7 @@ async function main() {
   console.log('Take a Moment — building content library')
   mkdirp(MEDIA)
   mkdirp(DATA_DIR)
+  checkScenarios()
   if (!HAS_PDFTOPPM) warn('pdftoppm not found: PDFs will be download-only. (apt install poppler-utils)')
   if (!HAS_FFMPEG) warn('ffmpeg not found: videos will have no auto-generated poster. (apt install ffmpeg)')
 

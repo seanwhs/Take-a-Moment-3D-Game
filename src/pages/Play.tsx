@@ -3,12 +3,13 @@ import { Link } from 'react-router'
 import { ArrowRight, Check, CircleAlert, CircleCheck, Lightbulb, Phone, PhoneCall, RotateCcw, Laptop } from 'lucide-react'
 import { CleanUp } from '@/components/CleanUp'
 import { viaFor } from '@/lib/cleanup'
+import { ReadAloud } from '@/components/ReadAloud'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { GameStage, hasWebGL } from '@/game/GameStage'
 import { scenarioById, scenarios } from '@/game/scenarios'
 import { savingsOf, totalLoss, useGame } from '@/game/store'
-import { START_SAVINGS, STAGES, type Device, type Outcome, type Scenario } from '@/game/types'
+import { START_SAVINGS, STAGES, flatChoices, type Choice, type Device, type Outcome, type Scenario } from '@/game/types'
 import { items, itemPath } from '@/lib/library'
 import { siteConfig } from '@/site.config'
 import { useTitle } from '@/lib/useTitle'
@@ -77,7 +78,7 @@ function DeviceMock({ s }: { s: Scenario }) {
 
 export default function Play() {
   useTitle('The Pause Room')
-  const { phase, scenarioId, results, hintShown, settings, start, open, choose, retry, next, toMenu, resetAll, showHint, setSetting } = useGame()
+  const { phase, scenarioId, results, hintShown, settings, start, open, choose, retry, next, toMenu, resetAll, showHint, setSetting, firsts } = useGame()
   const reduceMotion = useReducedMotion()
   const [webgl] = useState(hasWebGL)
   const scenario = scenarioById(scenarioId)
@@ -86,6 +87,18 @@ export default function Play() {
   const show3D = webgl && !settings.textOnly
   const book = items.find((i) => i.kind === 'book' && i.chapters?.some((c) => c.id === 'practice-lab-scam-or-safe'))
   const panel = useRef<HTMLDivElement>(null)
+
+  const [turn, setTurn] = useState<Choice['then']>()
+  const [paused, setPaused] = useState(false)
+  useEffect(() => { if (phase !== 'message') { setTurn(undefined); setPaused(false) } }, [phase, scenarioId])
+  const shuffled = useMemo(() => {
+    const list = [...(turn?.choices ?? scenario?.choices ?? [])]
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[list[i], list[j]] = [list[j], list[i]]
+    }
+    return list
+  }, [scenario, turn, phase])
 
   useEffect(() => { panel.current?.focus({ preventScroll: true }) }, [phase, scenarioId])
 
@@ -205,13 +218,18 @@ export default function Play() {
         {phase === 'message' && scenario && (
           <section className="space-y-6">
             <h2 className="font-display text-3xl font-extrabold">{scenario.title}</h2>
-            <DeviceMock s={scenario} />
+            <div id="game-message"><DeviceMock s={turn ? { ...scenario, message: turn.message } : scenario} /></div>
+            <div className="flex flex-wrap gap-3">
+              <ReadAloud targetId="game-message" resetKey={`${scenario.id}-${turn?.message ?? ''}`} />
+              <Button variant="secondary" size="sm" aria-expanded={paused} onClick={() => setPaused(!paused)}>Take a moment</Button>
+            </div>
+            {paused && <p className="bg-pause-soft border-pause max-w-2xl rounded-xl border-2 p-4 text-lg" role="status">Breathe out slowly. Who contacted whom? If they came to you, check through a way you choose yourself.</p>}
             <div className="max-w-2xl space-y-3">
               <h3 className="font-display text-2xl font-bold">What do you do?</h3>
               <ul className="space-y-3">
-                {scenario.choices.map((c) => (
+                {shuffled.map((c) => (
                   <li key={c.id}>
-                    <button type="button" onClick={() => choose(c.id)} className="bg-card hover:border-primary hover:bg-accent w-full rounded-xl border-2 p-4 text-left text-lg font-semibold transition-colors cursor-pointer">
+                    <button type="button" onClick={() => { if (c.then) { setTurn(c.then); setPaused(false) } else choose(c.id) }} className="bg-card hover:border-primary hover:bg-accent w-full rounded-xl border-2 p-4 text-left text-lg font-semibold transition-colors cursor-pointer">
                       {c.label}
                     </button>
                   </li>
@@ -227,11 +245,12 @@ export default function Play() {
         )}
 
         {phase === 'result' && scenario && result && (() => {
-          const choice = scenario.choices.find((c) => c.id === result.choiceId)!
+          const choice = flatChoices(scenario.choices).find((c) => c.id === result.choiceId)!
           const tone = TONE[result.outcome]
           const last = scenarios.every((s) => results[s.id])
           return (
-            <section className="max-w-3xl space-y-6" aria-live="polite">
+            <section id="game-result" className="max-w-3xl space-y-6" aria-live="polite">
+              <ReadAloud targetId="game-result" resetKey={scenario.id} />
               <div className={cn('space-y-3 rounded-2xl border-2 p-6 sm:p-8', tone.box)}>
                 <h2 className="font-display flex items-start gap-3 text-3xl font-extrabold"><tone.Icon className="mt-1 size-8 shrink-0" /> {tone.title}</h2>
                 <p className="text-lg"><strong>You chose:</strong> {choice.label}</p>
@@ -275,9 +294,9 @@ export default function Play() {
           <section className="max-w-3xl space-y-6">
             <h2 className="font-display text-3xl font-extrabold">Your results</h2>
             {(() => {
-              const vals = Object.values(results)
-              const safe = vals.filter((r) => r.outcome === 'safe').length
-              const fooled = vals.filter((r) => r.outcome === 'risky').length
+              const vals = Object.values(firsts)
+              const safe = vals.filter((r) => r === 'safe').length
+              const fooled = vals.filter((r) => r === 'risky').length
               return (
                 <div className="bg-card space-y-3 rounded-2xl border-2 p-6 text-lg">
                   <p><strong>{safe}</strong> of {scenarios.length} handled safely first time. <strong>{fooled}</strong> got through.</p>

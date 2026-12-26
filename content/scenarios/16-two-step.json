@@ -1,0 +1,57 @@
+{
+  "id": "two-step",
+  "order": 12.5,
+  "title": "The text, then the call",
+  "device": "landline",
+  "channel": "Phone call",
+  "from": "Caller: “courier company”",
+  "time": "11:15 am",
+  "message": "We texted you about a parcel. It holds illegal items in your name. Shall I transfer you to the police?",
+  "genuine": false,
+  "reach": 5,
+  "hint": "Would a courier put you through to the police?",
+  "flags": [
+    "Unexpected",
+    "Frightening",
+    "Passed to an “officer”"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Hang up and call ScamShield on 1799.",
+      "outcome": "safe",
+      "feedback": "You ended it at the first turn."
+    },
+    {
+      "id": "b",
+      "label": "Yes, transfer me so I can clear my name.",
+      "then": {
+        "message": "This is Inspector Tan. To prove the money is yours, move it to a safe account now. Tell nobody.",
+        "choices": [
+          {
+            "id": "b1",
+            "label": "Transfer the money.",
+            "outcome": "risky",
+            "feedback": "There is no safe account. The money is gone.",
+            "loss": 5000
+          },
+          {
+            "id": "b2",
+            "label": "Hang up, even though he sounds official, and tell someone.",
+            "outcome": "safe",
+            "feedback": "It is never too late to hang up. Secrecy was the warning."
+          },
+          {
+            "id": "b3",
+            "label": "Stay on the line and ask for his badge number.",
+            "outcome": "risky",
+            "feedback": "He has a ready answer, and the longer you stay, the harder it is to leave.",
+            "loss": 0
+          }
+        ]
+      }
+    }
+  ],
+  "analysis": "One scam in two steps: a parcel story, then a fake officer asking for money and secrecy.",
+  "safeAction": "Hang up. Call the agency on a number you find yourself."
+}

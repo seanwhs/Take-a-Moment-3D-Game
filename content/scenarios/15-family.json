@@ -1,0 +1,36 @@
+{
+  "id": "family-lunch",
+  "order": 10.5,
+  "title": "Sunday lunch",
+  "device": "phone",
+  "channel": "WhatsApp / chat",
+  "from": "Your daughter (saved contact)",
+  "time": "11:15 am",
+  "message": "Lunch on Sunday at our place? Come around 12. No need to bring anything.",
+  "genuine": true,
+  "reach": 0,
+  "hint": "Is it asking for money, a code or a click?",
+  "flags": [],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Reply and say yes.",
+      "outcome": "safe",
+      "feedback": "A sensible move. The message asked for nothing risky."
+    },
+    {
+      "id": "b",
+      "label": "Treat it as a scam and block the sender.",
+      "outcome": "ok",
+      "feedback": "No harm to your money, but you may miss messages you need."
+    },
+    {
+      "id": "c",
+      "label": "Check with the organisation using a number I already have.",
+      "outcome": "safe",
+      "feedback": "Checking is always fine."
+    }
+  ],
+  "analysis": "Likely genuine: no link, no payment, no code and no pressure.",
+  "safeAction": "Use your own app or saved contacts if you want to check."
+}

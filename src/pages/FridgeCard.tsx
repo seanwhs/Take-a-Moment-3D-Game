@@ -58,7 +58,7 @@ export default function FridgeCard() {
         <ul className="font-display space-y-1 text-2xl font-bold">
           {siteConfig.rule.map((r) => <li key={r.word}>{r.word}</li>)}
         </ul>
-        <p className="text-lg">Then I delete, block and report.</p>
+        <p className="text-lg">If money is involved, I wait and ask someone first. Then I delete, block and report.</p>
         <div className="space-y-3 border-t-2 border-black pt-4 text-lg">
           <Line label="Call" value={v.name1} />
           <Line label="Number" value={v.phone1} />

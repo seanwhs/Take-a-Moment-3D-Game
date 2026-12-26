@@ -7,6 +7,8 @@ export interface Choice {
   outcome: Outcome
   loss?: number
   feedback: string
+  /** A follow-up turn: choosing this continues the conversation. */
+  then?: { message: string; choices: Choice[] }
 }
 
 export interface Scenario {
@@ -34,6 +36,8 @@ export interface Result {
   outcome: Outcome
   loss: number
 }
+
+export const flatChoices = (list: Choice[]): Choice[] => list.flatMap((c) => [c, ...(c.then ? flatChoices(c.then.choices) : [])])
 
 export const STAGES = ['Hook', 'Pressure', 'Doorway', 'Harvest', 'Cash out'] as const
 export const START_SAVINGS = 10000

@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { Check as CheckIcon, Flag, Phone, RotateCcw, X } from 'lucide-react'
 import { CleanUp } from '@/components/CleanUp'
 import { CHANNELS, type Via } from '@/lib/cleanup'
+import { ReadAloud } from '@/components/ReadAloud'
 import { Button } from '@/components/ui/button'
 import { items, itemPath } from '@/lib/library'
 import { siteConfig } from '@/site.config'
@@ -39,8 +40,11 @@ export default function Check() {
 
   const set = (i: number, v: boolean) => setAnswers((a) => a.map((x, n) => (n === i ? v : x)))
 
+  const asks = answers[2] === true
   const result =
-    flags >= 2
+    asks && flags === 1
+      ? { tone: 'stop', title: 'Stop. It asks for something valuable.', text: 'Do not send money, a code or personal details. Verify through a door you chose yourself.' }
+      : flags >= 2
       ? { tone: 'stop', title: `${flags} flags. Do not act.`, text: 'Two or more flags together make a pattern. Do not click, do not call back, do not send anything. Verify through a door you chose yourself.' }
       : flags === 1
         ? { tone: 'pause', title: '1 flag. Pause first.', text: 'One flag can be a coincidence, so check before you do anything the message asks.' }
@@ -97,12 +101,14 @@ export default function Check() {
           {answered === 0 ? (
             <div className="bg-card rounded-xl border-2 border-dashed p-6 text-lg">Your result will appear here.</div>
           ) : (
-            <div className={cn('space-y-3 rounded-xl border-2 p-6', toneClass)}>
+            <div id="check-result" className={cn('space-y-3 rounded-xl border-2 p-6', toneClass)}>
               <p className="font-display text-3xl font-extrabold">{result.title}</p>
               <p className="text-lg">{result.text}</p>
               {answered < FLAGS.length && <p className="text-muted-foreground font-medium">{FLAGS.length - answered} more to answer.</p>}
             </div>
           )}
+
+          {answered > 0 && <ReadAloud targetId="check-result" resetKey={result.title} />}
 
           {flags > 0 && (
             <div className="bg-card space-y-4 rounded-xl border-2 p-6">

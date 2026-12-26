@@ -12,3 +12,5 @@ Fields: `id`, `order`, `title`, `device` (phone | landline | laptop), `channel`,
 
 Each choice: `id`, `label`, `outcome` (`safe` | `ok` | `risky`), `feedback`, and `loss` in pretend dollars (risky only).
 All money in the game is pretend.
+
+For a follow-up turn, give a choice `then: { message, choices }` in place of `outcome` and `feedback`.

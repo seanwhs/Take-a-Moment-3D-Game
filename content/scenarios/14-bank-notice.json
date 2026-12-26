@@ -1,0 +1,36 @@
+{
+  "id": "bank-notice",
+  "order": 6.5,
+  "title": "The statement",
+  "device": "phone",
+  "channel": "SMS",
+  "from": "Your bank",
+  "time": "11:15 am",
+  "message": "Your monthly statement is ready. Log in to your banking app as usual to view it. We will never send you a link.",
+  "genuine": true,
+  "reach": 0,
+  "hint": "Is it asking for money, a code or a click?",
+  "flags": [],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Open my banking app myself when convenient.",
+      "outcome": "safe",
+      "feedback": "A sensible move. The message asked for nothing risky."
+    },
+    {
+      "id": "b",
+      "label": "Treat it as a scam and block the sender.",
+      "outcome": "ok",
+      "feedback": "No harm to your money, but you may miss messages you need."
+    },
+    {
+      "id": "c",
+      "label": "Check with the organisation using a number I already have.",
+      "outcome": "safe",
+      "feedback": "Checking is always fine."
+    }
+  ],
+  "analysis": "Likely genuine: no link, no payment, no code and no pressure.",
+  "safeAction": "Use your own app or saved contacts if you want to check."
+}

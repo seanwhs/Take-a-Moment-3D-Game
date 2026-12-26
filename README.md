@@ -70,7 +70,7 @@ npm run preview    # serve dist/ locally
 
 A small 3D simulation built with **React Three Fiber** (three.js for React). A message arrives on the phone, landline or laptop in a living room, and the player chooses what to do. The five lights on the wall show how far the scam gets (Hook → Cash out), a "savings jar" drains when the player is fooled, and every scenario ends with a plain explanation and a link to the matching book chapter. All money is pretend.
 
-- **Scenarios are data.** Each file in `content/scenarios/*.json` is one scenario (12 are included: 8 from the book's Practice Lab, plus email, job, investment and recovery scams). Add a file, get a scenario. The format is in `content/scenarios/README.md`.
+- **Scenarios are data.** Each file in `content/scenarios/*.json` is one scenario (16 are included, 4 of them genuine messages and one a two-turn conversation). Add a file, get a scenario. The format is in `content/scenarios/README.md`.
 - **The room is code, not downloads.** It is drawn from simple shapes, so there are no model files and the game is about 250 KB gzipped. It loads only when someone opens `/play`.
 - **Accessible by design.** All text is real HTML, not drawn in 3D. Every action has a normal button, so the 3D room is optional. There is a Text-only mode, a Low graphics mode, reduced-motion support, and an automatic text fallback if WebGL isn't available.
 - **Code:** `src/game/` (scene, store, types) and `src/pages/Play.tsx`. Progress is kept in the player's own browser only.

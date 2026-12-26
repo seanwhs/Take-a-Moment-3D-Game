@@ -39,7 +39,7 @@
     },
     {
       "id": "d",
-      "label": "Put the phone down for a minute, then do what B says.",
+      "label": "Put the phone down for a minute, then check my bank’s app myself.",
       "outcome": "safe",
       "feedback": "Pausing first is the best habit of all. The deadline was never yours."
     }
