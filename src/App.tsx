@@ -18,8 +18,15 @@ const Play = lazy(() => import('@/pages/Play'))
 
 /** Jump to the top when moving between pages (but not between chapters, which handle it themselves). */
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, search, key } = useLocation()
   useEffect(() => { window.scrollTo({ top: 0 }) }, [pathname])
+  // Links to the Help page must move even when you are already on it.
+  useEffect(() => {
+    if (pathname !== '/help') return
+    const section = document.getElementById(new URLSearchParams(search).get('to') ?? '')
+    if (section) section.scrollIntoView()
+    else window.scrollTo({ top: 0 })
+  }, [pathname, search, key])
   return null
 }
 
@@ -30,7 +37,7 @@ export default function App() {
         <ScrollToTop />
         <SiteHeader />
         <p className="no-print bg-pause-soft px-4 py-2 text-center">
-          This guide was written for Singapore. <Link to="/help" className="text-link font-bold">Contacts for other countries</Link>
+          This guide was written for Singapore. <Link to="/help?to=overseas" className="text-link font-bold">Contacts for other countries</Link>
         </p>
         <main id="main" tabIndex={-1} className="outline-none">
           <Routes>

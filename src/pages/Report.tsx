@@ -94,7 +94,7 @@ export default function Report() {
         <h2 id="where-h" className="font-display text-2xl font-extrabold">Where reports go in Singapore</h2>
         <p>A ScamShield report helps block scams for others. <strong>It is not a police report.</strong> If you lost money or gave away personal details, <a href={siteConfig.policeReportUrl} target="_blank" rel="noreferrer" className="text-link font-bold">lodge a police report</a> as well.</p>
         <p>Not sure? Call the {helpline.name} on <a href={`tel:${helpline.tel}`} className="text-link font-bold">{helpline.number}</a>.</p>
-        <p>Outside Singapore? <Link to="/help" className="text-link font-bold">See reporting contacts for other countries</Link>.</p>
+        <p>Outside Singapore? <Link to="/help?to=overseas" className="text-link font-bold">See reporting contacts for other countries</Link>.</p>
       </section>
     </div>
   )

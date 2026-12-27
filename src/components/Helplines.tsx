@@ -26,7 +26,7 @@ export function Helplines() {
         {siteConfig.emergency.label}:
         <a href={`tel:${siteConfig.emergency.tel}`} className="text-stop text-2xl font-extrabold">{siteConfig.emergency.number}</a>
       </p>
-      <div className="bg-card space-y-2 rounded-xl border-2 p-5">
+      <div id="overseas" className="bg-card scroll-mt-28 space-y-2 rounded-xl border-2 p-5">
         <p className="font-display text-xl font-bold">Outside Singapore?</p>
         <ul className="space-y-1">
           {siteConfig.overseas.map((o) => (
