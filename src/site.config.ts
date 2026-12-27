@@ -2,6 +2,9 @@
  * Edit this file to change the site's wording, author credit and help numbers.
  * Everything else (books, comics, videos, stories, documents) comes from /content.
  */
+// Scamwatch's online form is closed for the holidays. This note hides itself when it reopens.
+const scamwatchClosed = Date.now() < Date.parse('2027-01-04T12:00:00+11:00')
+
 export const siteConfig = {
   name: 'Take a Moment',
   tagline: 'Scam safety for everyone',
@@ -21,7 +24,9 @@ export const siteConfig = {
   // Reporting contacts outside Singapore. Checked December 2026. Confirm before each release.
   overseas: [
     { country: 'Malaysia', text: 'National Scam Response Centre: 997', url: '' },
-    { country: 'Australia', text: 'Scamwatch (not a police report)', url: 'https://www.scamwatch.gov.au/report-a-scam' },
+    { country: 'Australia', text: scamwatchClosed
+      ? 'Scamwatch form closed until 4 January 2027. Email ScamwatchInterimReporting@accc.gov.au. If you lost money, report it at cyber.gov.au/report'
+      : 'Scamwatch (not a police report)', url: 'https://www.scamwatch.gov.au/report-a-scam' },
     { country: 'United Kingdom', text: 'Report Fraud: 0300 123 2040. In Scotland, call Police Scotland on 101', url: 'https://www.reportfraud.police.uk' },
     { country: 'United States', text: 'ReportFraud.ftc.gov', url: 'https://reportfraud.ftc.gov' },
     { country: 'Canada', text: 'Canadian Anti-Fraud Centre: 1-888-495-8501', url: 'https://antifraudcentre-centreantifraude.ca' },
