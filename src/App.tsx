@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { HashRouter, Route, Routes, useLocation } from 'react-router'
+import { HashRouter, Link, Route, Routes, useLocation } from 'react-router'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import { PrefsProvider } from '@/lib/prefs'
@@ -29,6 +29,9 @@ export default function App() {
       <HashRouter>
         <ScrollToTop />
         <SiteHeader />
+        <p className="no-print bg-pause-soft px-4 py-2 text-center">
+          This guide was written for Singapore. <Link to="/help" className="text-link font-bold">Contacts for other countries</Link>
+        </p>
         <main id="main" tabIndex={-1} className="outline-none">
           <Routes>
             <Route path="/" element={<Home />} />

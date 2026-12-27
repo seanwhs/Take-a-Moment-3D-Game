@@ -22,8 +22,9 @@ export default function Help() {
 
       <section aria-labelledby="who-h" className="space-y-4">
         <h2 id="who-h" className="font-display text-3xl font-extrabold">Who to call</h2>
+        <p className="max-w-2xl">The steps below were written for Singapore. Elsewhere, the “kill-switch” and “Neighbourhood Police Post” may not exist: ask your bank to freeze your account, and report to your local police.</p>
         <Helplines />
-        <p className="text-muted-foreground max-w-2xl">These are Singapore numbers. Check them on the official websites before you rely on them.</p>
+        <p className="text-muted-foreground max-w-2xl">Check these numbers on the official websites before you rely on them.</p>
       </section>
 
       <section aria-labelledby="hour-h" className="max-w-3xl space-y-4">

@@ -20,6 +20,7 @@ export function SiteFooter() {
           <a href={`tel:${h.tel}`} className="bg-pause text-primary inline-flex min-h-12 items-center gap-2 rounded-lg px-5 font-bold no-underline">
             <Phone className="size-5" /> Call {h.name}: {h.number}
           </a>
+          <p className="text-sm opacity-80">Singapore number. <Link to="/help" className="underline">Outside Singapore?</Link></p>
           <p className="text-sm opacity-80">
             <Link to="/help" className="underline">More ways to get help</Link>
             {' · '}

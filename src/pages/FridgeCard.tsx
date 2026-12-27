@@ -37,7 +37,7 @@ export default function FridgeCard() {
     <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 py-10 sm:px-6 lg:grid-cols-2">
       <div className="no-print space-y-4">
         <h1 className="font-display text-4xl font-black sm:text-5xl">My fridge card</h1>
-        <p className="text-lg">Make a card to keep by the phone or on the fridge. What you type stays in this browser only.</p>
+        <p className="text-lg">Make a card to keep by the phone or on the fridge. What you type stays in this browser only. The printed help numbers are for Singapore.</p>
         {FIELDS.map(([k, label]) => (
           <div key={k}>
             <label htmlFor={k} className="mb-1 block font-bold">{label}</label>
@@ -68,6 +68,7 @@ export default function FridgeCard() {
           <Line label="Safe word" />
         </div>
         <p className="border-t-2 border-black pt-4 text-lg font-bold">
+          Singapore scam contacts<br />
           {helpline.name}: {helpline.number}<br />{police.name}: {police.number}<br />In danger: {siteConfig.emergency.number}
         </p>
       </section>

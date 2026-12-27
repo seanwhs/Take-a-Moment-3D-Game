@@ -4,6 +4,7 @@ import { siteConfig } from '@/site.config'
 export function Helplines() {
   return (
     <div className="space-y-4">
+      <p className="font-display text-xl font-bold">Singapore scam contacts</p>
       <ul className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(15rem,1fr))]">
         {siteConfig.helplines.map((h) => (
           <li key={h.name} className="bg-card flex flex-col gap-2 rounded-xl border-2 p-5">
@@ -25,6 +26,18 @@ export function Helplines() {
         {siteConfig.emergency.label}:
         <a href={`tel:${siteConfig.emergency.tel}`} className="text-stop text-2xl font-extrabold">{siteConfig.emergency.number}</a>
       </p>
+      <div className="bg-card space-y-2 rounded-xl border-2 p-5">
+        <p className="font-display text-xl font-bold">Outside Singapore?</p>
+        <ul className="space-y-1">
+          {siteConfig.overseas.map((o) => (
+            <li key={o.country}>
+              <strong>{o.country}:</strong>{' '}
+              {o.url ? <a href={o.url} target="_blank" rel="noreferrer" className="text-link font-semibold">{o.text}</a> : o.text}
+            </li>
+          ))}
+        </ul>
+        <p><strong>Anywhere else:</strong> contact your bank first, then your local police.</p>
+      </div>
     </div>
   )
 }
