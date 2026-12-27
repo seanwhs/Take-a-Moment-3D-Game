@@ -1,3 +1,4 @@
+import { guidePath } from '@/lib/guides'
 import { Link } from 'react-router'
 import { ArrowRight, ListChecks } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -103,6 +104,10 @@ export default function Home() {
             })}
           </ul>
         </section>
+      )}
+
+      {guidePath('our-family-scam-plan') && (
+        <p className="mx-auto max-w-6xl px-4 pt-6 text-lg sm:px-6"><Link to={guidePath('our-family-scam-plan')!} className="text-link font-bold">Make your family scam plan</Link></p>
       )}
 
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="help-h">

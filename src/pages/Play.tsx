@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
+import { guidePath, SCENARIO_GUIDES } from '@/lib/guides'
 import { ArrowRight, Check, CircleAlert, CircleCheck, Lightbulb, Phone, PhoneCall, RotateCcw, Laptop } from 'lucide-react'
 import { CleanUp } from '@/components/CleanUp'
 import { viaFor } from '@/lib/cleanup'
@@ -270,6 +271,9 @@ export default function Play() {
                 <p className="text-lg"><strong>The safe move:</strong> {scenario.safeAction}</p>
                 {book && scenario.chapter && (
                   <p><Link to={`${itemPath(book)}?c=${scenario.chapter}`} className="text-link font-bold">Read more in the book</Link></p>
+                )}
+                {guidePath(SCENARIO_GUIDES[scenario.id]) && (
+                  <p><Link to={guidePath(SCENARIO_GUIDES[scenario.id])!} className="text-link font-bold">Read the short guide</Link></p>
                 )}
               </div>
 

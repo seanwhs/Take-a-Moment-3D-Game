@@ -1,3 +1,4 @@
+import { guidePath } from '@/lib/guides'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { Copy, Globe, Mail, MessageCircle, MessageSquare, Phone, Store } from 'lucide-react'
@@ -62,6 +63,10 @@ export default function Report() {
         <strong>Did you pay, share a code or password, or install an app?</strong> Do not start here.{' '}
         <Link to="/help" className="text-link font-bold">Call your bank and follow the first-hour steps</Link>, and do not delete anything yet.
       </p>
+
+      {guidePath('if-you-think-you-have-been-scammed') && (
+        <p className="max-w-3xl text-lg"><Link to={guidePath('if-you-think-you-have-been-scammed')!} className="text-link font-bold">Read: If you think you have been scammed</Link></p>
+      )}
 
       <div role="group" aria-label="How the scam reached you" className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(14rem,1fr))]">
         {CHANNELS.map((c) => {
