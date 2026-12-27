@@ -13,8 +13,11 @@
     <script>
       // Apply saved reading preferences before first paint to avoid a flash.
       try {
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
         var p = JSON.parse(localStorage.getItem('tam:prefs') || '{}')
         if (p.textSize) document.documentElement.dataset.textSize = p.textSize
+        if (p.theme) document.documentElement.dataset.theme = p.theme
         if (p.contrast) document.documentElement.dataset.contrast = p.contrast
       } catch (e) {}
     </script>

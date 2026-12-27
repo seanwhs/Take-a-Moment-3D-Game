@@ -56,6 +56,47 @@
   --go: #0b5d38;
 }
 
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --background: #0e1620;
+    --foreground: #e8eef4;
+    --card: #172330;
+    --card-foreground: #e8eef4;
+    --popover: #172330;
+    --popover-foreground: #e8eef4;
+    --primary: #dbe7f3;
+    --primary-foreground: #0e1620;
+    --secondary: #243446;
+    --secondary-foreground: #e8eef4;
+    --muted: #1e2b39;
+    --muted-foreground: #adbccb;
+    --accent: #2b3f54;
+    --accent-foreground: #e8eef4;
+    --destructive: #ff8b80;
+    --border: #3d5064;
+    --input: #7890a6;
+    --ring: #8ec2ff;
+    --link: #8ec2ff;
+    --stop: #ff8b80;
+    --stop-soft: #3b1d1c;
+    --pause-soft: #372d12;
+    --go: #5fd39c;
+    --go-soft: #12301f;
+  }
+  /* Solid colour blocks keep their daytime shades so their text stays readable. */
+  :root[data-theme="dark"] .bg-stop { background-color: #b42318; }
+  :root[data-theme="dark"] .bg-go { background-color: #13734a; }
+  :root[data-theme="dark"] .bg-pause.text-primary { color: #12263a; }
+  :root[data-theme="dark"][data-contrast="high"] {
+    --background: #000000; --card: #000000; --popover: #000000; --foreground: #ffffff;
+    --card-foreground: #ffffff; --popover-foreground: #ffffff; --muted-foreground: #f0f0f0;
+    --primary: #ffffff; --primary-foreground: #000000; --secondary: #000000; --border: #ffffff;
+    --input: #ffffff; --link: #ffe066; --ring: #ffe066;
+  }
+  :root[data-theme="dark"][data-contrast="high"] .reader .callout { background: #000; border-color: #fff; }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

@@ -1,10 +1,10 @@
-import { Contrast as ContrastIcon } from 'lucide-react'
+import { Contrast as ContrastIcon, Moon, Sun } from 'lucide-react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { Button } from '@/components/ui/button'
 import { usePrefs, type TextSize } from '@/lib/prefs'
 
 export function ReadingControls({ stacked = false }: { stacked?: boolean }) {
-  const { textSize, setTextSize, contrast, setContrast } = usePrefs()
+  const { textSize, setTextSize, contrast, setContrast, theme, setTheme } = usePrefs()
   return (
     <div className={stacked ? 'flex flex-col gap-4' : 'flex items-center gap-3'}>
       <div className="flex items-center gap-3">
@@ -20,6 +20,10 @@ export function ReadingControls({ stacked = false }: { stacked?: boolean }) {
           <ToggleGroupItem value="xlarge" aria-label="Largest text size" className="text-3xl">A</ToggleGroupItem>
         </ToggleGroup>
       </div>
+      <Button variant="outline" size="sm" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
+        {theme === 'dark' ? <Sun /> : <Moon />}
+        {theme === 'dark' ? 'Day' : 'Night'}
+      </Button>
       <Button
         variant="outline"
         size="sm"
