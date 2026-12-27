@@ -25,7 +25,7 @@ export const siteConfig = {
   overseas: [
     { country: 'Malaysia', text: 'National Scam Response Centre: 997', url: '' },
     { country: 'Australia', text: scamwatchClosed
-      ? 'Scamwatch form closed until 4 January 2027. Email ScamwatchInterimReporting@accc.gov.au. If you lost money, report it at cyber.gov.au/report'
+      ? 'Scamwatch (not a police report). Email ScamwatchInterimReporting@accc.gov.au. If you lost money, report it at cyber.gov.au/report'
       : 'Scamwatch (not a police report)', url: 'https://www.scamwatch.gov.au/report-a-scam' },
     { country: 'United Kingdom', text: 'Report Fraud: 0300 123 2040. In Scotland, call Police Scotland on 101', url: 'https://www.reportfraud.police.uk' },
     { country: 'United States', text: 'ReportFraud.ftc.gov', url: 'https://reportfraud.ftc.gov' },
