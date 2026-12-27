@@ -75,7 +75,7 @@ A small 3D simulation built with **React Three Fiber** (three.js for React). A m
 - **Accessible by design.** All text is real HTML, not drawn in 3D. Every action has a normal button, so the 3D room is optional. There is a Text-only mode, a Low graphics mode, reduced-motion support, and an automatic text fallback if WebGL isn't available.
 - **Code:** `src/game/` (scene, store, types) and `src/pages/Play.tsx`. Progress is kept in the player's own browser only.
 
-## Delete, block and report (`/report`)
+## Report, block and delete (`/report`)
 
 Steps for text, email, chat apps, phone calls, social media and websites/QR codes. The wording lives in `src/lib/cleanup.ts` and is reused by the message checker and the game. Phone and app menus change, so check it now and then.
 

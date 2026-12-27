@@ -47,7 +47,7 @@ function ReportNotes({ channel }: { channel: string }) {
 }
 
 export default function Report() {
-  useTitle('Delete, block and report')
+  useTitle('Report, block and delete')
   const [params, setParams] = useSearchParams()
   const channel = channelById(params.get('via'))
   const [helpline] = siteConfig.helplines
@@ -55,7 +55,7 @@ export default function Report() {
   return (
     <div className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6">
       <header className="max-w-3xl space-y-3">
-        <h1 className="font-display text-4xl font-black sm:text-5xl">Delete, block and report</h1>
+        <h1 className="font-display text-4xl font-black sm:text-5xl">Report, block and delete</h1>
         <p className="text-lg">You spotted a scam. Now close the door on it, and help protect the next person. How did it reach you?</p>
       </header>
 

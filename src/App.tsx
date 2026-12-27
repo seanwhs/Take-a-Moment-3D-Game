@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { HashRouter, Link, Route, Routes, useLocation } from 'react-router'
 import { SiteHeader } from '@/components/SiteHeader'
+import { OrderReminder } from '@/components/OrderReminder'
 import { SiteFooter } from '@/components/SiteFooter'
 import { PrefsProvider } from '@/lib/prefs'
 import Home from '@/pages/Home'
@@ -53,6 +54,7 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
+        <OrderReminder />
         <SiteFooter />
       </HashRouter>
     </PrefsProvider>

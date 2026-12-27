@@ -39,7 +39,7 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6" aria-labelledby="clear-h">
-        <h2 id="clear-h" className="font-display text-3xl font-extrabold">Spotted a scam? Delete, block, report.</h2>
+        <h2 id="clear-h" className="font-display text-3xl font-extrabold">Spotted a scam? Report, block, delete.</h2>
         <p className="text-muted-foreground mt-1 text-lg">Choose how it reached you. If you already paid or shared a code, <Link to="/help" className="text-link font-bold">get help first</Link>.</p>
         <ul className="mt-5 flex flex-wrap gap-3">
           {CHANNELS.map((c) => (

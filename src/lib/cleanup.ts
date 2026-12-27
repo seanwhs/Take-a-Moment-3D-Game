@@ -10,7 +10,7 @@ export interface Channel { id: Via; label: string; short: string; steps: Step[] 
 
 const keepProof: Step = {
   title: 'Take a screenshot',
-  text: 'Keep a picture of the message and who sent it, before anything is removed. You will need it if you make a police report.',
+  text: 'Screenshot the message and who sent it, plus any web address, email header or payment receipt, before anything is removed. You will need them for your report.',
 }
 
 export const CHANNELS: Channel[] = [
@@ -28,7 +28,7 @@ export const CHANNELS: Channel[] = [
         'iPhone: open the message, tap the number at the top, then Block.',
         'Android: open the message, tap the three dots, then Block and report spam.',
       ] },
-      { title: 'Delete it', text: 'So that nobody taps it later by mistake.' },
+      { title: 'Delete it', text: 'So that nobody taps it later by mistake. If police are investigating, wait until the officer says you may.' },
     ],
   },
   {
@@ -43,7 +43,7 @@ export const CHANNELS: Channel[] = [
         'ScamShield app: choose Report a Scam and add your screenshot.',
       ] },
       { title: 'Block the sender', text: 'In the email menu, choose Block sender (the wording differs a little between apps).' },
-      { title: 'Delete it', text: 'Delete the email, then empty the Bin or Trash.' },
+      { title: 'Delete it', text: 'Delete the email, then empty the Bin or Trash. If police are investigating, keep it until the officer says you may delete.' },
     ],
   },
   {
@@ -57,7 +57,7 @@ export const CHANNELS: Channel[] = [
         'ScamShield app: choose Report a Scam and add your screenshot.',
       ] },
       { title: 'Block the sender', text: 'In the same menu, choose Block. Leave any group you were added to.' },
-      { title: 'Delete the chat', text: 'If it pretended to be someone you know, call that person on their usual number and tell them.' },
+      { title: 'Delete the chat', text: 'If police are investigating, keep it until the officer says you may delete. If it pretended to be someone you know, call that person on their usual number and tell them.' },
     ],
   },
   {
@@ -85,7 +85,7 @@ export const CHANNELS: Channel[] = [
         'Also send it to ScamShield, with your screenshot.',
       ] },
       { title: 'Block the account', text: 'From the same menu, choose Block.' },
-      { title: 'Delete the conversation', text: 'Remove the chat, and warn friends if the account copied someone you know.' },
+      { title: 'Delete the conversation', text: 'If police are investigating, keep it until the officer says you may delete. Otherwise remove the chat, and warn friends if the account copied someone you know.' },
     ],
   },
   {

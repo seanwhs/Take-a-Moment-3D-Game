@@ -40,7 +40,7 @@ export default function Help() {
       </section>
 
       <p className="max-w-3xl text-lg">
-        Nothing lost, and you only want to get rid of it? <Link to="/report" className="text-link font-bold">Delete, block and report it</Link>. You can also <Link to="/card" className="text-link font-bold">make a fridge card</Link> with the people to call.
+        Nothing lost, and you only want to get rid of it? <Link to="/report" className="text-link font-bold">Report, block and delete it</Link>. You can also <Link to="/card" className="text-link font-bold">make a fridge card</Link> with the people to call.
       </p>
 
       <section aria-labelledby="follow-h" className="bg-pause-soft max-w-3xl space-y-3 rounded-xl border-2 border-pause p-6">
