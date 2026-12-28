@@ -11,7 +11,11 @@ import { useEffect, useState } from 'react'
 
 const links = [
   ...kindsPresent.map((k) => ({ to: `/library?kind=${KIND_META[k].param}`, label: KIND_META[k].plural })),
-  { to: '/play', label: 'Play' },
+  { to: '/play', label: '3D Play' },
+  { to: '/practice', label: 'Practice' },
+  { to: '/academy', label: 'Academy' },
+  { to: '/family', label: 'Family safety' },
+  { to: '/progress', label: 'My progress' },
   { to: '/report', label: 'Block & report' },
   { to: '/check', label: 'Check a message' },
   { to: '/help', label: 'Get help' },

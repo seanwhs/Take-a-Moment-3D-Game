@@ -59,6 +59,14 @@ export default function Home() {
         </section>
       )}
 
+      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-6" aria-labelledby="journey-h">
+        <h2 id="journey-h" className="font-display text-3xl font-extrabold">Your safety journey</h2>
+        <p className="mt-2 max-w-2xl text-lg text-muted-foreground">Practise real-life decisions, learn at your pace and build a family plan. Your progress stays on this device.</p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[['/practice','Scenario practice','Try six everyday situations without risk.'],['/academy','Safety Academy','Follow short, practical learning pathways.'],['/family','Family Safety','Create a shared plan to verify urgent requests.'],['/progress','My Progress','Review your practice and achievements.']].map(([to,title,desc])=><Link key={to} to={to} className="rounded-xl border-2 bg-card p-5 no-underline transition hover:border-primary"><span className="block text-lg font-bold">{title}</span><span className="mt-2 block text-sm text-muted-foreground">{desc}</span><span className="mt-4 block font-bold text-link">Explore →</span></Link>)}
+        </div>
+      </section>
+
       <section className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
         <div className="bg-primary text-primary-foreground grid gap-6 rounded-2xl p-7 sm:p-10 md:grid-cols-[1.4fr_1fr] md:items-center">
           <div className="space-y-3">

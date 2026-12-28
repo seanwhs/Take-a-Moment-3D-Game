@@ -33,6 +33,8 @@ export default function Check() {
   useTitle('Check a message')
   const [answers, setAnswers] = useState<Answer[]>(FLAGS.map(() => undefined))
   const [via, setVia] = useState<Via>('text')
+  const [message, setMessage] = useState('')
+  const [messageChecked, setMessageChecked] = useState(false)
   const answered = answers.filter((a) => a !== undefined).length
   const flags = answers.filter(Boolean).length
   const hotline = siteConfig.helplines[0]
@@ -58,6 +60,15 @@ export default function Check() {
       <p className="mt-3 max-w-2xl text-lg">
         Think of the message, call or email you are unsure about. Answer each question with Yes or No. Nothing you choose here is saved or sent.
       </p>
+
+      <section className="mt-7 rounded-2xl border-2 bg-card p-5 sm:p-6">
+        <h2 className="font-display text-2xl font-extrabold">Quick message review</h2>
+        <p className="mt-2 text-muted-foreground">Paste a suspicious message to highlight possible warning signs on this device. Text is not uploaded or saved. This is a simple checklist, not an AI verdict or proof that a message is genuine.</p>
+        <label htmlFor="message-review" className="mt-4 block font-bold">Message or email text</label>
+        <textarea id="message-review" value={message} onChange={e=>{setMessage(e.target.value);setMessageChecked(false)}} rows={4} maxLength={5000} placeholder="Paste the message here. Remove personal details first." className="mt-2 w-full rounded-lg border-2 border-input bg-background p-3 text-base" />
+        <div className="mt-3 flex flex-wrap items-center gap-3"><Button type="button" disabled={!message.trim()} onClick={()=>setMessageChecked(true)}>Review warning signs</Button><span className="text-sm text-muted-foreground">{message.length}/5000 characters</span></div>
+        {messageChecked && (()=>{const tests=[['Urgency or deadline',/urgent|immediately|within \d+ hours|today only|act now|suspended|limited time/i],['Money or payment request',/transfer|pay|payment|deposit|fee|refund|bank account/i],['Codes or credentials',/otp|one.time|password|pin|passcode|verification code|login/i],['Link or contact prompt',/https?:\/\/|www\.|click here|tap here|call this number/i],['Threat or emotional pressure',/arrest|fine|police|legal action|account.*block|secret|do not tell/i]] as const;const found=tests.filter(([,re])=>re.test(message));return <div className="mt-5 rounded-xl border-2 p-4" aria-live="polite"><p className="font-bold">{found.length?`${found.length} possible warning pattern${found.length===1?'':'s'} found`:'No obvious pattern detected'}</p><p className="mt-1 text-sm text-muted-foreground">This result is based only on words in the pasted text. Context matters; a message may be fraudulent without matching these patterns.</p>{found.length>0&&<ul className="mt-3 list-disc space-y-1 pl-5">{found.map(([label])=><li key={label}>{label}</li>)}</ul>}<p className="mt-3 font-semibold">Do not use links or phone numbers in an unexpected message. Verify independently through an official app, website or known contact.</p></div>})()}
+      </section>
 
       <div className="mt-6">
         <label htmlFor="via" className="mb-2 block text-lg font-bold">How did it reach you?</label>

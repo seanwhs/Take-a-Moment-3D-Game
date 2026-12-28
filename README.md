@@ -100,3 +100,33 @@ Text-size buttons (3 steps), a high-contrast mode, large touch targets, visible 
 - Seed content: the book, 7 comics, video and handout you supplied, plus two short stories lifted from the book's text (`content/stories/`). Delete them if you don't want them.
 - "The Fridge Drawing That Stopped a Scam" was supplied in two versions; both are included.
 - PDF pages are shown as images, so their text can't be selected or read by a screen reader. For accessibility, consider also adding text (a `.md` story or a `.docx`) for important comics.
+
+## Take a Moment 2.0 modules
+
+This evolution keeps the original React/Vite application, Singapore help resources, content library, accessibility preferences and lazy-loaded 3D Pause Room. It adds six connected experiences:
+
+1. **The Pause Room** — the existing 3D game, plus `/practice`, a lightweight scenario-practice mode with six branching-free decision simulations and feedback.
+2. **Scam Checker** — the existing five-question private assessment, plus an on-device text pattern review. The text review is heuristic only; it does not prove a message is genuine or fraudulent.
+3. **Safety Academy** — `/academy`, six learning pathways with lesson completion and links into the existing library and game.
+4. **Knowledge Library** — the existing `/library` content catalogue remains intact and is linked from the academy.
+5. **Family Safety** — `/family`, a local family checklist and printable safety plan. The app deliberately does not ask users to enter or store their actual family verification phrase.
+6. **My Progress** — `/progress`, local attempt history, course completion, achievements and JSON export/reset.
+
+### Local-first progress
+
+The new modules store their progress in `localStorage` under `tam-v2-progress`. No account or server is required. The family checklist and learning history remain on the current browser/device. Users can export their progress from My Progress. Clearing browser storage will remove it.
+
+### Run locally
+
+```bash
+npm ci
+npm run dev
+```
+
+### Production build
+
+```bash
+npm run build
+```
+
+The AI message analysis, OCR, cross-device synchronisation, classroom administration and organisational accounts described in the broader product vision are not included in this client-only release. The message review added to `/check` uses transparent local keyword heuristics and should not be treated as an AI classifier or a security guarantee.

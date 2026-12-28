@@ -37,6 +37,12 @@ export interface Result {
   loss: number
 }
 
+/** An immutable record of one completed play-through. */
+export interface ScenarioAttempt extends Result {
+  scenarioId: string
+  attemptedAt: string
+}
+
 export const flatChoices = (list: Choice[]): Choice[] => list.flatMap((c) => [c, ...(c.then ? flatChoices(c.then.choices) : [])])
 
 export const STAGES = ['Hook', 'Pressure', 'Doorway', 'Harvest', 'Cash out'] as const

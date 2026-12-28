@@ -13,6 +13,10 @@ import Report from '@/pages/Report'
 import FridgeCard from '@/pages/FridgeCard'
 import About from '@/pages/About'
 import NotFound from '@/pages/NotFound'
+import Academy from '@/pages/Academy'
+import Family from '@/pages/Family'
+import ProgressPage from '@/pages/Progress'
+import Practice from '@/pages/Practice'
 
 // The 3D game is loaded only when someone opens it, so the rest of the site stays light.
 const Play = lazy(() => import('@/pages/Play'))
@@ -46,6 +50,10 @@ export default function App() {
             <Route path="/library" element={<Library />} />
             <Route path="/read/:kind/:slug" element={<ItemPage />} />
             <Route path="/check" element={<Check />} />
+            <Route path="/practice" element={<Practice />} />
+            <Route path="/academy" element={<Academy />} />
+            <Route path="/family" element={<Family />} />
+            <Route path="/progress" element={<ProgressPage />} />
             <Route path="/play" element={<Suspense fallback={<p className="p-10 text-lg" role="status">Loading the game…</p>}><Play /></Suspense>} />
             <Route path="/report" element={<Report />} />
             <Route path="/card" element={<FridgeCard />} />
