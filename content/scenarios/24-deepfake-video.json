@@ -1,0 +1,73 @@
+{
+  "id": "deepfake-video",
+  "order": 12.4,
+  "title": "The video call from my son",
+  "device": "laptop",
+  "channel": "Video chat",
+  "from": "“Wei Ming (son)” — unknown number, video face looks right",
+  "time": "10:55 pm",
+  "message": "Ma, please don’t tell Pa. I had an accident at the resort abroad — someone is hurt. I must settle with the police tonight or I will be charged. Send S$3,000 to this agent’s account. The video proves it’s me!",
+  "genuine": false,
+  "reach": 5,
+  "hint": "His face moved like his, and his voice sounded like his. In 2026 that no longer proves he is there. Who else could you reach in sixty seconds?",
+  "flags": [
+    "Frightening",
+    "Keep it secret",
+    "Money tonight",
+    "Familiar face and voice",
+    "Number you don’t recognise"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Send it. That is my son's face on my screen.",
+      "outcome": "risky",
+      "loss": 3000,
+      "feedback": "A few seconds of family video is enough to build a moving mask, and a short sample of his voice is enough to speak. There was no accident. The “agent” collects within minutes, and the calls keep coming while you panic."
+    },
+    {
+      "id": "b",
+      "label": "Close the call, and ring his number — the one from my contacts.",
+      "outcome": "safe",
+      "feedback": "Your son picks up, home and confused, about to sleep. Sixty seconds and the whole night was saved. From now, a video face without a callback is proof of nothing."
+    },
+    {
+      "id": "c",
+      "label": "Stay on the line a minute longer to hear the whole story.",
+      "then": {
+        "message": "A man in a police-style uniform leans into the camera: “Madam, your son is in our custody. Pay the settlement now, or this becomes a public case and his employer is told. Do not contact anyone first — it would insult the investigation.”",
+        "choices": [
+          {
+            "id": "c1",
+            "label": "Pay the settlement to protect him from the charges.",
+            "outcome": "risky",
+            "loss": 3000,
+            "feedback": "The “officer” and the “son” are the same script. Uniforms, badges and backdrops are digital clothes bought with the video mask. Real investigations arrive through lawyers and phone calls to your own number — not through secrecy from you."
+          },
+          {
+          "id": "c2",
+          "label": "Say “I will call his office and the police” and end it.",
+          "outcome": "safe",
+          "feedback": "Threats dissolve when you stop agreeing to their terms. Calling your son's known number and the police hotline turned the night inside out — the scammers had no answer for a real telephone line."
+          },
+          {
+            "id": "c3",
+            "label": "Ask the “son” one family question the real one would answer instantly.",
+            "outcome": "risky",
+            "loss": 0,
+            "feedback": "Staying with it, even to test it, keeps you inside their room where each minute is pressure. Whatever answer came — “it's a real video call”, they had time to read you. Hang up and verify outside the call."
+          }
+        ]
+      }
+    },
+    {
+      "id": "d",
+      "label": "Do not answer the money, but message Pa and my daughter first.",
+      "outcome": "safe",
+      "feedback": "Scam emergency calls live on one fuel: your isolation. A family message, sent before you agreed to anything, is what a family plan is for."
+    }
+  ],
+  "analysis": "AI masks now borrow faces and voices from public video. What the scam cannot change is the method: an emergency tonight, a payment to a stranger, and a secret from everyone who could check. A real crisis survives verification; a fake one cannot wait for it.",
+  "safeAction": "End the call. Phone your son on the number you saved, and wake someone you trust before any transfer. The family check-in routine is made for exactly this call.",
+  "chapter": "new-frontiers-scams-in-the-age-of-ai"
+}

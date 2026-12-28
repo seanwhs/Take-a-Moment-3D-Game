@@ -1,0 +1,50 @@
+{
+  "id": "utility-shutdown",
+  "order": 4.5,
+  "title": "The shutdown notice",
+  "device": "landline",
+  "channel": "Phone call",
+  "from": "Automated voice: “Power provider”",
+  "time": "1:12 pm",
+  "message": "Final notice. Your electricity will be switched off in two hours unless you pay an overdue balance now. Press 1 to pay by card, or stay on the line.",
+  "genuine": false,
+  "reach": 4,
+  "hint": "Real utilities write to you and use your official app. They do not threaten to go dark in two hours over an automated call.",
+  "flags": [
+    "Threat",
+    "Urgency",
+    "Asks for a card",
+    "Automated voice"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Press 1 and pay by card before the lights go off.",
+      "outcome": "risky",
+      "loss": 260,
+      "feedback": "The payment page is a shell that collects your card. Your power was never going off; the balance was made up to make you hurry."
+    },
+    {
+      "id": "b",
+      "label": "Hang up, then open the utility’s official app to check for any overdue amount.",
+      "outcome": "safe",
+      "feedback": "The app shows your account is clear. You checked through a door you chose, and the fear dissolved."
+    },
+    {
+      "id": "c",
+      "label": "Stay on the line and ask them to email an invoice.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The invoice arrives from a look-alike address with a payment link to a site that is not the utility. An email sent on the scammer’s own terms is still the scammer’s door."
+    },
+    {
+      "id": "d",
+      "label": "Hang up and call the official number printed on last month’s real bill.",
+      "outcome": "safe",
+      "feedback": "The genuine company confirms nothing is overdue, and thanks you for flagging the call."
+    }
+  ],
+  "analysis": "Automated shutdown calls are scare tactics. They bank on your dread of a dark house. The tell is the timing: real disconnection comes by written notice with days to act, never a two-hour countdown on a robocall.",
+  "safeAction": "Hang up. Check your account in the official app or call the number on your paper bill, not a number the caller gives you.",
+  "chapter": "fake-messages-links-and-qr-codes"
+}

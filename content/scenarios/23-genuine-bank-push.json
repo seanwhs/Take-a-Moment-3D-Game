@@ -1,0 +1,38 @@
+{
+  "id": "genuine-bank-push",
+  "order": 2.8,
+  "title": "The alert from your own app",
+  "device": "phone",
+  "channel": "Push notification",
+  "from": "Your bank’s app",
+  "time": "2:47 pm",
+  "message": "Card alert: S$126.40 at FairPrice Xtra. Was this you? If not, tap NO inside this app and we will lock the card and call you.",
+  "genuine": true,
+  "reach": 0,
+  "hint": "Where did this message come from — and does it push you a link or an outside number?",
+  "flags": [],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Tap YES or NO inside the app I already opened.",
+      "outcome": "safe",
+      "feedback": "Exactly what the bank wants you to do — and notice it happens inside the app, not at an address someone texted you."
+    },
+    {
+      "id": "b",
+      "label": "Ignore the app and ring any number that came with a similar text earlier.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "Care with the wrong door: real alerts live inside the app you installed yourself. A phone number that arrived in a text is not the same creature — and you would have walked from the safe alert into the fake one beside it."
+    },
+    {
+      "id": "c",
+      "label": "Look at the transaction in the app and decide there.",
+      "outcome": "safe",
+      "feedback": "You read it where your bank actually speaks: inside your own app. If it was not you, you were one tap from locking the card."
+    }
+  ],
+  "analysis": "Genuine security alerts ask for a yes or no inside the official app, show details only you would recognise, and never send an urgent link or a number of their choosing. Notice how calm this message is — urgency was the other kind's signature.",
+  "safeAction": "Use the app you opened yourself. When in doubt about any alert, call the number printed on the back of your card.",
+  "chapter": "otps-the-code-that-opens-the-door"
+}

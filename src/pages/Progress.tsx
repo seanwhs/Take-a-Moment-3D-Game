@@ -1,7 +1,139 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { Award, Download, Gamepad2, GraduationCap, RotateCcw } from 'lucide-react'
+import { Link } from 'react-router'
+import { Download, Gamepad2, GraduationCap, RotateCcw, ShieldCheck, Shapes, Timer } from 'lucide-react'
 import { achievements } from '@/modules/data'
-import { getProgress, unlocked, type Progress } from '@/modules/progress'
+import { getProgress, lastDays, metricValue, type Progress } from '@/modules/progress'
 import { useTitle } from '@/lib/useTitle'
-export default function ProgressPage(){useTitle('My Progress');const [p,setP]=useState<Progress>({attempts:[],completedLessons:[],completedCourses:[],checklist:[]});useEffect(()=>setP(getProgress()),[]);const badges=unlocked(p);const safe=p.attempts.filter(a=>a.safe).length;function exportData(){const blob=new Blob([JSON.stringify(p,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='take-a-moment-progress.json';a.click();URL.revokeObjectURL(url)}function reset(){if(confirm('Clear all Take a Moment 2.0 learning progress on this device? This cannot be undone.')){localStorage.removeItem('tam-v2-progress');setP({attempts:[],completedLessons:[],completedCourses:[],checklist:[]})}}return <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6"><p className="text-sm font-bold uppercase tracking-wide text-link">Your learning journey</p><h1 className="font-display mt-2 text-4xl font-black sm:text-5xl">My Progress</h1><p className="mt-4 max-w-2xl text-xl text-muted-foreground">See what you have practised and celebrate the habits you are building. Your progress is stored locally on this device.</p><div className="mt-8 grid gap-4 sm:grid-cols-3"><Metric icon={<Gamepad2/>} label="Scenarios completed" value={p.attempts.length}/><Metric icon={<GraduationCap/>} label="Lessons completed" value={p.completedLessons.length}/><Metric icon={<Award/>} label="Achievements" value={badges.length}/></div><section className="mt-8"><h2 className="text-2xl font-bold">Achievements</h2><div className="mt-4 grid gap-3 sm:grid-cols-2">{achievements.map(a=>{const yes=badges.some(b=>b.id===a.id);return <div key={a.id} className={`rounded-xl border-2 p-4 ${yes?'bg-go-soft':'bg-card opacity-75'}`}><div className="flex items-center gap-3"><span className="text-3xl">{a.icon}</span><div><p className="font-bold">{a.title}</p><p className="text-sm text-muted-foreground">{a.description}</p></div></div><p className="mt-3 text-sm font-semibold">{yes?'Unlocked':'Keep practising'}</p></div>})}</div></section><section className="mt-8 rounded-2xl border p-6"><h2 className="text-xl font-bold">Practice history</h2>{p.attempts.length?<><p className="mt-2 text-muted-foreground">{safe} safer choices across {p.attempts.length} recorded attempts.</p><ul className="mt-4 space-y-2">{[...p.attempts].reverse().slice(0,12).map((a,i)=><li key={`${a.scenarioId}-${a.date}-${i}`} className="flex justify-between gap-3 border-b py-2"><span>{a.scenarioId.replaceAll('-',' ')}</span><span className="text-sm">{a.safe?'Safer choice':'Try again'} · {new Date(a.date).toLocaleDateString()}</span></li>)}</ul></>:<p className="mt-2 text-muted-foreground">No practice attempts yet. Start with a scenario in The Pause Room.</p>}</section><div className="mt-6 flex flex-wrap gap-3"><button onClick={exportData} className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 font-bold text-primary-foreground"><Download size={16}/> Export progress</button><button onClick={reset} className="inline-flex items-center gap-2 rounded-lg border px-4 py-2 font-bold"><RotateCcw size={16}/> Reset progress</button></div></div>}
-function Metric({icon,label,value}:{icon:ReactNode;label:string;value:number}){return <div className="rounded-2xl border-2 bg-card p-5"><div className="flex items-center gap-2 text-muted-foreground">{icon}<span className="text-sm font-semibold">{label}</span></div><p className="mt-3 text-4xl font-black tabular-nums">{value}</p></div>}
+import { cn } from '@/lib/utils'
+
+export default function ProgressPage() {
+  useTitle('My Progress')
+  const [p, setP] = useState<Progress>({ attempts: [], completedLessons: [], completedCourses: [], checklist: [] })
+  useEffect(() => setP(getProgress()), [])
+  const safe = p.attempts.filter((a) => a.safe).length
+  const rate = p.attempts.length ? Math.round((safe / p.attempts.length) * 100) : 0
+  const days = lastDays(p, 14)
+  const maxDay = Math.max(1, ...days.map((d) => d.total))
+  function bestStreak() {
+    let best = 0, cur = 0
+    for (const a of p.attempts) { cur = a.safe ? cur + 1 : 0; if (cur > best) best = cur }
+    return best
+  }
+  function exportData() {
+    const blob = new Blob([JSON.stringify(p, null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'take-a-moment-progress.json'
+    a.click()
+    URL.revokeObjectURL(url)
+  }
+  function reset() {
+    if (confirm('Clear all Take a Moment learning progress on this device? This cannot be undone.')) {
+      localStorage.removeItem('tam-v2-progress')
+      setP({ attempts: [], completedLessons: [], completedCourses: [], checklist: [] })
+    }
+  }
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <p className="text-sm font-bold uppercase tracking-wide text-link">Your learning journey</p>
+      <h1 className="font-display mt-2 text-4xl font-black sm:text-5xl">My Progress</h1>
+      <p className="mt-4 max-w-2xl text-xl text-muted-foreground">See what you have practised and celebrate the habits you are building. Your progress is stored locally on this device.</p>
+
+      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        <Metric icon={<Gamepad2 />} label="Scenarios completed" value={p.attempts.length} />
+        <Metric icon={<ShieldCheck />} label="Safer-choice rate" value={rate} suffix="%" />
+        <Metric icon={<GraduationCap />} label="Lessons completed" value={p.completedLessons.length} />
+      </div>
+
+      <section className="mt-8 rounded-2xl border-2 bg-card p-6">
+        <h2 className="text-2xl font-bold">Practising over the last two weeks</h2>
+        <p className="mt-1 text-muted-foreground">Bars show days you practised. Green is a safer choice; red is a try worth repeating — both are how the habit gets built.</p>
+        <div className="mt-5 flex items-end gap-1.5" aria-hidden>
+          {days.map((d) => (
+            <div key={d.label} className="flex flex-1 flex-col items-center gap-1">
+              <div className="bg-secondary flex h-28 w-full items-end justify-center overflow-hidden rounded">
+                {d.total > 0 && (
+                  <div className="flex w-full flex-col justify-end" style={{ height: `${Math.max(6, (d.total / maxDay) * 100)}%` }} title={`${d.safe} safer · ${d.total - d.safe} to revisit`}>
+                    {d.total > d.safe && <div className="bg-stop/70 w-full" style={{ height: `${((d.total - d.safe) / d.total) * 100}%` }} />}
+                    <div className="bg-go w-full" style={{ height: `${(d.safe / d.total) * 100}%` }} />
+                  </div>
+                )}
+              </div>
+              <span className="text-muted-foreground text-[11px] font-semibold">{d.label}</span>
+            </div>
+          ))}
+        </div>
+        <p className="text-muted-foreground mt-4 flex items-center gap-2 font-semibold text-lg"><Timer className="size-5" /> Best streak of safer choices: {bestStreak()}</p>
+      </section>
+
+      <section className="mt-8">
+        <h2 className="text-2xl font-bold">Achievements</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          {achievements.map((a) => {
+            const v = Math.min(metricValue(a, p), a.goal)
+            const yes = v >= a.goal
+            return (
+              <div key={a.id} className={cn('rounded-xl border-2 p-4', yes ? 'bg-go-soft' : 'bg-card')}>
+                <div className="flex items-center gap-3">
+                  <span className="text-3xl" aria-hidden>{a.icon}</span>
+                  <div>
+                    <p className="font-bold">{a.title}</p>
+                    <p className="text-sm text-muted-foreground">{a.description}</p>
+                  </div>
+                </div>
+                <div className="mt-3" role="progressbar" aria-valuemin={0} aria-valuemax={a.goal} aria-valuenow={v} aria-label={a.title}>
+                  <div className="bg-secondary h-2 rounded-full"><div className={cn('h-2 rounded-full', yes ? 'bg-go' : 'bg-pause')} style={{ width: `${(v / a.goal) * 100}%` }} /></div>
+                </div>
+                <p className="text-muted-foreground mt-2 text-sm font-semibold">{yes ? 'Unlocked' : v === 0 ? 'Not started' : `So far: ${v} of ${a.goal}`}</p>
+              </div>
+            )
+          })}
+        </div>
+      </section>
+
+      <section className="mt-8 rounded-2xl border bg-card p-6">
+        <h2 className="text-2xl font-bold">Practice history</h2>
+        {p.attempts.length ? (
+          <>
+            <p className="mt-2 text-muted-foreground">{safe} safer choices across {p.attempts.length} recorded attempts — in the Pause Room ({p.attempts.filter((a) => a.source === 'pause-room').length}) and practice mode ({p.attempts.filter((a) => a.source !== 'pause-room').length}).</p>
+            <ul className="mt-4 space-y-2">
+              {[...p.attempts].reverse().slice(0, 14).map((a, i) => (
+                <li key={`${a.scenarioId}-${a.date}-${i}`} className="flex flex-wrap items-center justify-between gap-3 border-b py-2 last:border-b-0">
+                  <span className="font-semibold">{a.label ?? a.scenarioId.replaceAll('-', ' ')}</span>
+                  <span className="text-muted-foreground flex items-center gap-2 text-sm">
+                    {a.source === 'pause-room'
+                      ? <span className="bg-secondary inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold"><Shapes className="size-3.5" /> Pause Room</span>
+                      : <span className="bg-secondary inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold">Practice mode</span>}
+                    <span className={a.safe ? 'text-go font-bold' : 'text-stop font-bold'}>{a.safe ? 'Safer choice' : 'Try again'}</span>
+                    · {new Date(a.date).toLocaleDateString()}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <p className="mt-2 text-muted-foreground">No practice yet. The Pause Room is a gentle place to start — or try Practice mode for quick screens.</p>
+        )}
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link to="/play" className="text-link font-bold underline">Open The Pause Room →</Link>
+          <Link to="/practice" className="text-link font-bold underline">Try Practice mode →</Link>
+        </div>
+      </section>
+
+      <div className="mt-6 flex flex-wrap gap-3">
+        <button onClick={exportData} className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 font-bold text-primary-foreground"><Download size={16} /> Export progress</button>
+        <button onClick={reset} className="inline-flex items-center gap-2 rounded-lg border px-4 py-2 font-bold"><RotateCcw size={16} /> Reset progress</button>
+      </div>
+    </div>
+  )
+}
+
+function Metric({ icon, label, value, suffix }: { icon: ReactNode; label: string; value: number; suffix?: string }) {
+  return (
+    <div className="rounded-2xl border-2 bg-card p-5">
+      <div className="flex items-center gap-2 text-muted-foreground">{icon}<span className="text-sm font-semibold">{label}</span></div>
+      <p className="mt-3 text-4xl font-black tabular-nums">{value}{suffix}</p>
+    </div>
+  )
+}

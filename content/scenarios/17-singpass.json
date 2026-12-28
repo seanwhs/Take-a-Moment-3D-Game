@@ -1,0 +1,49 @@
+{
+  "id": "singpass",
+  "order": 2.2,
+  "title": "The account you never asked to update",
+  "device": "phone",
+  "channel": "SMS",
+  "time": "9:03 am",
+  "message": "Singpass: verification required. Your access will be suspended in 24 hours. Update your details now: [link]",
+  "genuine": false,
+  "reach": 4,
+  "hint": "Would a national login service send you an urgent link in a text?",
+  "flags": [
+    "Urgency",
+    "Link you don’t know",
+    "Asks for a login",
+    "Impersonation"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Open the link and sign in to check.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The page copies your ID and password the moment you type them. No money left your account today — but someone now holds your digital identity, and they will come back with a plan for it."
+    },
+    {
+      "id": "b",
+      "label": "Open the official app on my phone instead, and look there.",
+      "outcome": "safe",
+      "feedback": "You stepped out of the message and used a door you chose. Nothing is wrong inside the app. The text is fake."
+    },
+    {
+      "id": "c",
+      "label": "Forward it to the family group chat and ask.",
+      "outcome": "ok",
+      "feedback": "Asking family is never a bad move — and you did not touch the link. Next time, skip straight to the official app; you will reach the same answer on your own."
+    },
+    {
+      "id": "d",
+      "label": "Delete it without reporting.",
+      "outcome": "ok",
+      "feedback": "You clicked nothing, so your details are safe. Reporting it to ScamShield would also put up a shield for the next person, using a screenshot first."
+    }
+  ],
+  "analysis": "Credential phishing copies whichever login a country trusts most. The 24-hour suspension is invented pressure: real services do not ask you to fix logins through links sent to your phone.",
+  "safeAction": "Never sign in from a message link. Open the official app yourself, and call the official helpline if the app shows no problem but the message insists on one.",
+  "from": "+65 8•• •• 730",
+  "chapter": "the-verify-routine"
+}

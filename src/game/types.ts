@@ -41,6 +41,8 @@ export interface Result {
 export interface ScenarioAttempt extends Result {
   scenarioId: string
   attemptedAt: string
+  /** True when the player used the hint before choosing. */
+  hintUsed?: boolean
 }
 
 export const flatChoices = (list: Choice[]): Choice[] => list.flatMap((c) => [c, ...(c.then ? flatChoices(c.then.choices) : [])])

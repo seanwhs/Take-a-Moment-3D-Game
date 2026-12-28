@@ -3,6 +3,8 @@ import { Link } from 'react-router'
 import { Check as CheckIcon, Flag, Phone, RotateCcw, X } from 'lucide-react'
 import { CleanUp } from '@/components/CleanUp'
 import { CHANNELS, type Via } from '@/lib/cleanup'
+import { findPatterns, segmentMessage } from '@/lib/patterns'
+import { glossary } from '@/lib/glossary'
 import { ReadAloud } from '@/components/ReadAloud'
 import { Button } from '@/components/ui/button'
 import { items, itemPath } from '@/lib/library'
@@ -67,7 +69,34 @@ export default function Check() {
         <label htmlFor="message-review" className="mt-4 block font-bold">Message or email text</label>
         <textarea id="message-review" value={message} onChange={e=>{setMessage(e.target.value);setMessageChecked(false)}} rows={4} maxLength={5000} placeholder="Paste the message here. Remove personal details first." className="mt-2 w-full rounded-lg border-2 border-input bg-background p-3 text-base" />
         <div className="mt-3 flex flex-wrap items-center gap-3"><Button type="button" disabled={!message.trim()} onClick={()=>setMessageChecked(true)}>Review warning signs</Button><span className="text-sm text-muted-foreground">{message.length}/5000 characters</span></div>
-        {messageChecked && (()=>{const tests=[['Urgency or deadline',/urgent|immediately|within \d+ hours|today only|act now|suspended|limited time/i],['Money or payment request',/transfer|pay|payment|deposit|fee|refund|bank account/i],['Codes or credentials',/otp|one.time|password|pin|passcode|verification code|login/i],['Link or contact prompt',/https?:\/\/|www\.|click here|tap here|call this number/i],['Threat or emotional pressure',/arrest|fine|police|legal action|account.*block|secret|do not tell/i]] as const;const found=tests.filter(([,re])=>re.test(message));return <div className="mt-5 rounded-xl border-2 p-4" aria-live="polite"><p className="font-bold">{found.length?`${found.length} possible warning pattern${found.length===1?'':'s'} found`:'No obvious pattern detected'}</p><p className="mt-1 text-sm text-muted-foreground">This result is based only on words in the pasted text. Context matters; a message may be fraudulent without matching these patterns.</p>{found.length>0&&<ul className="mt-3 list-disc space-y-1 pl-5">{found.map(([label])=><li key={label}>{label}</li>)}</ul>}<p className="mt-3 font-semibold">Do not use links or phone numbers in an unexpected message. Verify independently through an official app, website or known contact.</p></div>})()}
+        {messageChecked && (() => {
+          const found = findPatterns(message)
+          return (
+            <div className="mt-5 space-y-4 rounded-xl border-2 p-4" aria-live="polite">
+              <p className="font-bold">{found.length ? `${found.length} possible warning pattern${found.length === 1 ? '' : 's'} found` : 'No obvious pattern detected'}</p>
+              <p className="text-sm text-muted-foreground">This result is based only on words in the pasted text. Context matters; a message may be fraudulent without matching these patterns — and a clumsy honest message can match by accident.</p>
+              <p className="bg-muted whitespace-pre-wrap rounded-lg p-4 text-lg leading-relaxed">
+                {segmentMessage(message).map((s, i) => s.label
+                  ? <mark key={i} title={s.label} className="bg-stop-soft text-stop rounded px-0.5 font-semibold">{s.text}</mark>
+                  : <span key={i}>{s.text}</span>)}
+              </p>
+              {found.length > 0 && (
+                <ul className="list-disc space-y-1.5 pl-5">
+                  {found.map((t) => {
+                    const g = t.glossary ? glossary.find((x) => x.id === t.glossary) : undefined
+                    return (
+                      <li key={t.id}>
+                        {t.label}
+                        {g && <> — <Link to={`/glossary?find=${encodeURIComponent(g.term)}`} className="text-link font-bold underline">what is that? ({g.term})</Link></>}
+                      </li>
+                    )
+                  })}
+                </ul>
+              )}
+              <p className="font-semibold">Do not use links or phone numbers in an unexpected message. Verify independently through an official app, website or known contact.</p>
+            </div>
+          )
+        })()}
       </section>
 
       <div className="mt-6">

@@ -18,6 +18,7 @@ const links = [
   { to: '/progress', label: 'My progress' },
   { to: '/report', label: 'Block & report' },
   { to: '/check', label: 'Check a message' },
+  { to: '/glossary', label: 'Scam dictionary' },
   { to: '/help', label: 'Get help' },
 ]
 

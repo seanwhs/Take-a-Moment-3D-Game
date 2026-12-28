@@ -1,0 +1,51 @@
+{
+  "id": "refund-overpay",
+  "order": 8.5,
+  "title": "The refund that went too far",
+  "device": "laptop",
+  "channel": "Email",
+  "from": "“billing@shopee-support-pay.com”",
+  "time": "5:40 pm",
+  "message": "Our system over-refunded you S$480 by mistake. Please return the extra to this account within 24 hours or our finance team will reverse it and charge a fee. Proof of the original payment is attached.",
+  "genuine": false,
+  "reach": 5,
+  "hint": "You did buy from this shop recently, so it feels believable. Check what the domain really is, and whether the refund exists in your own bank app.",
+  "flags": [
+    "Plausible",
+    "Look-alike domain",
+    "Urgency",
+    "Attachment",
+    "Asks for a transfer"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Download the attachment, then transfer the S$480 to “fix” the mistake.",
+      "outcome": "risky",
+      "loss": 480,
+      "feedback": "The attachment was a disguised installer, and there was never an over-refund. You sent real money to a stranger, and the file opened a second door on your laptop."
+    },
+    {
+      "id": "b",
+      "label": "Open my bank app and my real marketplace orders to see what actually happened.",
+      "outcome": "safe",
+      "feedback": "Your refund was the correct amount. Nothing is overpaid. The email is invented, and you did not owe it a reply."
+    },
+    {
+      "id": "c",
+      "label": "Reply and ask them for a manager’s number to sort it out.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "Replying confirms your email is live and hands the scammer your attention. The “manager” is the same person wearing a different name."
+    },
+    {
+      "id": "d",
+      "label": "Report the email as phishing and check the shop only through its real app.",
+      "outcome": "safe",
+      "feedback": "You treated an unsolicited email exactly right: report it, and do your checking inside the app you opened yourself."
+    }
+  ],
+  "analysis": "Refund and overpayment scams ride on real transactions. They use a look-alike domain and a false urgency to make you send money you were never asked to send. Genuine companies adjust your account themselves — they do not rush you to wire them back.",
+  "safeAction": "Do not reply or open the attachment. Check your real order and refund inside the official app, and report the email as phishing.",
+  "chapter": "fake-messages-links-and-qr-codes"
+}

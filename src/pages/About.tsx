@@ -20,6 +20,8 @@ export default function About() {
           <li>In a comic, use the Back and Next buttons, the left and right arrow keys, or swipe.</li>
           <li><strong>Read aloud</strong> speaks books, stories and the block-and-report steps, if your device supports it.</li>
           <li>Handouts have a Print button. A printed page on the fridge is a good reminder.</li>
+          <li>The Pause Room has optional sound; a mute button and a Text-only mode are always on the page itself.</li>
+          <li>The <Link to="/glossary" className="text-link font-bold">Scam dictionary</Link> names each trick in plain words — nothing there requires perfect spelling or tech language.</li>
         </ul>
       </section>
       <p><Link to="/library" className="text-link text-lg font-bold">Browse the library</Link></p>

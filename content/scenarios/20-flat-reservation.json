@@ -1,0 +1,49 @@
+{
+  "id": "flat-reservation",
+  "order": 7.2,
+  "title": "The viewing you must pay for",
+  "device": "phone",
+  "channel": "Marketplace",
+  "time": "1:55 pm",
+  "message": "Good news, the HDB flat is still available! Many viewings today. Transfer S$500 reservation fee now and I will hold it for you and send the keys tomorrow. Owner is overseas, so PayNow only.",
+  "genuine": false,
+  "reach": 5,
+  "hint": "Would a real agent take your money before you ever saw the flat, on a payment that cannot be reversed?",
+  "flags": [
+    "Too eager",
+    "Asks for money",
+    "Cannot meet in person",
+    "Irreversible payment"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Pay the S$500 — another family wants it tonight.",
+      "outcome": "risky",
+      "loss": 500,
+      "feedback": "The flat was never his, or never existed. After the payment, “Agent Kevin” goes quiet, or asks for a little more for the “contract stamping”."
+    },
+    {
+      "id": "b",
+      "label": "Say I will only pay after viewing the flat with the owner or a registered agent, in person.",
+      "outcome": "safe",
+      "feedback": "Scam rentals evaporate at the word “in person”. A real agent is happy for you to view first and pay through proper channels."
+    },
+    {
+      "id": "c",
+      "label": "Ask him for his agency licence number and photos from inside the flat today.",
+      "outcome": "ok",
+      "feedback": "Healthy suspicion — but you are still in conversation with him, and the licence can be copied from a real agent. The stronger move: verify through the listings portal and the agency's official line, not through him."
+    },
+    {
+      "id": "d",
+      "label": "Report the listing in the marketplace app and keep looking.",
+      "outcome": "safe",
+      "feedback": "You paid nothing and warned the platform. Reporting takes a minute and protects the next searcher."
+    }
+  ],
+  "analysis": "Rental and reservation scams collect non-refundable “fees” from people who cannot see the flat. Urgency and “overseas owner” are scripts that remove the one thing that stops the scam: a real viewing, in person, before any money moves.",
+  "safeAction": "Never reserve with money. View the flat, check the agent against the official registry, and pay only through documented channels after signing.",
+  "from": "“Agent Kevin” — replies within a minute",
+  "chapter": "anatomy-of-a-scam"
+}

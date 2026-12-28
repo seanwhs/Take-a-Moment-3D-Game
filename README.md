@@ -70,16 +70,27 @@ npm run preview    # serve dist/ locally
 
 A small 3D simulation built with **React Three Fiber** (three.js for React). A message arrives on the phone, landline or laptop in a living room, and the player chooses what to do. The five lights on the wall show how far the scam gets (Hook → Cash out), a "savings jar" drains when the player is fooled, and every scenario ends with a plain explanation and a link to the matching book chapter. All money is pretend.
 
-- **Scenarios are data.** Each file in `content/scenarios/*.json` is one scenario (16 are included, 4 of them genuine messages and one a two-turn conversation). Add a file, get a scenario. The format is in `content/scenarios/README.md`.
-- **The room is code, not downloads.** It is drawn from simple shapes, so there are no model files and the game is about 250 KB gzipped. It loads only when someone opens `/play`.
-- **Accessible by design.** All text is real HTML, not drawn in 3D. Every action has a normal button, so the 3D room is optional. There is a Text-only mode, a Low graphics mode, reduced-motion support, and an automatic text fallback if WebGL isn't available.
-- **Code:** `src/game/` (scene, store, types) and `src/pages/Play.tsx`. Progress is kept in the player's own browser only.
+- **Scenarios are data.** Each file in `content/scenarios/*.json` is one scenario (**24** are included: 5 of them genuine messages, 3 branch into a second turn). Add a file, get a scenario. The format and conventions are in `content/scenarios/README.md`.
+- **The room is code, not downloads.** It is drawn from simple shapes — a furnished living room with a running wall clock, a bookshelf, an armchair, a lamp that dims on a bad call, and a savings jar that jiggles when pretend money leaves. There are no model files. It loads only when someone opens `/play`.
+- **A gentle sound layer (optional).** Every arrival makes its own soft noise (a landline ring, a phone buzz, a laptop ping), and the results have quiet chimes. All of it is synthesised with the Web Audio API — **no audio files**. One button mutes everything, and mute is remembered. Nothing plays before the player's first tap.
+- **Teaching is built into the result screen.** After a choice the player sees *"The road this message was on"* — the scam stages it actually reached — and each warning-sign chip that matches a term links into the Scam Dictionary.
+- **A ten-second "Take a moment."** The pause button opens a full breathing circle and countdown, so the site's central habit is *practised*, not just described. It respects reduced-motion and can be dismissed early.
+- **Filters and a first-time note.** The scenario list can be narrowed to not-yet-played, ones that fooled you, or a single device.
+- **Accessible by design.** All text is real HTML, not drawn in 3D. Every action has a normal button, so the 3D room is optional. There is a Text-only mode, a Low graphics mode, reduced-motion support, and an automatic text fallback if WebGL isn't available. Your results can be printed from the summary. Game progress is kept in the player's own browser only and is mirrored into My Progress.
 
 ## Report, block and delete (`/report`)
 
 Steps for text, email, chat apps, phone calls, social media and websites/QR codes. The wording lives in `src/lib/cleanup.ts` and is reused by the message checker and the game. Phone and app menus change, so check it now and then.
 
 `/card` makes a printable fridge card with trusted contacts. Books, stories and the report steps have a **Read aloud** button.
+
+## Scam Dictionary (`/glossary`)
+
+Plain-English names for the tricks — phishing, vishing, OTP, safe-account lies, invoice swaps, deepfakes, money mules — each with *how to spot it*, *what to do*, and links to the scenario that practises it and the short guide that explains it. The message checker and the game both point here, and everything is searchable by letter or word. The list is data in `src/lib/glossary.ts`; add an object, get a page anchor.
+
+## Check a message (`/check`)
+
+Five yes-or-no questions plus an on-device text review. Paste a message and the checker now **highlights the exact phrases** that raise a flag, and links each pattern to its dictionary word. It is a transparent local keyword review — it never uploads anything and never claims a message is safe.
 
 ## Customise
 
@@ -97,9 +108,23 @@ Text-size buttons (3 steps), a high-contrast mode, large touch targets, visible 
 
 ## Good to know
 
-- Seed content: the book, 7 comics, video and handout you supplied, plus two short stories lifted from the book's text (`content/stories/`). Delete them if you don't want them.
+- Seed content: the book, 7 comics, video and handout you supplied, plus four short stories lifted from the book's world (`content/stories/` — two more were added in 2.1: *Ten seconds for Uncle Kumar* and *The family phrase*). Delete them if you don't want them.
 - "The Fridge Drawing That Stopped a Scam" was supplied in two versions; both are included.
 - PDF pages are shown as images, so their text can't be selected or read by a screen reader. For accessibility, consider also adding text (a `.md` story or a `.docx`) for important comics.
+
+## What 2.1 adds (this release)
+
+No new dependencies, no servers, same local-first rules. Everything below is plain data or code in this repo:
+
+1. **Eight new scenarios** (`content/scenarios/`) — now 24 in total: Singpass/phishing, robocall utility threat, advance-fee prize, payment-detail swap, dating-app romance (branching), AI deepfake video call (branching), rental reservation, a genuine in-app bank alert, plus pattern-matched clean-up steps for each. The Pause Room summary now prints.
+2. **The Scam Dictionary** (`/glossary`) — twenty-two named tricks in plain words; searchable, letter-filterable, read-aloud friendly, cross-linked from the game's warning chips, the message checker and the home page.
+3. **Sound in The Pause Room (optional, synthesised)** — arrival rings/buzzes/pings per device, soft result chimes, a coin sparkle when the jar drops. No audio files, mute remembered, honours autoplay rules.
+4. **The room itself is lived-in** — armchair, bookshelf, lamp that dims when a scam wins, running wall clock, tea on the table, plants, skirting boards, animated scam lights, a jar that reacts to losses and a phone that buzzes across the table.
+5. **A real “Take a moment.”** — 10-second breathing overlay in the middle of the message.
+6. **“The road this message was on”** — after every risky choice the five stages become a written path, not just lights.
+7. **Smarter message checker** (`/check`) — highlights the exact matched phrases (`src/lib/patterns.ts`) and names each pattern.
+8. **Unified progress** — Pause Room results mirror into `tam-v2-progress`; My Progress gains a 14-day chart, safer-choice rate, best streak, source chips and three new achievements with progress bars (Room Explorer, Steady Hand, Halfway Scholar).
+9. **Two new printable handouts and two new stories** in `content/` — the six hang-up phrases, the weekly-habit sheet, and two fiction pieces that carry the family-phrase and hang-up lessons.
 
 ## Take a Moment 2.0 modules
 

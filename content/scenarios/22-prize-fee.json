@@ -1,0 +1,51 @@
+{
+  "id": "prize-fee",
+  "order": 7.8,
+  "title": "The winner who never entered",
+  "device": "phone",
+  "channel": "SMS",
+  "time": "8:12 pm",
+  "message": "Congratulations! Your mobile number won S$15,000 in our weekly draw. Claim within 48 hours. A small processing fee of S$45 applies: [link]",
+  "genuine": false,
+  "reach": 4,
+  "hint": "Think: when did you enter this draw? Prize scams are the only contests where you must pay to collect.",
+  "flags": [
+    "You never entered",
+    "Asks for money",
+    "Excitement",
+    "Deadline",
+    "Link you don’t know"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Pay the S$45. It is a tiny part of the prize.",
+      "outcome": "risky",
+      "loss": 45,
+      "feedback": "Now the “release team” needs a tax, then a courier charge, then a bigger bond. The S$45 was never about the money — it was about finding someone who pays."
+    },
+    {
+      "id": "b",
+      "label": "Call the number on the card they sent, to confirm it is real.",
+      "outcome": "risky",
+      "loss": 95,
+      "feedback": "“Yes, sir, you have won!” A pleasant voice, a real person, and a second fee. Every contact in the message belongs to them — that is the whole trick."
+    },
+    {
+      "id": "c",
+      "label": "Delete it. I entered nothing.",
+      "outcome": "safe",
+      "feedback": "The shortest correct answer in the room. No entry, no win. Reporting the text first would add a shield for others."
+    },
+    {
+      "id": "d",
+      "label": "Screenshot it, report it to ScamShield, then block.",
+      "outcome": "safe",
+      "feedback": "You did not gain a cent of pretend money — and you made the next person's phone quieter. That is the trade scammers fear."
+    }
+  ],
+  "analysis": "Advance-fee fraud: the “prize” is bait, the “small fee” is the product. Legitimate draws that you genuinely entered never require payment to receive your own winnings.",
+  "safeAction": "If you did not enter, delete. If you think you did, check the organiser's official website yourself — never through the message's link or number.",
+  "from": "“Rewards Dept” +65 8•• •• 402",
+  "chapter": "anatomy-of-a-scam"
+}

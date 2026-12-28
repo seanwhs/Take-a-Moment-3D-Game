@@ -8,6 +8,8 @@ const C = {
   wall: '#e6eef3', back: '#c5d6e0', floor: '#b48f66', slab: '#7d6247', rug: '#9fb6c8',
   wood: '#8b5a3a', dark: '#1d2b3a', white: '#f3f5f6', screen: '#3a7ca8', amber: '#ffc933',
   stop: '#d6372b', pause: '#f5b82e', go: '#2fa36b', sky: '#cfe9f7',
+  sofa: '#5a7e99', cushion: '#e8eef2', leaf: '#4a7c59', pot: '#c96f4a', lamp: '#f6e3b4',
+  frame: '#6b4a2f', book: ['#c9382e', '#3a7ca8', '#f5b82e', '#2fa36b', '#7a5ea6'],
 }
 
 interface SceneProps {
@@ -32,6 +34,15 @@ function useGlow(active: boolean, reduce: boolean) {
   return mat
 }
 
+/** Eases a value toward a new target, so lights and the jar move, never snap. */
+function useEased(target: number, speed = 3.2) {
+  const v = useRef(target)
+  useFrame((_, dt) => {
+    v.current += (target - v.current) * Math.min(1, dt * speed)
+  })
+  return v
+}
+
 function Device({ name, active, reduce, onDevice, children, position }: {
   name: Device; active: boolean; reduce: boolean; onDevice: (d: Device) => void
   children: React.ReactNode; position: [number, number, number]
@@ -42,6 +53,8 @@ function Device({ name, active, reduce, onDevice, children, position }: {
     ring.current.visible = active
     const s = reduce ? 1 : 1 + 0.12 * Math.sin(clock.elapsedTime * 4)
     ring.current.scale.set(s, s, 1)
+    const m = ring.current.material as THREE.MeshBasicMaterial
+    m.opacity = reduce ? 0.9 : 0.55 + 0.4 * Math.sin(clock.elapsedTime * 4)
   })
   return (
     <group
@@ -53,7 +66,7 @@ function Device({ name, active, reduce, onDevice, children, position }: {
       {children}
       <mesh ref={ring} rotation-x={-Math.PI / 2} position={[0, 0.02, 0]} visible={false}>
         <ringGeometry args={[0.38, 0.46, 40]} />
-        <meshBasicMaterial color={C.amber} />
+        <meshBasicMaterial color={C.amber} transparent opacity={0.8} />
       </mesh>
     </group>
   )
@@ -61,8 +74,15 @@ function Device({ name, active, reduce, onDevice, children, position }: {
 
 function Phone({ active, reduce }: { active: boolean; reduce: boolean }) {
   const mat = useGlow(active, reduce)
+  const g = useRef<THREE.Group>(null)
+  useFrame(({ clock }) => {
+    if (!g.current) return
+    // a phone buzzing across the tabletop
+    g.current.position.x = active && !reduce ? 0.014 * Math.sin(clock.elapsedTime * 26) : 0
+    g.current.rotation.z = active && !reduce ? 0.02 * Math.sin(clock.elapsedTime * 26 + 1) : 0
+  })
   return (
-    <group rotation={[0, 0.25, 0]}>
+    <group ref={g} rotation={[0, 0.25, 0]}>
       <RoundedBox args={[0.24, 0.03, 0.46]} radius={0.02} position={[0, 0.02, 0]} castShadow>
         <meshStandardMaterial color={C.dark} />
       </RoundedBox>
@@ -76,6 +96,10 @@ function Phone({ active, reduce }: { active: boolean; reduce: boolean }) {
 
 function Laptop({ active, reduce }: { active: boolean; reduce: boolean }) {
   const mat = useGlow(active, reduce)
+  const light = useRef<THREE.PointLight>(null)
+  useFrame(({ clock }) => {
+    if (light.current) light.current.intensity = active && !reduce ? 0.5 + 0.35 * Math.sin(clock.elapsedTime * 9) : 0
+  })
   return (
     <group rotation={[0, -0.3, 0]}>
       <RoundedBox args={[0.7, 0.03, 0.48]} radius={0.015} position={[0, 0.02, 0]} castShadow><meshStandardMaterial color="#9aa8b4" /></RoundedBox>
@@ -85,6 +109,7 @@ function Laptop({ active, reduce }: { active: boolean; reduce: boolean }) {
           <planeGeometry args={[0.62, 0.38]} />
           <meshStandardMaterial ref={mat} color="#0d1b27" emissive={active ? C.amber : C.screen} emissiveIntensity={0.1} />
         </mesh>
+        <pointLight ref={light} position={[0, 0.35, 0.25]} color={C.amber} intensity={0} distance={1.6} />
       </group>
     </group>
   )
@@ -105,19 +130,121 @@ function Landline({ active, reduce }: { active: boolean; reduce: boolean }) {
       <group ref={handset} position={[0, 0.14, 0]}>
         <RoundedBox args={[0.34, 0.06, 0.09]} radius={0.03} castShadow><meshStandardMaterial color="#a32a22" /></RoundedBox>
       </group>
+      {/* coiled cord hint */}
+      <mesh position={[0.16, 0.06, 0.14]} rotation={[Math.PI / 2, 0, 0.4]}>
+        <torusGeometry args={[0.06, 0.012, 6, 20]} />
+        <meshStandardMaterial color="#8f241d" />
+      </mesh>
+    </group>
+  )
+}
+
+/** The five scam stages on the wall. They light one by one, never all at once. */
+const STAGE_GREY = new THREE.Color('#8896a2')
+const STAGE_ON = { amber: new THREE.Color(C.pause), red: new THREE.Color(C.stop) }
+const BLACK = new THREE.Color('#000000')
+function StageLights({ lit, tone }: { lit: number; tone: 'amber' | 'red' }) {
+  const meshes = [useRef<THREE.Mesh>(null), useRef<THREE.Mesh>(null), useRef<THREE.Mesh>(null), useRef<THREE.Mesh>(null), useRef<THREE.Mesh>(null)]
+  const progress = useEased(lit, 2.2)
+  useFrame(({ clock }) => {
+    meshes.forEach((r, i) => {
+      const mesh = r.current
+      if (!mesh) return
+      const m = mesh.material as THREE.MeshStandardMaterial
+      const local = Math.min(1, Math.max(0, progress.current - i))
+      const pulse = 0.7 + 0.3 * Math.sin(clock.elapsedTime * 3 + i)
+      m.emissiveIntensity += (local * pulse - m.emissiveIntensity) * 0.18
+      m.color.copy(STAGE_GREY).lerp(STAGE_ON[tone], local)
+      m.emissive.copy(local > 0.02 ? STAGE_ON[tone] : BLACK)
+      const s = 1 + local * 0.14 * Math.sin(clock.elapsedTime * 2.2 + i * 0.9)
+      mesh.scale.set(s, s, s)
+    })
+  })
+  return (
+    <group position={[-0.5, 2.7, -2.86]}>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <mesh key={i} ref={meshes[i]} position={[i * 0.48, 0, 0]}>
+          <sphereGeometry args={[0.13, 20, 20]} />
+          <meshStandardMaterial color={STAGE_GREY} emissiveIntensity={0} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+/** Wall clock that actually runs — the room lives quietly in the background. */
+function Clock({ time }: { time: { seconds: number; minutes: number } }) {
+  const hour = useRef<THREE.Group>(null)
+  const minute = useRef<THREE.Group>(null)
+  const started = useRef<number | null>(null)
+  useFrame(({ clock }) => {
+    if (started.current === null) started.current = clock.elapsedTime
+    const el = clock.elapsedTime - started.current
+    if (hour.current) hour.current.rotation.z = (time.seconds / 43200) * Math.PI * 2 - el * 0.02
+    if (minute.current) minute.current.rotation.z = (time.minutes / 60) * Math.PI * 2 - el * 0.24
+  })
+  return (
+    <group position={[1.9, 2.45, -2.9]}>
+      <mesh><cylinderGeometry args={[0.34, 0.34, 0.06, 28]} /><meshStandardMaterial color={C.frame} /></mesh>
+      <mesh position={[0, 0, 0.04]} rotation-x={Math.PI / 2}><circleGeometry args={[0.29, 28]} /><meshStandardMaterial color="#fbfbf6" /></mesh>
+      <group ref={hour} position={[0, 0, 0.06]}><mesh position={[0, 0.08, 0]}><boxGeometry args={[0.03, 0.16, 0.015]} /><meshStandardMaterial color={C.dark} /></mesh></group>
+      <group ref={minute} position={[0, 0, 0.07]}><mesh position={[0, 0.12, 0]}><boxGeometry args={[0.022, 0.24, 0.015]} /><meshStandardMaterial color={C.dark} /></mesh></group>
+      {Array.from({ length: 12 }).map((_, i) => (
+        <mesh key={i} rotation-z={(i / 12) * Math.PI * 2} position={[0, 0, 0.05]}>
+          <mesh position={[0, 0.26, 0]}><boxGeometry args={[0.018, 0.04, 0.01]} /><meshStandardMaterial color="#7c8a96" /></mesh>
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+/** Savings jar that pulses softly when pretend money leaves. */
+function Jar({ ratio }: { ratio: number }) {
+  const level = useEased(Math.max(0.02, 0.26 * Math.min(1, Math.max(0, ratio))), 2.2)
+  const inner = useRef<THREE.Mesh>(null)
+  const pop = useRef(0)
+  const prev = useRef(ratio)
+  useFrame(() => {
+    if (prev.current - ratio > 0.001) pop.current = 1
+    prev.current = ratio
+    pop.current *= 0.92
+    if (inner.current) {
+      const h = level.current
+      inner.current.scale.y = h / 0.26
+      inner.current.position.y = 0.02 + h / 2
+      const s = 1 + pop.current * 0.16
+      inner.current.scale.x = s
+      inner.current.scale.z = s
+    }
+  })
+  return (
+    <group position={[1.0, 0.8, 0.25]}>
+      <mesh position={[0, 0.15, 0]}><cylinderGeometry args={[0.14, 0.14, 0.3, 24]} /><meshStandardMaterial color="#cfe8f5" transparent opacity={0.35} /></mesh>
+      <mesh ref={inner}><cylinderGeometry args={[0.12, 0.12, 0.26, 24]} /><meshStandardMaterial color="#e8b92f" metalness={0.5} roughness={0.35} /></mesh>
+      {/* a coin resting on top */}
+      <mesh position={[0.05, 0.31, 0.03]}><cylinderGeometry args={[0.035, 0.035, 0.012, 12]} /><meshStandardMaterial color="#d9a41f" metalness={0.6} roughness={0.3} /></mesh>
     </group>
   )
 }
 
 function Room({ s }: { s: SceneProps }) {
-  const stageColor = s.litTone === 'red' ? C.stop : C.pause
-  const jarH = Math.max(0.02, 0.26 * Math.min(1, Math.max(0, s.savingsRatio)))
   const figure = useRef<THREE.Group>(null)
+  const lampLight = useRef<THREE.PointLight>(null)
   useFrame(({ clock }) => {
-    if (!figure.current) return
-    figure.current.visible = s.threat
-    figure.current.position.y = s.reduceMotion ? 0 : 0.02 * Math.sin(clock.elapsedTime * 1.5)
+    if (figure.current) {
+      const m = figure.current.children[0] as THREE.Mesh
+      const targetMat = m?.material as THREE.MeshStandardMaterial | undefined
+      if (targetMat) {
+        targetMat.opacity += ((s.threat ? 0.85 : 0) - targetMat.opacity) * 0.04
+        figure.current.visible = targetMat.opacity > 0.02
+      }
+      figure.current.position.y = s.reduceMotion ? 0 : 0.02 * Math.sin(clock.elapsedTime * 1.5)
+    }
+    if (lampLight.current) lampLight.current.intensity += ((s.threat ? 0.25 : 0.85) - lampLight.current.intensity) * 0.03
   })
+  // time for the wall clock (the room keeps the real hour)
+  const now = new Date()
+  const clockTime = { seconds: now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds(), minutes: now.getHours() * 60 + now.getMinutes() }
 
   return (
     <>
@@ -127,8 +254,11 @@ function Room({ s }: { s: SceneProps }) {
       <mesh position={[0, 1.6, -3]} receiveShadow><boxGeometry args={[8.4, 3.2, 0.2]} /><meshStandardMaterial color={C.back} /></mesh>
       <mesh position={[-4.1, 1.6, 0]} receiveShadow><boxGeometry args={[0.2, 3.2, 6.4]} /><meshStandardMaterial color={C.wall} /></mesh>
       <mesh position={[4.1, 1.6, 0]} receiveShadow><boxGeometry args={[0.2, 3.2, 6.4]} /><meshStandardMaterial color={C.wall} /></mesh>
-      {/* rug */}
+      {/* skirting board, so walls meet floor warmly */}
+      <mesh position={[0, 0.08, -2.88]}><boxGeometry args={[8, 0.16, 0.05]} /><meshStandardMaterial color="#f2ede4" /></mesh>
+      {/* rug with a soft double ring */}
       <mesh position={[0, 0.01, -0.6]} rotation-x={-Math.PI / 2} receiveShadow><circleGeometry args={[1.9, 48]} /><meshStandardMaterial color={C.rug} /></mesh>
+      <mesh position={[0, 0.012, -0.6]} rotation-x={-Math.PI / 2}><ringGeometry args={[1.5, 1.68, 48]} /><meshStandardMaterial color="#87a1b6" /></mesh>
 
       {/* window */}
       <group position={[-2.4, 1.75, -2.88]}>
@@ -136,25 +266,77 @@ function Room({ s }: { s: SceneProps }) {
         <mesh position={[0, 0, 0.04]}><planeGeometry args={[1.6, 1.2]} /><meshStandardMaterial color={C.sky} emissive={C.sky} emissiveIntensity={0.7} /></mesh>
         <mesh position={[0, 0, 0.06]}><boxGeometry args={[0.05, 1.2, 0.02]} /><meshStandardMaterial color="#ffffff" /></mesh>
         <mesh position={[0, 0, 0.06]}><boxGeometry args={[1.6, 0.05, 0.02]} /><meshStandardMaterial color="#ffffff" /></mesh>
-      </group>
-      {/* quiet silhouette that appears after a mistake */}
-      <group ref={figure} position={[-2.4, 0, -2.4]} visible={false}>
-        <mesh position={[0, 0.65, 0]}><capsuleGeometry args={[0.28, 0.7, 6, 14]} /><meshStandardMaterial color="#1a2430" transparent opacity={0.85} /></mesh>
-        <mesh position={[0, 1.5, 0]}><sphereGeometry args={[0.24, 16, 16]} /><meshStandardMaterial color="#1a2430" transparent opacity={0.85} /></mesh>
+        {/* sill + a small plant that drinks the light */}
+        <mesh position={[0, -0.74, 0.12]}><boxGeometry args={[1.9, 0.07, 0.3]} /><meshStandardMaterial color="#f2ede4" /></mesh>
+        <group position={[0.62, -0.6, 0.12]}>
+          <mesh><cylinderGeometry args={[0.09, 0.07, 0.12, 12]} /><meshStandardMaterial color={C.pot} /></mesh>
+          <mesh position={[0, 0.16, 0]}><sphereGeometry args={[0.14, 10, 10]} /><meshStandardMaterial color={C.leaf} /></mesh>
+          <mesh position={[0.07, 0.24, 0.02]}><sphereGeometry args={[0.09, 8, 8]} /><meshStandardMaterial color="#5c9068" /></mesh>
+        </group>
       </group>
 
-      {/* the five stages of a scam, lit as it advances */}
-      <group position={[-0.5, 2.7, -2.86]}>
-        {[0, 1, 2, 3, 4].map((i) => {
-          const on = i < s.lit
-          return (
-            <mesh key={i} position={[i * 0.48, 0, 0]}>
-              <sphereGeometry args={[0.13, 20, 20]} />
-              <meshStandardMaterial color={on ? stageColor : '#8896a2'} emissive={on ? stageColor : '#000000'} emissiveIntensity={on ? 0.9 : 0} />
-            </mesh>
-          )
-        })}
+      {/* framed family wall art: three simple cards on the back wall */}
+      {[-1.0, -0.3, 0.4].map((x, i) => (
+        <group key={x} position={[x, 2.1, -2.9]}>
+          <mesh><boxGeometry args={[0.52, 0.62, 0.04]} /><meshStandardMaterial color={C.frame} /></mesh>
+          <mesh position={[0, 0, 0.03]}><planeGeometry args={[0.44, 0.54]} /><meshStandardMaterial color={['#f7e6c4', '#dfe9f2', '#f3dcd7'][i]} /></mesh>
+        </group>
+      ))}
+
+      {/* bookshelf in the corner */}
+      <group position={[-3.4, 0, -2.2]} rotation-y={0.5}>
+        <RoundedBox args={[0.9, 1.7, 0.3]} radius={0.02} position={[0, 0.85, 0]} castShadow><meshStandardMaterial color={C.wood} /></RoundedBox>
+        {[0.45, 0.95, 1.45].map((y) => (
+          <group key={y} position={[0, y, 0.08]}>
+            {[0, 1, 2, 3].map((b) => (
+              <mesh key={b} position={[-0.3 + b * 0.19, 0.08, 0]} rotation-z={b === 3 ? 0.25 : 0}>
+                <boxGeometry args={[0.12, 0.26, 0.18]} />
+                <meshStandardMaterial color={C.book[(b + Math.round(y * 3)) % C.book.length]} />
+              </mesh>
+            ))}
+          </group>
+        ))}
       </group>
+
+      {/* armchair + floor lamp: the reading corner */}
+      <group position={[3.1, 0, 0.9]} rotation-y={-0.9}>
+        <RoundedBox args={[0.9, 0.45, 0.85]} radius={0.12} position={[0, 0.33, 0]} castShadow><meshStandardMaterial color={C.sofa} /></RoundedBox>
+        <RoundedBox args={[0.9, 0.65, 0.22]} radius={0.1} position={[0, 0.72, -0.32]} castShadow><meshStandardMaterial color={C.sofa} /></RoundedBox>
+        <RoundedBox args={[0.34, 0.16, 0.34]} radius={0.07} position={[-0.16, 0.58, 0.05]} castShadow><meshStandardMaterial color={C.cushion} /></RoundedBox>
+        {[[-0.36, -0.3], [0.36, -0.3], [-0.36, 0.3], [0.36, 0.3]].map(([x, z]) => (
+          <mesh key={`${x}${z}`} position={[x, 0.06, z]}><cylinderGeometry args={[0.045, 0.05, 0.14, 8]} /><meshStandardMaterial color={C.wood} /></mesh>
+        ))}
+      </group>
+      <group position={[3.85, 0, -0.6]}>
+        <mesh position={[0, 0.05, 0]}><cylinderGeometry args={[0.24, 0.28, 0.1, 16]} /><meshStandardMaterial color={C.wood} /></mesh>
+        <mesh position={[0, 0.85, 0]}><cylinderGeometry args={[0.025, 0.025, 1.6, 8]} /><meshStandardMaterial color="#5c4632" /></mesh>
+        <mesh position={[0, 1.68, 0]}><coneGeometry args={[0.24, 0.3, 20, 1, true]} /><meshStandardMaterial color={C.lamp} emissive={C.lamp} emissiveIntensity={0.6} side={THREE.DoubleSide} /></mesh>
+        <pointLight ref={lampLight} position={[0, 1.5, 0]} color="#ffd9a0" intensity={0.85} distance={4.5} decay={2} />
+      </group>
+
+      {/* big plant by the door side */}
+      <group position={[3.5, 0, 2.05]}>
+        <mesh position={[0, 0.18, 0]}><cylinderGeometry args={[0.2, 0.16, 0.36, 14]} /><meshStandardMaterial color={C.pot} /></mesh>
+        {[0, 1, 2, 3, 4].map((i) => (
+          <mesh key={i} position={[0.12 * Math.sin(i * 2.4), 0.62 + 0.1 * (i % 3), 0.12 * Math.cos(i * 2.4)]} rotation={[0.4 * Math.cos(i * 2.4), i * 1.3, 0.4 * Math.sin(i * 2.4)]}>
+            <coneGeometry args={[0.07, 0.7, 6]} />
+            <meshStandardMaterial color={i % 2 ? C.leaf : '#5c9068'} />
+          </mesh>
+        ))}
+      </group>
+
+      {/* doorway hint on the right wall + mat */}
+      <mesh position={[4.02, 1.1, 1.4]}><boxGeometry args={[0.16, 2.2, 1.1]} /><meshStandardMaterial color="#aebfcb" /></mesh>
+      <mesh position={[3.85, 0.012, 1.4]} rotation-x={-Math.PI / 2}><planeGeometry args={[0.55, 0.9]} /><meshStandardMaterial color="#7fa08c" /></mesh>
+
+      {/* quiet silhouette that appears after a mistake */}
+      <group ref={figure} position={[-2.4, 0, -2.4]} visible={false}>
+        <mesh position={[0, 0.65, 0]}><capsuleGeometry args={[0.28, 0.7, 6, 14]} /><meshStandardMaterial color="#1a2430" transparent opacity={0} /></mesh>
+        <mesh position={[0, 1.5, 0]}><sphereGeometry args={[0.24, 16, 16]} /><meshStandardMaterial color="#1a2430" transparent opacity={0} /></mesh>
+      </group>
+
+      <StageLights lit={s.lit} tone={s.litTone} />
+      <Clock time={clockTime} />
 
       {/* fridge with the child's drawing */}
       <group position={[3.0, 1.05, -2.3]}>
@@ -163,6 +345,9 @@ function Room({ s }: { s: SceneProps }) {
         {[C.stop, C.pause, C.go].map((c, i) => (
           <mesh key={c} position={[0, 0.3 - i * 0.2, 0.465]}><planeGeometry args={[0.4, 0.13]} /><meshStandardMaterial color={c} /></mesh>
         ))}
+        {/* a magnet or two */}
+        <mesh position={[-0.38, 0.85, 0.456]}><circleGeometry args={[0.045, 12]} /><meshStandardMaterial color={C.stop} /></mesh>
+        <mesh position={[0.34, -0.55, 0.456]}><circleGeometry args={[0.045, 12]} /><meshStandardMaterial color={C.go} /></mesh>
       </group>
 
       {/* table */}
@@ -177,10 +362,11 @@ function Room({ s }: { s: SceneProps }) {
         <Device name="laptop" position={[0.35, 0.8, -0.1]} active={s.device === 'laptop'} reduce={s.reduceMotion} onDevice={s.onDevice}>
           <Laptop active={s.device === 'laptop'} reduce={s.reduceMotion} />
         </Device>
-        {/* savings jar: the level drops as pretend money is lost */}
-        <group position={[1.0, 0.8, 0.25]}>
-          <mesh position={[0, 0.15, 0]}><cylinderGeometry args={[0.14, 0.14, 0.3, 24]} /><meshStandardMaterial color="#cfe8f5" transparent opacity={0.35} /></mesh>
-          <mesh position={[0, 0.02 + jarH / 2, 0]}><cylinderGeometry args={[0.12, 0.12, jarH, 24]} /><meshStandardMaterial color="#e8b92f" metalness={0.5} roughness={0.35} /></mesh>
+        <Jar ratio={s.savingsRatio} />
+        {/* a cup of tea, always warm */}
+        <group position={[-0.1, 0.8, 0.4]}>
+          <mesh position={[0, 0.05, 0]}><cylinderGeometry args={[0.06, 0.05, 0.1, 14]} /><meshStandardMaterial color="#e8eef2" /></mesh>
+          <mesh position={[0.075, 0.06, 0]}><torusGeometry args={[0.03, 0.008, 6, 14]} /><meshStandardMaterial color="#e8eef2" /></mesh>
         </group>
       </group>
 

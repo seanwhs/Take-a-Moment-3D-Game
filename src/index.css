@@ -241,3 +241,18 @@
   .reader { max-width: none; font-size: 12pt; }
   html, html[data-text-size] { font-size: 14px; }
 }
+
+/* ───────── The Pause Room extras ─────────
+   The breathing circle shown by the “Take a moment” button, and
+   the glossary anchor offset. Animation is skipped by choice or by
+   prefers-reduced-motion — the game never forces movement on anyone. */
+@theme {
+  --animate-breathe: breathe 4.6s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(0.72); opacity: 0.75; }
+  45%, 55% { transform: scale(1.04); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-breathe { animation: none; }
+}

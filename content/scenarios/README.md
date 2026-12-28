@@ -14,3 +14,24 @@ Each choice: `id`, `label`, `outcome` (`safe` | `ok` | `risky`), `feedback`, and
 All money in the game is pretend.
 
 For a follow-up turn, give a choice `then: { message, choices }` in place of `outcome` and `feedback`.
+
+### Conventions this collection follows
+
+- Genuine messages use `"reach": 0` and an empty `flags` list — the room stays calm for them.
+- `order` may be fractional (`7.5`), so a new scenario can be slotted between two existing ones
+  without renumbering. The menu lists scenarios in this order.
+- `chapter` must be a real chapter id from the book (they appear in `src/generated/library.json`
+  after the first content build, or in the book's converted headings: e.g. `anatomy-of-a-scam`,
+  `the-verify-routine`, `new-frontiers-scams-in-the-age-of-ai`). Leave it out if there is no match.
+- Flag labels link to The Scam Dictionary automatically when the wording matches
+  (`Urgency`, `Asks for money`, `Link you don’t know`, `Frightening`, `Impersonation`…).
+  Exact or close labels are best; anything unmatched simply stays a plain chip.
+- Channels decide the cleanup steps shown after the result: SMS, Email, WhatsApp / chat,
+  Phone call, Marketplace, QR / web, or default (chat). Match the scenario to a real inbox.
+- Keep the voice: short sentences, no jargon, no blame, all amounts in S$ and clearly pretend.
+
+### Play it
+
+The game's arrival sound matches the device (buzz, ring, ping) — a scene never needs an audio field.
+If a new scenario should be reachable from the dictionary, add its id to the entry's `try` list in
+`src/lib/glossary.ts` (one edit per entry, no migration needed).

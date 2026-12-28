@@ -1,0 +1,71 @@
+{
+  "id": "romance-turn",
+  "order": 11.5,
+  "title": "The friend who moved too fast",
+  "device": "laptop",
+  "channel": "Dating app",
+  "from": "“David” — matched 3 weeks ago",
+  "time": "8:40 pm",
+  "message": "I don’t say this to anyone, but you feel like home. There’s a problem — customs is holding my bags at the airport, S$940. I’ll repay tomorrow, I only trust you. Please, my love.",
+  "genuine": false,
+  "reach": 5,
+  "hint": "Three weeks of fondness, and still no call where you both see live faces. The first ask is always a test — see what happens after you pass it.",
+  "flags": [
+    "Fast affection",
+    "Never meets in person",
+    "Asks for money",
+    "Story keeps changing"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Unmatch, report the profile, and tell no more of myself to him.",
+      "outcome": "safe",
+      "feedback": "Hard to do when the attention felt good — and the clearest win in the room. Loneliness is the door he knocked on; you closed it."
+    },
+    {
+      "id": "b",
+      "label": "Send the S$940. He would never trick me.",
+      "then": {
+        "message": "You are the only real person I have met. The money paid for my boarding pass — but airline security froze my cards. Can you help one more time? S$2,500, and I will be with you on Friday, I promise.",
+        "choices": [
+          {
+            "id": "b1",
+            "label": "Send more. Friday is worth it.",
+            "outcome": "risky",
+            "loss": 3440,
+            "feedback": "Friday never arrives; there is always one more freeze, toll or fee. He is paid by the conversation, and the fees are the point. Romance scammers describe as “the confidence game”: the money came in drops, long before the loss felt real."
+          },
+          {
+            "id": "b2",
+            "label": "Stop. Tell a real friend what happened, and report.",
+            "outcome": "ok",
+            "feedback": "The first S$940 is gone; the second was not sent, which is the larger victory. Shame keeps people silent — and silence keeps them sending. Telling a friend ends it."
+          },
+          {
+            "id": "b3",
+            "label": "Ask him to do a live video call right now.",
+            "outcome": "ok",
+            "feedback": "You found the seam. He promised, then the “connection failed”, then a new excuse. If you got through at all, you would have seen a short looping clip. Insist, then unmatch — love that cannot answer that one request was never answering to you."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c",
+      "label": "Do not send money. Say I only ever help people I have met in person.",
+      "outcome": "safe",
+      "feedback": "An old, solid rule. Watch what happens to his affection after a polite no — the warmth thins fast when a wallet stays closed."
+    },
+    {
+      "id": "d",
+      "label": "Keep chatting and see if he really means it.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "Every reply is fuel. He now knows you are warm, lonely, and reachable — and the ask will return, dressed smaller and softer. No money lost today; more risk kept."
+    }
+  ],
+  "analysis": "Romance scams invest weeks building a feeling, then cash it in with one urgent ask — and each payment is a test for the next. The profile, the photos and often the voice are copied. The love is real in you; in the screen, it is a script.",
+  "safeAction": "Never send money or gift cards to someone you have not met in person. Report and block. And tell one real person — that breaks the scammer's secret.",
+  "chapter": "impersonation-borrowed-authority-and-affection"
+}

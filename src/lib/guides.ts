@@ -23,4 +23,13 @@ export const SCENARIO_GUIDES: Record<string, string> = {
   'bank-notice': 'check-before-you-click',
   'family-lunch': 'our-family-scam-plan',
   'two-step': 'you-are-allowed-to-hang-up',
+  singpass: 'check-before-you-click',
+  'utility-shutdown': 'you-are-allowed-to-hang-up',
+  refund: 'is-it-really-them',
+  'refund-overpay': 'is-it-really-them',
+  'flat-reservation': 'check-before-you-click',
+  'romance-turn': 'why-scams-work-on-clever-people',
+  'prize-fee': 'why-scams-work-on-clever-people',
+  'genuine-bank-push': 'before-you-reply-to-that-text',
+  'deepfake-video': 'when-the-voice-sounds-real',
 }

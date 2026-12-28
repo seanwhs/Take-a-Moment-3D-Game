@@ -1,9 +1,38 @@
-import { achievements } from './data'
+import { achievements, type Achievement } from './data'
 const KEY='tam-v2-progress'
-export type Attempt={scenarioId:string;safe:boolean;date:string}
+export type Attempt={scenarioId:string;safe:boolean;date:string;source?:'practice'|'pause-room';label?:string}
 export type Progress={attempts:Attempt[];completedLessons:string[];completedCourses:string[];checklist:string[]}
 const empty:Progress={attempts:[],completedLessons:[],completedCourses:[],checklist:[]}
 export function getProgress():Progress{try{const raw=localStorage.getItem(KEY);return raw?{...empty,...JSON.parse(raw)}:empty}catch{return empty}}
 export function saveProgress(p:Progress){try{localStorage.setItem(KEY,JSON.stringify(p))}catch{/* storage may be unavailable */}}
 export function updateProgress(fn:(p:Progress)=>Progress){const next=fn(getProgress());saveProgress(next);return next}
-export function unlocked(p:Progress){return achievements.filter(a=>a.id==='first-step'?p.attempts.length>=1:a.id==='five-scenarios'?p.attempts.length>=5:a.id==='all-safe'?p.attempts.filter(x=>x.safe).length>=3:p.completedCourses.length>=1)}
+
+/** How far along an achievement currently is. */
+export function metricValue(a:Achievement,p:Progress):number{
+  switch(a.metric){
+    case 'attempts': return p.attempts.length
+    case 'safeChoices': return p.attempts.filter(x=>x.safe).length
+    case 'streak': {
+      let best=0,cur=0
+      for(const x of p.attempts){cur=x.safe?cur+1:0;if(cur>best)best=cur}
+      return best
+    }
+    case 'gameDistinct': return new Set(p.attempts.filter(x=>x.source==='pause-room').map(x=>x.scenarioId)).size
+    case 'lessons': return p.completedLessons.length
+    case 'courses': return p.completedCourses.length
+    default: return 0
+  }
+}
+export function unlocked(p:Progress){return achievements.filter(a=>metricValue(a,p)>=a.goal)}
+
+/** Attempts grouped by local day, oldest of the last `days` first. Used by the progress chart. */
+export function lastDays(p:Progress,days=14){
+  const out:{label:string;total:number;safe:number}[]=[]
+  for(let i=days-1;i>=0;i--){
+    const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i)
+    const key=d.toDateString()
+    const inDay=p.attempts.filter(a=>new Date(a.date).toDateString()===key)
+    out.push({label:i===0?'Today':i===1?'Yest':`${d.getDate()}/${d.getMonth()+1}`,total:inDay.length,safe:inDay.filter(a=>a.safe).length})
+  }
+  return out
+}

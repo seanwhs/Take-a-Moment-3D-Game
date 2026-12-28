@@ -24,6 +24,8 @@ export function SiteFooter() {
           <p className="text-sm opacity-80">
             <Link to="/help" className="underline">More ways to get help</Link>
             {' · '}
+            <Link to="/glossary" className="underline">Scam dictionary</Link>
+            {' · '}
             <Link to="/card" className="underline">Fridge card</Link>
             {' · '}
             <Link to="/about" className="underline">About this site</Link>
