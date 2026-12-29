@@ -2,6 +2,12 @@
 
 Plain-language log of what changed in this repository. Newest first.
 
+## 2.3.1 — Lesson buttons you can see (December 2026)
+
+- Each academy lesson row now carries an explicit pill — **Read this lesson / Close lesson /
+  Read again** — with a chevron, hover tint, and a one-line “How this module works”
+  note under the progress bar. The accordion was there in 2.3; now it is obvious.
+
 ## 2.3 — The academy grows lessons (December 2026)
 
 ### Safety Academy (`/academy`)

@@ -115,7 +115,7 @@ Text-size buttons (3 steps), a high-contrast mode, large touch targets, visible 
 
 ## What 2.3 adds (this release)
 
-1. **Safety Academy, with lessons you can actually read** — every module now carries full lesson content (18 short titles → **29 written lessons** across 6 modules: signals, what to do, one practice link each). Lessons expand in place, are marked complete individually, and a module only closes when all its lessons are done.
+1. **Safety Academy, with lessons you can actually read** (in 2.3.1 every lesson row shows a clear **Read this lesson** pill) — every module now carries full lesson content (18 short titles → **29 written lessons** across 6 modules: signals, what to do, one practice link each). Lessons expand in place, are marked complete individually, and a module only closes when all its lessons are done.
 2. **Every module ends with a summary** — a plain recap plus its numbered rules, always readable.
 3. **Every module has a downloadable cheat sheet** — built on-device as a single large-print HTML page (no server, no tracking) with the module's rules, the Don't give / Don't click / Verify band and the real helpline numbers. Buttons: *Download* (an offline file for the fridge) and *Open & print*.
 4. Home copy and a course-completion fix (marking one lesson no longer completes the whole pathway).

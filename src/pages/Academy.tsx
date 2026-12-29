@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowRight, BookOpen, Check, Download, GraduationCap, Printer } from 'lucide-react'
+import { ArrowRight, BookOpen, Check, ChevronDown, Download, GraduationCap, Printer } from 'lucide-react'
 import { pathways, type Lesson } from '@/modules/data'
 import { getProgress, updateProgress } from '@/modules/progress'
 import { downloadCheatSheet, openCheatSheet } from '@/lib/cheatsheets'
@@ -18,13 +18,17 @@ function LessonCard({ lesson, index, isDone, onComplete }: {
   const [open, setOpen] = useState(index === 0 && !isDone)
   return (
     <details className={cn('rounded-xl border-2 bg-card', isDone ? 'border-go' : 'border-input')} open={open} onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}>
-      <summary className="flex flex-wrap items-center gap-3 p-4 cursor-pointer select-none">
+      <summary className="flex flex-wrap items-center gap-3 p-4 cursor-pointer select-none rounded-xl hover:bg-accent transition-colors">
         <span aria-hidden className={cn('grid size-10 shrink-0 place-items-center rounded-full text-lg font-black', isDone ? 'bg-go text-white' : 'bg-secondary')}>
           {isDone ? <Check className="size-5" /> : index + 1}
         </span>
         <span className="min-w-0 grow">
           <span className="block text-xl font-bold">{lesson.title}</span>
           <span className="block text-sm text-muted-foreground">{lesson.minutes} min read{isDone ? ' · completed' : ''}</span>
+        </span>
+        <span className={cn('inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1 text-base font-bold', open ? 'border-primary text-primary' : isDone ? 'border-go text-go' : 'border-primary text-primary')}>
+          {open ? 'Close lesson' : isDone ? 'Read again' : 'Read this lesson'}
+          <ChevronDown aria-hidden className={cn('size-5 transition-transform', open && 'rotate-180')} />
         </span>
       </summary>
       <div className="space-y-4 border-t-2 px-5 pb-5 pt-4">
@@ -104,6 +108,7 @@ export default function Academy() {
             })()}
           </div>
 
+          <p className="text-muted-foreground flex items-start gap-2 text-lg"><ChevronDown aria-hidden className="text-primary mt-1 size-5 shrink-0" /><span><strong className="text-foreground">How this module works:</strong> tap a lesson’s “Read this lesson” button to open it. Read, then mark it complete. When all lessons are complete, the summary below and the downloadable cheat sheet are yours.</span></p>
           <div className="space-y-3">
             {course.lessons.map((lesson, i) => (
               <LessonCard key={lesson.title} lesson={lesson} index={i} isDone={done.includes(lessonKey(course.id, lesson))} onComplete={() => complete(course.id, lesson)} />
