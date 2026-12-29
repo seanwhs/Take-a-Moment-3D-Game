@@ -1,6 +1,6 @@
 {
   "name": "take-a-moment",
-  "version": "2.3.2",
+  "version": "2.3.3",
   "scripts": {
     "content": "node scripts/build-content.mjs",
     "dev": "npm run content && vite",

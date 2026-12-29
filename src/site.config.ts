@@ -11,8 +11,8 @@ export const siteConfig = {
   author: 'Sean Wong',
   // The central rule shown on the home page. Order = Stop, Pause, Go.
   rule: [
-    { word: 'Don’t give.', detail: 'Never hand over a code, password or money because a message asked you to.' },
-    { word: 'Don’t click.', detail: 'Leave the link, the phone number and the attachment alone.' },
+    { word: 'Don’t give.', detail: 'Never share a one-time passcode (OTP) or verification code — or your password or money — just because a message asks you to.' },
+    { word: 'Don’t click.', detail: 'Don’t click links or open attachments, and never ring a number the message gives you. Verify using a number or website you already trust.' },
     { word: 'Verify.', detail: 'Check through a door you chose yourself: your bank’s app, the number on your card, or a number you already have or find on the official website.' },
   ],
   // Help numbers (Singapore). Confirm on the official sites before each release.

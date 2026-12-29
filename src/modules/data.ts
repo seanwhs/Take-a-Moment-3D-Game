@@ -89,8 +89,8 @@ export const pathways: Pathway[] = [
           'A pause costs ten seconds. On this site’s Pause Room you can practise it on a breathing circle mid-message, because the body needs to learn what the brain already knows.',
         ],
         points: [
-          'Don’t give — no code, password or money because a message asked.',
-          'Don’t click — leave the link, the number in the text, the attachment alone.',
+          'Don’t give — never share a one-time passcode (OTP) or verification code, your password or money, just because a message asks.',
+          'Don’t click — don’t click links or open attachments, and never ring a number the message gives.',
           'Verify — through a door you own. Anyone real can survive being checked, and will thank you for it.',
         ],
         try: { label: 'Practice the pause in the 3D room', to: '/play' },
@@ -99,7 +99,7 @@ export const pathways: Pathway[] = [
     summary: {
       lead: 'This module said: scams are engineered feelings, not personal failures. You now know the road they travel (Hook → Pressure → Doorway → Harvest → Cash out), the feelings they borrow, and the three moves that end them.',
       rules: [
-        'If it came to you and asks for money, codes or clicks — you may check, but you never obey first.',
+        'If it came to you and asks for money, a verification code or a click — you may check, but you never obey first.',
         'Urgency is not information. A ticking clock is the disguise, not the letter inside.',
         'Verify through a door you chose yourself: your card, your app, your contacts, your feet.',
         'A pause is free. Ten honest seconds is the entire defence.',
@@ -111,7 +111,7 @@ export const pathways: Pathway[] = [
         { h: 'The five stages', items: ['Hook — a worry or a wish lands', 'Pressure — a clock starts: hurry, obey, stay on the line', 'Doorway — any step inside: click, reply, transfer, share', 'Harvest — they gather code, card or confidence', 'Cash out — money or identity leaves your hands. Only the earlier steps are free to refuse.'] },
         { h: 'The two fuels', items: ['FEAR: accident, fine, frozen account, “police”', 'WANT: prize, profit, love, the deal of a lifetime', 'Both arrive fast. Speed itself is the tell.'] },
         { h: 'Three moves', items: ['Pause — end the conversation without agreeing to anything', 'Verify — a door YOU chose: card number, own app, saved contact', 'Decide — only now, with real facts'] },
-        { h: 'Free insurance', items: ['No money or code is ever “held” until you act', 'Legitimate people can wait an hour, a day, a week', '“Who contacted whom?” answers most messages by itself'] },
+        { h: 'Free insurance', items: ['No money or verification code is ever “held” until you act', 'Legitimate people can wait an hour, a day, a week', '“Who contacted whom?” answers most messages by itself'] },
       ],
     },
     practise: [
@@ -217,7 +217,7 @@ export const pathways: Pathway[] = [
         { h: 'Before you speak', items: ['Did they come to me? Slow down; nothing they say outranks that fact.', 'Caller name/number can be typed — it proves nothing.', 'Never press digits, stay-hold or “transfer to officer”.'] },
         { h: 'The callback rule', items: ['Ring the saved number (family) or the printed number (bank/bill).', 'Watch how “they” react to a callback — panic is the tell.', 'Verification outside the message only. Inside the message = interview the scam.'] },
         { h: 'Family impersonation script', items: ['New number + emergency + secrecy = suspect at once.', 'Agree a family phrase at dinner, not inside the call.', 'Money night-requests go through one callback. Boring on purpose.'] },
-        { h: 'Already answered?', items: ['Talking is harmless; it is what happens AFTER that matters.', 'Screenshot, hang up, block.', 'If clicked/installed/paid: clean-up → bank first, then ScamShield 1799.'] },
+        { h: 'Already answered?', items: ['Talking is harmless; it is what happens AFTER that matters.', 'Screenshot, hang up, block.', 'If you clicked, installed, paid or shared a verification code: clean-up → bank first, then ScamShield 1799.'] },
       ],
     },
     practise: [
@@ -311,7 +311,7 @@ export const pathways: Pathway[] = [
     summary: {
       lead: 'This module moved the guard to the money itself: codes are doors, real banks never ask you to move a thing, strange payment routes are chosen on purpose, and a transferred-then-regretted is the only irreversible. Calm is checkable in the app you already know.',
       rules: [
-        'Codes are never said, sent, shown or halved.',
+        'Never say, send, show or “half-share” a one-time passcode (OTP) or verification code.',
         '“Move it to safety” = the theft pretending to be the fire brigade.',
         'Odd payment route (cards, kiosk, courier, agent) = answer no before hearing the rest.',
         'New payee + big money + hurry = separate them by sleep.',
@@ -321,7 +321,7 @@ export const pathways: Pathway[] = [
     cheat: {
       intro: 'Money rules of thumb: routes, codes and the pause before payment.',
       groups: [
-        { h: 'OTP', items: ['Nobody legitimate asks for a code — no “bank”, telco, police, ministry, refund.', 'Two digits, last four, “to verify”: still a code.', 'Uninvited code → check your own app; the login attempt will show.'] },
+        { h: 'One-time passcodes (OTP)', items: ['A one-time passcode (OTP) or verification code is a key — nobody legitimate ever asks you to share one: not a “bank”, telco, police, ministry or refund desk.', '“Just two digits / the last four” is still sharing your code.', 'A code that arrives uninvited means someone else is trying to enter: check your own app; the login attempt will show.'] },
         { h: 'Payment routes', items: ['Gift cards/kiosk/cash courier/agent = irreversible by design.', 'Ask: why can’t this go through the normal biller?', 'New bank details on an invoice = call the OLD number on file.'] },
         { h: 'Impersonation tells', items: ['They know your money AND say move it', 'Safe/safeguard account', 'Keep it from the family “for your privacy”', 'Official badge on a WhatsApp line'] },
         { h: 'Before any big yes', items: ['10-minute rule: sleep/ask/let the transfer wait', 'Tell someone first', 'Real banks lock cards; nobody can un-send out — so slow down first.'] },
@@ -577,7 +577,7 @@ export const pathways: Pathway[] = [
         title: 'Secure affected accounts',
         minutes: 4,
         read: [
-          'Treat it like a spill. If an app was installed at their direction: off the network (flight mode), then off — and assume anything typed while it watched may be exposed. If a code was shared: bank AND the service that sent the code (telco, email, national app) both need your call, in that order.',
+          'Treat it like a spill. If an app was installed at their direction: off the network (flight mode), then off — and assume anything typed while it watched may be exposed. If a verification code was shared, your bank AND the service that sent the code (telco, email, national app) both need your call, in that order.',
           'Passwords: change from a device you trust — one you did NOT hand over — starting with the email that resets everything else, then bank, then the rest. Sign out all other sessions (most accounts have the button). Turn on the second factor anywhere it is new.',
           'If identity was involved (ID number, photos of documents), add a report to the police e-service. It may feel symbolic — it is not: that number is how later crimes stop being your crime.',
         ],
@@ -585,7 +585,7 @@ export const pathways: Pathway[] = [
           'Installed-app → offline, uninstall, change passwords from elsewhere.',
           'Email password first; the rest are its guests.',
           'Sign out everywhere, 2FA on, telco PIN set.',
-          'Shared code: bank + issuer, both, today.',
+          'Shared a verification code? Call your bank AND the company that sent it — both, today.',
         ],
         try: { label: 'Practise the “what got taken” logic', to: '/play?s=two-step' },
       },

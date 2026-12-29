@@ -2,6 +2,23 @@
 
 Plain-language log of what changed in this repository. Newest first.
 
+## 2.3.3 — Clearer words on the three rules (December 2026)
+
+Copy feedback from Sean, applied wherever these sentences appear
+(home page rule cards, site config, the fundamentals and banking lessons,
+summary rules and every downloadable cheat sheet):
+
+- **Don’t give.** now introduces the term once, plainly: “Never share a
+  one-time passcode (OTP) or verification code — or your password or money —
+  just because a message asks you to.”
+- **Don’t click.** is direct again: “Don’t click links or open attachments, and
+  never ring a number the message gives you. Verify using a number or website
+  you already trust.”
+- Lone “code” wording in self-contained sheets became “verification code”
+  (the sheets are read without the lessons, so they must be clear on their own).
+- Scam Dictionary entry renamed to *One-time passcode (OTP)*, “one-time code”
+  kept as a search alias.
+
 ## 2.3.2 — The cheat sheet downloads as a real PDF (December 2026)
 
 - **Download cheat sheet now saves a genuine `.pdf`** — drawn on-device by a

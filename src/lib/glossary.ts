@@ -37,7 +37,7 @@ export const glossary: GlossaryEntry[] = [
     tells: ['Number matches one you recognise', 'But the call came out of nowhere', 'It asks you to do something'],
     doNow: 'End the call and ring the number on the back of your card yourself.',
     try: ['bank-alert', 'relative', 'sim-swap-code'], read: 'is-it-really-them' },
-  { id: 'otp', term: 'One-time code (OTP)', aka: ['verification code', 'passcode'],
+  { id: 'otp', term: 'One-time passcode (OTP)', aka: ['verification code', 'one-time code', 'passcode'],
     plain: 'The 4–8 digit number your bank or phone company sends to prove a request came to YOUR device. Its entire job is to open a door. A genuine company will never ask you to read it out to anyone.',
     tells: ['Someone asks for the code “to stop a scam” or “to secure your account”', 'It arrives just after a call or chat you did not start'],
     doNow: 'Never share it. Whoever asked for it has your door key. If you already did, call your bank immediately.',
