@@ -2,6 +2,30 @@
 
 Plain-language log of what changed in this repository. Newest first.
 
+## 2.3 — The academy grows lessons (December 2026)
+
+### Safety Academy (`/academy`)
+
+- All 6 pathways rewritten as **29 full lessons** (was 18 untitled checkboxes):
+  real reading for an older adult — 2–3 spoken paragraphs plus a “Remember”
+  bullet box and one practice link per lesson, in the site’s no-blame voice.
+  New territory: payment routes (gift cards/kiosks), if-you-already-answered,
+  tell-someone after a scam, safer-by-default buying, borrowed faces & accounts.
+- Lessons expand in place (`details` for keyboard & screen readers), are marked
+  complete one by one; progress bars both on the card grid and the module page.
+  A pathway now only counts as a *course* when every lesson is marked (one-lesson
+  completes-course bug fixed). Existing “completed lesson” records carry over —
+  the storage key is unchanged (`courseId:title`).
+- Every module ends with a **summary**: one recap paragraph + its numbered rules.
+- Every module has a **downloadable cheat sheet** (`src/lib/cheatsheets.ts`):
+  a self-contained, large-print HTML file built on the device — lesson takeaways,
+  the Don’t give / Don’t click / Verify band, the live helplines — plus an
+  *Open & print* tab that hides its own buttons on paper. No uploads, no server.
+
+### Also
+
+- Home blurb counts fixed (32 game messages; academy description).
+
 ## 2.2 — Fuller rooms, shorter days (December 2026)
 
 No new npm dependencies. Progress stays local-first.
