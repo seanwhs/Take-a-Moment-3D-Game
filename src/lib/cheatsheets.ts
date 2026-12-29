@@ -7,6 +7,7 @@
  */
 import { siteConfig } from '@/site.config'
 import type { Pathway } from '@/modules/data'
+import { cheatPdfBlob } from './cheatpdf'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const li = (items: string[]) => `<ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`
@@ -79,13 +80,13 @@ export function cheatSheetHtml(p: Pathway): string {
 </html>`
 }
 
-/** Save the sheet as a file (works offline later, prints itself). */
+/** Save the cheat sheet as a real PDF file (vector text, A4, prints true to size). */
 export function downloadCheatSheet(p: Pathway) {
-  const blob = new Blob([cheatSheetHtml(p)], { type: 'text/html;charset=utf-8' })
+  const blob = cheatPdfBlob(p)
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
-  a.download = `${siteConfig.name.toLowerCase().replace(/\s+/g, '-')}-${p.id}-cheatsheet.html`
+  a.download = `${siteConfig.name.toLowerCase().replace(/\s+/g, '-')}-${p.id}-cheatsheet.pdf`
   document.body.appendChild(a)
   a.click()
   a.remove()

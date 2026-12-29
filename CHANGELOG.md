@@ -2,6 +2,18 @@
 
 Plain-language log of what changed in this repository. Newest first.
 
+## 2.3.2 — The cheat sheet downloads as a real PDF (December 2026)
+
+- **Download cheat sheet now saves a genuine `.pdf`** — drawn on-device by a
+  small dependency-free writer (`src/lib/pdf.ts` + `src/lib/cheatpdf.ts`) using
+  the PDF standard base-14 fonts, A4 portrait. Masthead, the three-rule band,
+  two-column section cards (never split mid-item), the module-rules box and the
+  helpline box. Prints true to size from any viewer.
+- Kept *Open & print* (the browser tab) for people who prefer their own print
+  dialog. No HTML files are offered for download anymore.
+- `qpdf --check`, pdftotext content assertions and coordinate-bound audits pass
+  for all six module sheets; no placeholder or stray text can appear.
+
 ## 2.3.1 — Lesson buttons you can see (December 2026)
 
 - Each academy lesson row now carries an explicit pill — **Read this lesson / Close lesson /

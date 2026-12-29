@@ -127,9 +127,9 @@ export default function Academy() {
 
           <div className="rounded-2xl border-2 bg-card p-6">
             <h3 className="font-display text-2xl font-extrabold">Take it with you</h3>
-            <p className="mt-1 text-lg text-muted-foreground">The whole module on one large-print page. Nothing is uploaded — it is built on this device, and yours to print for family.</p>
+            <p className="mt-1 text-lg text-muted-foreground">The whole module, large-print, A4, two tidy pages. “Download cheat sheet” saves a real PDF, ready to print or share. Nothing is uploaded — it is built on this device, and yours to print for family.</p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <button type="button" onClick={() => downloadCheatSheet(course)} className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-lg font-bold text-primary-foreground hover:opacity-90"><Download /> Download cheat sheet</button>
+              <button type="button" onClick={() => downloadCheatSheet(course)} className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-3 text-lg font-bold text-primary-foreground hover:opacity-90"><Download /> Download cheat sheet (PDF)</button>
               <button type="button" onClick={() => { if (!openCheatSheet(course)) downloadCheatSheet(course) }} className="inline-flex items-center gap-2 rounded-lg border-2 px-5 py-3 text-lg font-bold hover:bg-accent"><Printer /> Open &amp; print</button>
             </div>
           </div>
