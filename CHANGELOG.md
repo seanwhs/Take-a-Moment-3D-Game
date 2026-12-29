@@ -2,6 +2,16 @@
 
 Plain-language log of what changed in this repository. Newest first.
 
+## 2.3.4 — Scammer motives, where they teach (December 2026)
+
+- The header keeps one short, unchanging reminder (a pause is your superpower) —
+  predictable captions beat rotating fear-banners for older readers.
+- The scammer’s **aim at each stage** was added to the teaching moments instead:
+  “The road this message was on” now shows one italic *Their aim here:* line per
+  reached stage, and the five stage chips in the HUD carry the full explanation
+  (plus the same text as a hover/touch title).
+- Motive copy lives with the mechanics in `src/pages/Play.tsx` (STAGE_INFO).
+
 ## 2.3.3 — Clearer words on the three rules (December 2026)
 
 Copy feedback from Sean, applied wherever these sentences appear

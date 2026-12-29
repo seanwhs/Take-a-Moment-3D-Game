@@ -21,13 +21,13 @@ import { cn } from '@/lib/utils'
 
 const money = (n: number) => `S$${n.toLocaleString('en-SG')}`
 
-/** What each wall light means in plain words, shown when a scam got that far. */
-const STAGE_INFO: [string, string][] = [
-  ['Hook', 'The message landed — a worry, a wish or a surprise.'],
-  ['Pressure', 'A fake clock started: hurry, obey, stay on the line.'],
-  ['Doorway', 'A step was taken inside: a click, a reply, a call-back.'],
-  ['Harvest', 'They gathered what they wanted: card, code or confidence.'],
-  ['Cash out', 'Money or identity moved out of your hands.'],
+/** What each wall light means, and what the scammer is trying to get at that step. */
+const STAGE_INFO: [string, string, string][] = [
+  ['Hook', 'The message landed — a worry, a wish or a surprise.', 'a reply turns an anonymous number into a person worth calling again; their net finds out who is home and reachable.'],
+  ['Pressure', 'A fake clock started: hurry, obey, stay on the line.', 'haste does their work for them — a rushed person does not phone a spouse, a bank or a friend to check.'],
+  ['Doorway', 'A step was taken inside: a click, a reply, a call-back.', 'your one small action becomes their opening; after a “yes”, the next ask always sounds smaller.'],
+  ['Harvest', 'They gathered what they wanted: card, code or confidence.', 'a card, a code or a trusting voice can be used today on you and tomorrow on your whole address book.'],
+  ['Cash out', 'Money or identity moved out of your hands.', 'the point of all of it — by the time doubt arrives, the money is gone and the same desk is dialling the next name.'],
 ]
 
 function useReducedMotion() {
@@ -70,13 +70,16 @@ function Escalation({ scenario, outcome }: { scenario: Scenario; outcome: Outcom
     <div className="bg-card rounded-2xl border-2 p-6">
       <h3 className="font-display text-2xl font-bold">The road this message was on</h3>
       <ol className="mt-3 space-y-2">
-        {STAGE_INFO.slice(0, Math.max(lit, 3)).map(([name, text], i) => {
+        {STAGE_INFO.slice(0, Math.max(lit, 3)).map(([name, text, gain], i) => {
           const reached = i < lit
           const danger = outcome === 'risky' && reached
           return (
             <li key={name} className={cn('flex items-start gap-3 rounded-xl border-2 px-4 py-2 text-lg', reached ? (danger ? 'border-stop bg-stop-soft' : 'border-pause bg-pause-soft') : 'border-dashed text-muted-foreground')}>
               <span aria-hidden className={cn('mt-1 grid size-7 shrink-0 place-items-center rounded-full text-sm font-bold', reached ? (danger ? 'bg-stop text-white' : 'bg-pause text-primary') : 'bg-secondary')}>{i + 1}</span>
-              <span><strong>{name}.</strong> {text}{!reached && <span className="text-base font-medium"> — you kept it from getting this far</span>}</span>
+              <span>
+                <strong>{name}.</strong> {text}{!reached && <span className="text-base font-medium"> — you kept it from getting this far</span>}
+                {reached && <span className="text-muted-foreground block text-base italic">Their aim here: {gain}</span>}
+              </span>
             </li>
           )
         })}
@@ -305,7 +308,7 @@ export default function Play() {
           {STAGES.map((name, i) => {
             const on = i < stage.lit
             return (
-              <li key={name} className={cn('rounded-full border-2 px-3 py-1 text-sm font-semibold', on ? (stage.tone === 'red' ? 'border-stop bg-stop text-white' : 'border-pause bg-pause text-primary') : 'bg-card')}>
+              <li key={name} title={`${name} — ${STAGE_INFO[i][1]} Their aim: ${STAGE_INFO[i][2]}`} className={cn('rounded-full border-2 px-3 py-1 text-sm font-semibold', on ? (stage.tone === 'red' ? 'border-stop bg-stop text-white' : 'border-pause bg-pause text-primary') : 'bg-card')}>
                 {name}{on && <span className="sr-only"> (reached)</span>}
               </li>
             )
