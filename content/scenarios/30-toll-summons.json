@@ -1,0 +1,51 @@
+{
+  "id": "toll-summons",
+  "order": 13.6,
+  "title": "The traffic fine with my plate on it",
+  "device": "phone",
+  "channel": "SMS",
+  "from": "+65 8123 4567 — signs itself “LTA e-Services”",
+  "time": "12:40 pm",
+  "message": "FINAL NOTICE: unpaid ERP charge S$38 on your plate SDJ4821K. Summons issued this week; road tax will be suspended. Compound now: http://lta-fine.verify-sg.gov.page/pay — pay within 24 hrs to avoid warrant.",
+  "genuine": false,
+  "reach": 4,
+  "hint": "My plate number — that felt convincing. But your car’s plate is on the outside of your car, and so is everyone else’s eyes. Which door did the government itself teach you to use?",
+  "flags": [
+    "Asks for money",
+    "Link you don’t know",
+    "Urgency",
+    "Official name",
+    "Fine threat"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Open the link and pay the S$38 to close it quietly.",
+      "outcome": "risky",
+      "loss": 950,
+      "feedback": "The page copies the government colours perfectly and asks, besides the card, for phone number and a code “to confirm identity”. By evening the card is being used in three countries. A fine page that can suspend nothing, suspended your account instead."
+    },
+    {
+      "id": "b",
+      "label": "Delete the link; check the app or website I already use for motoring.",
+      "outcome": "safe",
+      "feedback": "You opened your own door: no summons, one old S$5 promo, all clear. The address in the text was built letter-by-letter to *look* official — a fine reads “lta-fine.verify-sg.gov.page”, a government site ends in .gov.sg and nothing comes before it."
+    },
+    {
+      "id": "c",
+      "label": "Forward the text to my driver friends to ask if it’s real.",
+      "outcome": "ok",
+      "feedback": "Asking your circle is a kind reflex, and most of them will say “fake”. One care: don’t send the live link around — the number of people who tap it is the scammer’s whole business model. Screenshots, not clicks."
+    },
+    {
+      "id": "d",
+      "label": "Click once, just to see what the page says about my plate.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The page already knows your plate — it was printed on your car for the world. What it learns from you is worse: your number, and that a red word like WARRANT makes you move fast. Two days later a “call back from LTA” uses all of it, warmly, by name."
+    }
+  ],
+  "analysis": "Automated fine texts run on two borrowed things: a plate number anyone can photograph, and the respect a government name carries. Agencies in Singapore tell you themselves — repeatedly — that they do not send payment links by SMS. The check is always on the other side of a door you open, never inside the notice.",
+  "safeAction": "Do not tap. Check your vehicle record through the official app you installed yourself, or ring the published number from the paper you keep. Real notices wait for you in person or in your registered letterbox.",
+  "chapter": "fake-messages-links-and-qr-codes"
+}

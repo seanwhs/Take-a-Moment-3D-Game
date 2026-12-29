@@ -2,6 +2,50 @@
 
 Plain-language log of what changed in this repository. Newest first.
 
+## 2.2 — Fuller rooms, shorter days (December 2026)
+
+No new npm dependencies. Progress stays local-first.
+
+### The Pause Room (`/play`)
+
+- 8 new scenarios (24 → 32): the 11 pm voice-note clone of a son (two turns),
+  a locking Windows-warning pop-up on the laptop, a grandchild's gift-card
+  errand, a wallet-boosting trading group pushing cash into a crypto kiosk
+  (two turns), a bank helpline from the first search result (verification
+  itself booby-trapped), an LTA-style unpaid-toll summons text, a fake telco
+  after the six-digit code, and — genuine, on purpose — an ordinary Thursday
+  WhatsApp from a daughter.
+- **Today's pause**: one scenario each calendar day, chosen deterministically
+  from the date; finish a room and the day is kept. Day-streak shown in the
+  menu and on the summary; `/play?daily` deep-links to it. `?s=<id>` unchanged.
+- The room tells the time now: window sky, moon and stars follow the hour on
+  each message (2:10 pm is bright, 11:20 pm is dark), the wall clock reads the
+  scenario's own minute, the floor lamp warms at dusk, tea steams on the table,
+  and an armchair cat's tail flick answers the scam's progress. Reduced-motion,
+  text-only and low-graphics are honoured — under them the room simply sits
+  quietly at the right hour.
+- Two new habit achievements (Three-Day Habit, Week of Pauses) feed off the
+  day log, which survives Clear-the-room "Play again". My Progress shows a
+  daily-pauses count alongside the 14-day chart.
+
+### Scam Dictionary, checker, guides
+
+- Three new entries: gift-card payment, remote-access "support", fake helpline;
+  flag chips for the new words link to them, and every older entry's
+  practises-list grew where the new rooms fit.
+- The message checker learned screen-share/install language and odd payment
+  routes (gift cards, crypto kiosks, cash-send agents), plus new threat wording
+  (warrant, summons, compound, road tax). Still ten transparent, local-only
+  keyword patterns.
+- All eight new scenarios link out to one of the printable fridge guides.
+
+### Under the hood
+
+- `src/game/daily.ts` (date picker + streak), store action `markDaily`,
+  `daily` added to site-wide progress and `metricValue` (new `dailyDays`).
+- `scripts/build-content.mjs`: `rmrf` retries and never breaks a build over a
+  leftover temp directory.
+
 ## 2.1 — The Pause Room, fuller (December 2026)
 
 No new npm dependencies. Everything below is data or code added to the existing

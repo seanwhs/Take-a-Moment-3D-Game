@@ -28,6 +28,8 @@ export interface StageProps {
   low: boolean
   onDevice: (d: Device) => void
   onFail: () => void
+  /** Minutes from midnight for the room's own clock; null keeps wall time. */
+  minutes: number | null
 }
 
 /** The 3D room. If WebGL is missing or fails, the game carries on in text-only mode. */

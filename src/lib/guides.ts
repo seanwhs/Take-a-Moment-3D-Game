@@ -32,4 +32,12 @@ export const SCENARIO_GUIDES: Record<string, string> = {
   'prize-fee': 'why-scams-work-on-clever-people',
   'genuine-bank-push': 'before-you-reply-to-that-text',
   'deepfake-video': 'when-the-voice-sounds-real',
+  'voice-note': 'when-the-voice-sounds-real',
+  'popup-lockdown': 'check-before-you-click',
+  'gift-cards': 'is-it-really-them',
+  'crypto-kiosk': 'why-scams-work-on-clever-people',
+  'fake-helpline': 'is-it-really-them',
+  'sim-swap-code': 'you-are-allowed-to-hang-up',
+  'toll-summons': 'before-you-reply-to-that-text',
+  'sunday-dinner': 'our-family-scam-plan',
 }

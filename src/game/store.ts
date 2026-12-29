@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { scenarios } from './scenarios'
 import { START_SAVINGS, type Outcome, type Result, type ScenarioAttempt, flatChoices } from './types'
 import { updateProgress } from '@/modules/progress'
+import { readDailyLog, writeDailyLog } from './daily'
 
 export type Phase = 'menu' | 'arrive' | 'message' | 'result' | 'summary'
 
@@ -28,6 +29,8 @@ interface GameState {
   results: Record<string, Result>
   firsts: Record<string, Outcome>
   attempts: ScenarioAttempt[]
+  /** Local calendar days on which a scenario was finished (Today's pause). */
+  daily: string[]
   hintUsedThisTurn: boolean
   hintShown: boolean
   settings: Settings
@@ -39,6 +42,7 @@ interface GameState {
   toMenu: () => void
   resetAll: () => void
   showHint: () => void
+  markDaily: (key: string) => void
   setSetting: <K extends keyof Settings>(k: K, v: Settings[K]) => void
 }
 
@@ -48,6 +52,7 @@ export const useGame = create<GameState>((set, get) => ({
   results: read<Record<string, Result>>(RESULTS_KEY, {}),
   firsts: read<Record<string, Outcome>>(FIRSTS_KEY, {}),
   attempts: readList<ScenarioAttempt>(ATTEMPTS_KEY),
+  daily: readDailyLog(),
   hintUsedThisTurn: false,
   hintShown: false,
   settings: read<Settings>(SETTINGS_KEY, { textOnly: false, low: false, sound: true }),
@@ -93,6 +98,15 @@ export const useGame = create<GameState>((set, get) => ({
     set({ results: {}, firsts: {}, attempts: [], phase: 'menu', scenarioId: null, hintShown: false, hintUsedThisTurn: false })
   },
   showHint: () => set({ hintShown: true, hintUsedThisTurn: true }),
+  // Today's pause kept: the day is logged once, and the habit record survives “Play again”.
+  markDaily: (key) => {
+    const s = get()
+    if (s.daily.includes(key)) return
+    const daily = [...s.daily, key]
+    writeDailyLog(daily)
+    set({ daily })
+    updateProgress((p) => ({ ...p, daily: Array.from(new Set([...(p.daily ?? []), key])) }))
+  },
   setSetting: (k, v) => {
     const settings = { ...get().settings, [k]: v }
     write(SETTINGS_KEY, settings)

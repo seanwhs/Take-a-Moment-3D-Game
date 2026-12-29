@@ -1,0 +1,38 @@
+{
+  "id": "sunday-dinner",
+  "order": 13.8,
+  "title": "The ordinary Thursday message",
+  "device": "phone",
+  "channel": "WhatsApp",
+  "from": "Daughter Michelle ✓ — her own saved number",
+  "time": "2:30 pm",
+  "message": "Dad — running behind, collecting Ethan at 6 then we come to you 7.30 for that kway teow 🙏 if chicken not enough I bring curry, no drama. PS: an auntie at my office got a call about a “SIM problem” today — if anyone asks you for a code, just hang up. Love you 💛",
+  "genuine": true,
+  "reach": 0,
+  "hint": "What is this message asking for — money, a code, a click? Or is it just dinner?",
+  "flags": [],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Reply “see you 7.30” and put the broth on.",
+      "outcome": "safe",
+      "feedback": "This is what an ordinary channel feels like: it asks for nothing, sells nothing, verifies nothing. A life full of messages like this is the best practice ground there is."
+    },
+    {
+      "id": "b",
+      "label": "Ring her at her usual time to choose the menu anyway.",
+      "outcome": "safe",
+      "feedback": "Nothing here needed a phone call — and that is the lesson too. The habit of dialling your own saved numbers, for dinner or for danger, is one muscle. Practised at 2.30 pm, it answers at 11 pm."
+    },
+    {
+      "id": "c",
+      "label": "Reply to this afternoon’s “provider” text with her warning about the SIM scam.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The daughter’s warning was a gift; continuing an unrelated stranger’s thread is how that gift gets spent. Numbers arrive in pairs — a scary one, then a helpful “report line” beside it. Reports go to ScamShield or the number on your own bill, never into an inbox that found you."
+    }
+  ],
+  "analysis": "Most messages are Sunday dinner. Keep practising the difference: this one came from a number you saved, asks for something only a person asks for, mentions nothing transactional, and lets you end the conversation whenever you like. That last one — the unhurriedness — is the true signature.",
+  "safeAction": "Live with the phone in your pocket. And do read the family the PS aloud tonight — a household warned together is a household that checks together.",
+  "chapter": "practice-lab-scam-or-safe"
+}

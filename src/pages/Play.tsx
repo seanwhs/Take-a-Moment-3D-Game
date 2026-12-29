@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { guidePath, SCENARIO_GUIDES } from '@/lib/guides'
 import { glossaryForFlag } from '@/lib/glossary'
-import { ArrowRight, Check, CircleAlert, CircleCheck, Lightbulb, Phone, PhoneCall, Laptop, Printer, RotateCcw, Volume2, VolumeX } from 'lucide-react'
+import { ArrowRight, CalendarCheck, Check, CircleAlert, CircleCheck, Lightbulb, Phone, PhoneCall, Laptop, Printer, RotateCcw, Volume2, VolumeX } from 'lucide-react'
 import { CleanUp } from '@/components/CleanUp'
 import { viaFor } from '@/lib/cleanup'
 import { ReadAloud } from '@/components/ReadAloud'
@@ -11,6 +11,7 @@ import { Badge } from '@/components/ui/badge'
 import { GameStage, hasWebGL } from '@/game/GameStage'
 import { scenarioById, scenarios } from '@/game/scenarios'
 import { bestPauseStreak, savingsOf, totalLoss, unpromptedSafe, useGame } from '@/game/store'
+import { dailyStreak, dayKey, pickDaily } from '@/game/daily'
 import { START_SAVINGS, STAGES, flatChoices, type Choice, type Device, type Outcome, type Scenario } from '@/game/types'
 import { play, setSoundEnabled, stopRing, unlockAudio } from '@/game/audio'
 import { items, itemPath } from '@/lib/library'
@@ -38,6 +39,15 @@ function useReducedMotion() {
     return () => m.removeEventListener('change', on)
   }, [])
   return r
+}
+
+/** "10:55 pm" → minutes from midnight, so the room's light follows the story. */
+function minutesOf(time: string): number | null {
+  const m = /(\d{1,2})\s*:\s*(\d{2})\s*(am|pm)/i.exec(time)
+  if (!m) return null
+  let h = parseInt(m[1], 10) % 12
+  if (/pm/i.test(m[3])) h += 12
+  return h * 60 + parseInt(m[2], 10)
 }
 
 const DEVICE_COPY: Record<Device, { arrive: string; action: string; Icon: typeof Phone }> = {
@@ -143,7 +153,7 @@ function BreathOverlay({ reduce, onDone }: { reduce: boolean; onDone: () => void
 
 export default function Play() {
   useTitle('The Pause Room')
-  const { phase, scenarioId, results, hintShown, settings, attempts, start, open, choose, retry, next, toMenu, resetAll, showHint, setSetting, firsts } = useGame()
+  const { phase, scenarioId, results, hintShown, settings, attempts, daily, start, open, choose, retry, next, toMenu, resetAll, showHint, setSetting, markDaily, firsts } = useGame()
   const reduceMotion = useReducedMotion()
   const [webgl] = useState(hasWebGL)
   const scenario = scenarioById(scenarioId)
@@ -156,9 +166,11 @@ export default function Play() {
   const [filter, setFilter] = useState<'all' | 'todo' | 'fooled' | Device>('all')
 
   // Deep link from the dictionary or library: /play?s=<scenario-id> jumps straight in.
+  // /play?daily opens today's pause from anywhere (links, reminders).
   useEffect(() => {
     const s = params.get('s')
-    if (s && scenarioById(s)) start(s)
+    if (s && scenarioById(s)) { start(s); return }
+    if (params.get('daily')) { const d = pickDaily(scenarios); if (d) start(d.id) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   // Sound follows the player's toggle and never plays before a first gesture.
@@ -200,9 +212,23 @@ export default function Play() {
   }, [phase, scenario, result])
 
   const arriveDevice = phase === 'arrive' && scenario ? scenario.device : null
+  const sceneMinutes = scenario && phase !== 'menu' && phase !== 'summary' ? minutesOf(scenario.time) : null
   const done = scenarios.filter((s) => results[s.id]).length
   const streak = bestPauseStreak(attempts)
   const quietSafe = unpromptedSafe(firsts, attempts)
+
+  // Today's pause: one scenario per calendar day, chosen from the date itself.
+  const todayKey = dayKey()
+  const dailyToday = useMemo(() => pickDaily(scenarios, todayKey), [todayKey])
+  const didToday = daily.includes(todayKey)
+  const dayStreak = dailyStreak(daily)
+  useEffect(() => {
+    if (phase === 'result' && scenario && scenario.id === dailyToday?.id && !daily.includes(todayKey)) {
+      markDaily(todayKey)
+      play('chime-up')
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, scenario?.id])
 
   const visible = scenarios.filter((s) =>
     filter === 'all' ? true
@@ -260,6 +286,7 @@ export default function Play() {
             low={settings.low}
             onDevice={(d: Device) => { if (phase === 'arrive' && scenario?.device === d) open() }}
             onFail={() => setSetting('textOnly', true)}
+            minutes={sceneMinutes}
           />
         </div>
       )}
@@ -309,6 +336,31 @@ export default function Play() {
                   <li>Nothing is uploaded. Your results live inside this browser only.</li>
                 </ul>
               </div>
+            )}
+
+            {dailyToday && !didToday && (
+              <section className="bg-card flex flex-wrap items-center gap-4 rounded-2xl border-2 border-primary p-5 sm:p-6" aria-label="Today’s pause">
+                <span aria-hidden className="bg-pause-soft text-primary grid size-14 shrink-0 place-items-center rounded-full"><CalendarCheck className="size-7" /></span>
+                <div className="min-w-0 grow">
+                  <p className="text-muted-foreground text-sm font-bold">Today’s pause · {new Date().toLocaleDateString('en-SG', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+                  <h3 className="font-display text-2xl font-extrabold">{dailyToday.title}</h3>
+                  <p className="text-lg">One message a day keeps the reflex sharp. Twenty seconds, then back to your day — it changes tomorrow.</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  {dayStreak >= 2 && <span className="bg-secondary rounded-full px-3 py-1 text-base font-semibold" title="Days in a row with a pause finished">Daily streak: {dayStreak}</span>}
+                  <Button size="lg" onClick={() => start(dailyToday.id)}>Play today’s pause <ArrowRight /></Button>
+                </div>
+              </section>
+            )}
+            {dailyToday && didToday && (
+              <section className="bg-card flex flex-wrap items-center gap-4 rounded-2xl border-2 p-5" aria-label="Today’s pause">
+                <span aria-hidden className="bg-go-soft text-go grid size-12 shrink-0 place-items-center rounded-full"><CircleCheck className="size-6" /></span>
+                <div className="min-w-0 grow">
+                  <p className="font-display text-xl font-bold">Today’s pause — done. Well kept.</p>
+                  <p className="text-muted-foreground text-base">Today was “{dailyToday.title}”. A new message arrives tomorrow. {dayStreak > 1 && <span className="font-semibold">Daily streak: {dayStreak} days.</span>}</p>
+                </div>
+                <Button variant="outline" onClick={() => start(dailyToday.id)}><RotateCcw /> Sit with it again</Button>
+              </section>
             )}
 
             <div className="flex flex-wrap items-center gap-2" aria-label="Filter scenarios">
@@ -470,7 +522,7 @@ export default function Play() {
               return (
                 <div className="bg-card space-y-3 rounded-2xl border-2 p-6 text-lg">
                   <p><strong>{safe}</strong> of {scenarios.length} handled safely first time. <strong>{fooled}</strong> got through.</p>
-                  <p>Pretend savings kept: <strong>{money(savings)}</strong> of {money(START_SAVINGS)}. Pretend losses: {money(totalLoss(results))}. Calm, unaided safe calls: <strong>{quietSafe}</strong>. Longest pause streak: <strong>{streak}</strong>.</p>
+                  <p>Pretend savings kept: <strong>{money(savings)}</strong> of {money(START_SAVINGS)}. Pretend losses: {money(totalLoss(results))}. Calm, unaided safe calls: <strong>{quietSafe}</strong>. Longest pause streak: <strong>{streak}</strong>. Daily pauses kept: <strong>{daily.length}</strong>{dayStreak > 1 && <> (current run: {dayStreak} days)</>}.</p>
                   <p>
                     {fooled === 0
                       ? 'You paused every time. Real messages are no harder than these.'

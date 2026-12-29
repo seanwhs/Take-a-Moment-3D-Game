@@ -86,7 +86,13 @@ function hashDir(dir, files) {
   return h.digest('hex')
 }
 
-const rmrf = (p) => fs.rmSync(p, { recursive: true, force: true })
+const rmrf = (p) => {
+  try {
+    fs.rmSync(p, { recursive: true, force: true, maxRetries: 3, retryDelay: 60 })
+  } catch {
+    /* a leftover temp dir is harmless — never break the build over it */
+  }
+}
 const mkdirp = (p) => fs.mkdirSync(p, { recursive: true })
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'))
 const toUrl = (...parts) => parts.join('/').replace(/\\/g, '/')

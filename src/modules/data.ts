@@ -14,7 +14,7 @@ export const scenarios = [
   {id:'voice-clone',title:'A familiar voice asks for help',category:'AI impersonation',level:'Advanced',message:'You receive a voice note that sounds like a relative asking you to urgently send money and keep it secret.',choices:[{label:'Call them back using a known number and verify with another family member',safe:true,why:'A voice can be imitated. Independent verification is stronger.'},{label:'Trust the voice because it sounds familiar',safe:false,why:'Voice alone is not reliable proof of identity.'},{label:'Send the money but ask them to confirm later',safe:false,why:'Once sent, money may be difficult to recover.'}],lesson:'Agree on a family verification routine and do not rely on voice alone.'},
   {id:'investment',title:'An investment with guaranteed returns',category:'Investment',level:'Advanced',message:'A private group promises guaranteed high returns if you transfer funds today. Members share screenshots of profits.',choices:[{label:'Pause and check the company and representative with official sources',safe:true,why:'Independent verification and scepticism about guaranteed returns reduce risk.'},{label:'Join quickly before the opportunity closes',safe:false,why:'Scarcity pressure is a common manipulation tactic.'},{label:'Trust the screenshots and testimonials',safe:false,why:'Screenshots and testimonials can be fabricated.'}],lesson:'No investment return is guaranteed. Check licensing and claims independently.'},
 ]
-export type Achievement = { id: string; title: string; description: string; icon: string; goal: number; metric: 'attempts' | 'safeChoices' | 'streak' | 'gameDistinct' | 'lessons' | 'courses' }
+export type Achievement = { id: string; title: string; description: string; icon: string; goal: number; metric: 'attempts' | 'safeChoices' | 'streak' | 'gameDistinct' | 'lessons' | 'courses' | 'dailyDays' }
 export const achievements: Achievement[] = [
   {id:'first-step',title:'First Pause',description:'Complete your first practice scenario.',icon:'🌱',goal:1,metric:'attempts'},
   {id:'five-scenarios',title:'Scam Spotter',description:'Complete five practice scenarios.',icon:'🔎',goal:5,metric:'attempts'},
@@ -23,4 +23,6 @@ export const achievements: Achievement[] = [
   {id:'steady-hand',title:'Steady Hand',description:'Five safer choices in a row, anywhere on the site.',icon:'🖐️',goal:5,metric:'streak'},
   {id:'room-explorer',title:'Room Explorer',description:'Try eight different scenes in the 3D Pause Room.',icon:'🚪',goal:8,metric:'gameDistinct'},
   {id:'student',title:'Halfway Scholar',description:'Finish six academy lessons.',icon:'🎓',goal:6,metric:'lessons'},
+  {id:'daily-three',title:'Three-Day Habit',description:'Finish a Pause Room scenario on three different days.',icon:'📅',goal:3,metric:'dailyDays'},
+  {id:'daily-seven',title:'Week of Pauses',description:'Finish a Pause Room scenario on seven separate days.',icon:'🗓️',goal:7,metric:'dailyDays'},
 ]

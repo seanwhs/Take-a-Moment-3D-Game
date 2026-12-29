@@ -1,5 +1,5 @@
-import { useRef } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
+import { useEffect, useRef } from 'react'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { RoundedBox } from '@react-three/drei'
 import * as THREE from 'three'
 import type { Device } from './types'
@@ -21,6 +21,17 @@ interface SceneProps {
   reduceMotion: boolean
   low: boolean
   onDevice: (d: Device) => void
+  /** Minutes from midnight, taken from the scenario's own clock ("10:55 pm" → 23:55-ish). */
+  minutes: number | null
+}
+
+/** 0 = dark of night, 1 = full day. Dawn 06:00–08:00, dusk 17:00–19:30. */
+function daylightOf(min: number | null): number {
+  const h = (min ?? new Date().getHours() * 60 + new Date().getMinutes()) / 60
+  if (h >= 8 && h <= 17) return 1
+  if (h >= 6 && h < 8) return (h - 6) / 2
+  if (h > 17 && h <= 19.5) return 1 - (h - 17) / 2.5
+  return 0
 }
 
 function useGlow(active: boolean, reduce: boolean) {
@@ -41,6 +52,157 @@ function useEased(target: number, speed = 3.2) {
     v.current += (target - v.current) * Math.min(1, dt * speed)
   })
   return v
+}
+
+/** Sun-soft daylight; the moonlight that replaces it is bluer and kind to the walls. */
+const C_BG_DAY = new THREE.Color('#e9f0f4')
+const C_BG_NIGHT = new THREE.Color('#243449')
+const C_SKY_DAY = new THREE.Color('#cfe9f7')
+const C_SKY_NIGHT = new THREE.Color('#131e33')
+const C_SUN = new THREE.Color('#fff4de')
+const C_MOON = new THREE.Color('#9db8dc')
+const LERP = (a: THREE.Color, b: THREE.Color, t: number) => a.clone().lerp(b, t)
+
+/** Scene lights + room background, eased toward the hour of the story. */
+function Lights({ daylight, threat, low, reduce }: { daylight: number; threat: boolean; low: boolean; reduce: boolean }) {
+  const amb = useRef<THREE.AmbientLight>(null)
+  const hemisphere = useRef<THREE.HemisphereLight>(null)
+  const sun = useRef<THREE.DirectionalLight>(null)
+  const scene = useThree((st) => st.scene)
+  const invalidate = useThree((st) => st.invalidate)
+  const bg = useRef(new THREE.Color('#e9f0f4'))
+  scene.background = bg.current
+  const d = daylight * (threat ? 0.55 : 1)
+  // reduced motion frames only redraw on demand — set the targets outright instead of easing
+  useEffect(() => {
+    if (!reduce) return
+    if (amb.current) amb.current.intensity = 0.42 + 0.55 * d
+    if (hemisphere.current) hemisphere.current.intensity = 0.3 + 0.62 * d
+    if (sun.current) {
+      sun.current.intensity = 0.12 + 1.3 * d
+      sun.current.color.copy(LERP(C_MOON, C_SUN, d))
+    }
+    bg.current.copy(LERP(C_BG_NIGHT, C_BG_DAY, d))
+    invalidate()
+  }, [d, reduce, invalidate])
+  useFrame((_, dt) => {
+    if (reduce) return
+    const k = Math.min(1, dt * 2.4)
+    if (amb.current) amb.current.intensity += (0.42 + 0.55 * d - amb.current.intensity) * k
+    if (hemisphere.current) hemisphere.current.intensity += (0.3 + 0.62 * d - hemisphere.current.intensity) * k
+    if (sun.current) {
+      sun.current.intensity += (0.12 + 1.3 * d - sun.current.intensity) * k
+      sun.current.color.lerp(LERP(C_MOON, C_SUN, d), k)
+    }
+    bg.current.lerp(LERP(C_BG_NIGHT, C_BG_DAY, d), k)
+  })
+  return (
+    <>
+      <ambientLight ref={amb} intensity={reduce ? 0.42 + 0.55 * d : 0.85} />
+      <hemisphereLight ref={hemisphere} args={['#ffffff', '#d8c9b0', reduce ? 0.3 + 0.62 * d : 0.88]} />
+      <directionalLight ref={sun} position={[3, 6, 5]} intensity={reduce ? 0.12 + 1.3 * d : 0.7} color={C_SUN} castShadow={!low} shadow-mapSize={[1024, 1024]} />
+    </>
+  )
+}
+
+/** The window: sky by day, stars and a low moon by night. */
+function WindowSky({ daylight, reduce }: { daylight: number; reduce: boolean }) {
+  const skyMat = useRef<THREE.MeshStandardMaterial>(null)
+  const nightThings = useRef<THREE.Group>(null)
+  const dEase = useEased(daylight, 1.6)
+  const STARS: [number, number][] = [[-0.52, 0.4], [-0.2, 0.48], [0.08, 0.34], [-0.38, 0.18], [0.3, 0.5], [-0.6, 0.05]]
+  useEffect(() => { if (reduce) dEase.current = daylight }, [daylight, reduce])
+  useFrame(({ clock }) => {
+    const d = reduce ? daylight : dEase.current
+    if (skyMat.current) {
+      skyMat.current.color.copy(LERP(C_SKY_NIGHT, C_SKY_DAY, d))
+      skyMat.current.emissive.copy(LERP(C_SKY_NIGHT, C_SKY_DAY, d))
+      skyMat.current.emissiveIntensity = 0.16 + 0.55 * d
+    }
+    if (nightThings.current) {
+      const n = (1 - d) * (reduce ? 1 : 0.85 + 0.15 * Math.sin(clock.elapsedTime * 1.7))
+      nightThings.current.visible = n > 0.04
+      nightThings.current.children.forEach((c) => {
+        const m = (c as THREE.Mesh).material as THREE.MeshBasicMaterial
+        m.opacity = n
+      })
+    }
+  })
+  return (
+    <>
+      <mesh position={[0, 0, 0.04]}>
+        <planeGeometry args={[1.6, 1.2]} />
+        <meshStandardMaterial ref={skyMat} color={C_SKY_DAY} emissive={C_SKY_DAY} emissiveIntensity={0.7} />
+      </mesh>
+      <group ref={nightThings} visible={false} position={[0, 0, 0.05]}>
+        <mesh position={[0.46, 0.3, 0]}><circleGeometry args={[0.12, 20]} /><meshBasicMaterial color="#f4eeda" transparent opacity={0} /></mesh>
+        <mesh position={[0.4, 0.34, -0.001]}><circleGeometry args={[0.105, 20]} /><meshBasicMaterial color={C_SKY_NIGHT} transparent opacity={1} /></mesh>
+        {STARS.map(([x, y], i) => (
+          <mesh key={i} position={[x, y, 0]}><circleGeometry args={[0.016, 8]} /><meshBasicMaterial color="#f7f4e4" transparent opacity={0} /></mesh>
+        ))}
+      </group>
+    </>
+  )
+}
+
+/** Tea steam: three soft spheres that rise, widen and fade. Static under reduced motion. */
+function Steam({ show }: { show: boolean }) {
+  const ps = [useRef<THREE.Mesh>(null), useRef<THREE.Mesh>(null), useRef<THREE.Mesh>(null)]
+  useFrame(({ clock }) => {
+    if (!show) return
+    ps.forEach((r, i) => {
+      const m = r.current
+      if (!m) return
+      const t = (clock.elapsedTime * 0.22 + i * 0.34) % 1
+      m.position.y = 0.12 + t * 0.2
+      const s = 0.018 + t * 0.03
+      m.scale.set(s / 0.018, s / 0.018, 1)
+      ;(m.material as THREE.MeshBasicMaterial).opacity = 0.3 * (1 - t)
+    })
+  })
+  if (!show) return null
+  return (
+    <group aria-hidden>
+      {ps.map((r, i) => (
+        <mesh key={i} ref={r} position={[i === 1 ? 0.012 : -0.012, 0.12, i * 0.01 - 0.01]}>
+          <circleGeometry args={[0.018, 10]} />
+          <meshBasicMaterial color="#ffffff" transparent opacity={0} />
+        </mesh>
+      ))}
+    </group>
+  )
+}
+
+/** The armchair cat. Tail flick speed answers the room's mood. */
+function Cat({ threat, reduce, position }: { threat: boolean; reduce: boolean; position: [number, number, number] }) {
+  const tail = useRef<THREE.Group>(null)
+  useFrame(({ clock }) => {
+    if (!tail.current) return
+    const sp = threat ? 5.5 : 1.7
+    const amp = threat ? 0.5 : 0.26
+    tail.current.rotation.y = reduce ? 0.2 : Math.sin(clock.elapsedTime * sp) * amp
+  })
+  return (
+    <group position={position} rotation-y={0.5}>
+      {/* curled body */}
+      <mesh rotation-z={Math.PI / 2}><capsuleGeometry args={[0.11, 0.24, 6, 14]} /><meshStandardMaterial color="#8a7460" /></mesh>
+      {/* head */}
+      <group position={[0.2, 0.07, 0]}>
+        <mesh><sphereGeometry args={[0.095, 14, 14]} /><meshStandardMaterial color="#8a7460" /></mesh>
+        <mesh position={[-0.015, 0.085, 0.045]} rotation-z={0.2}><coneGeometry args={[0.03, 0.055, 6]} /><meshStandardMaterial color="#6f5c4a" /></mesh>
+        <mesh position={[-0.015, 0.085, -0.045]} rotation-z={0.2}><coneGeometry args={[0.03, 0.055, 6]} /><meshStandardMaterial color="#6f5c4a" /></mesh>
+        <mesh position={[0.06, 0.0, 0.03]}><sphereGeometry args={[0.014, 6, 6]} /><meshStandardMaterial color="#2b2118" /></mesh>
+        <mesh position={[0.06, 0.0, -0.03]}><sphereGeometry args={[0.014, 6, 6]} /><meshStandardMaterial color="#2b2118" /></mesh>
+        <mesh position={[0.088, -0.02, 0]}><sphereGeometry args={[0.02, 8, 8]} /><meshStandardMaterial color="#d9a6a0" /></mesh>
+      </group>
+      {/* tail, around the paws */}
+      <group ref={tail} position={[-0.2, -0.04, 0.02]}>
+        <mesh rotation-z={-0.5}><capsuleGeometry args={[0.028, 0.2, 5, 10]} /><meshStandardMaterial color="#6f5c4a" /></mesh>
+      </group>
+      {/* cream chest patch */}
+      <mesh position={[0.12, -0.045, 0]} rotation-z={Math.PI / 2}><capsuleGeometry args={[0.06, 0.14, 5, 12]} /><meshStandardMaterial color="#e6d7bd" /></mesh>
+    </group>
+  )
 }
 
 function Device({ name, active, reduce, onDevice, children, position }: {
@@ -230,6 +392,8 @@ function Jar({ ratio }: { ratio: number }) {
 function Room({ s }: { s: SceneProps }) {
   const figure = useRef<THREE.Group>(null)
   const lampLight = useRef<THREE.PointLight>(null)
+  const shadeMat = useRef<THREE.MeshStandardMaterial>(null)
+  const daylight = daylightOf(s.minutes)
   useFrame(({ clock }) => {
     if (figure.current) {
       const m = figure.current.children[0] as THREE.Mesh
@@ -240,11 +404,13 @@ function Room({ s }: { s: SceneProps }) {
       }
       figure.current.position.y = s.reduceMotion ? 0 : 0.02 * Math.sin(clock.elapsedTime * 1.5)
     }
-    if (lampLight.current) lampLight.current.intensity += ((s.threat ? 0.25 : 0.85) - lampLight.current.intensity) * 0.03
+    // at dusk hour the lamp is already awake; a bad call still dims it
+    if (lampLight.current) lampLight.current.intensity += ((s.threat ? 0.25 : 0.85 + 0.75 * (1 - daylight)) - lampLight.current.intensity) * 0.03
+    if (shadeMat.current) shadeMat.current.emissiveIntensity += (0.5 + 0.7 * (1 - daylight) - shadeMat.current.emissiveIntensity) * 0.03
   })
-  // time for the wall clock (the room keeps the real hour)
-  const now = new Date()
-  const clockTime = { seconds: now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds(), minutes: now.getHours() * 60 + now.getMinutes() }
+  // the wall clock keeps the hour of the story — 10:55 pm means twenty to eleven at night
+  const mins = s.minutes ?? new Date().getHours() * 60 + new Date().getMinutes()
+  const clockTime = { seconds: mins * 60 + new Date().getSeconds(), minutes: mins }
 
   return (
     <>
@@ -263,7 +429,7 @@ function Room({ s }: { s: SceneProps }) {
       {/* window */}
       <group position={[-2.4, 1.75, -2.88]}>
         <mesh><boxGeometry args={[1.8, 1.4, 0.06]} /><meshStandardMaterial color="#ffffff" /></mesh>
-        <mesh position={[0, 0, 0.04]}><planeGeometry args={[1.6, 1.2]} /><meshStandardMaterial color={C.sky} emissive={C.sky} emissiveIntensity={0.7} /></mesh>
+        <WindowSky daylight={daylight} reduce={s.reduceMotion} />
         <mesh position={[0, 0, 0.06]}><boxGeometry args={[0.05, 1.2, 0.02]} /><meshStandardMaterial color="#ffffff" /></mesh>
         <mesh position={[0, 0, 0.06]}><boxGeometry args={[1.6, 0.05, 0.02]} /><meshStandardMaterial color="#ffffff" /></mesh>
         {/* sill + a small plant that drinks the light */}
@@ -303,6 +469,7 @@ function Room({ s }: { s: SceneProps }) {
         <RoundedBox args={[0.9, 0.45, 0.85]} radius={0.12} position={[0, 0.33, 0]} castShadow><meshStandardMaterial color={C.sofa} /></RoundedBox>
         <RoundedBox args={[0.9, 0.65, 0.22]} radius={0.1} position={[0, 0.72, -0.32]} castShadow><meshStandardMaterial color={C.sofa} /></RoundedBox>
         <RoundedBox args={[0.34, 0.16, 0.34]} radius={0.07} position={[-0.16, 0.58, 0.05]} castShadow><meshStandardMaterial color={C.cushion} /></RoundedBox>
+        <Cat threat={s.threat} reduce={s.reduceMotion} position={[-0.16, 0.79, 0.05]} />
         {[[-0.36, -0.3], [0.36, -0.3], [-0.36, 0.3], [0.36, 0.3]].map(([x, z]) => (
           <mesh key={`${x}${z}`} position={[x, 0.06, z]}><cylinderGeometry args={[0.045, 0.05, 0.14, 8]} /><meshStandardMaterial color={C.wood} /></mesh>
         ))}
@@ -310,7 +477,7 @@ function Room({ s }: { s: SceneProps }) {
       <group position={[3.85, 0, -0.6]}>
         <mesh position={[0, 0.05, 0]}><cylinderGeometry args={[0.24, 0.28, 0.1, 16]} /><meshStandardMaterial color={C.wood} /></mesh>
         <mesh position={[0, 0.85, 0]}><cylinderGeometry args={[0.025, 0.025, 1.6, 8]} /><meshStandardMaterial color="#5c4632" /></mesh>
-        <mesh position={[0, 1.68, 0]}><coneGeometry args={[0.24, 0.3, 20, 1, true]} /><meshStandardMaterial color={C.lamp} emissive={C.lamp} emissiveIntensity={0.6} side={THREE.DoubleSide} /></mesh>
+        <mesh position={[0, 1.68, 0]}><coneGeometry args={[0.24, 0.3, 20, 1, true]} /><meshStandardMaterial ref={shadeMat} color={C.lamp} emissive={C.lamp} emissiveIntensity={0.6} side={THREE.DoubleSide} /></mesh>
         <pointLight ref={lampLight} position={[0, 1.5, 0]} color="#ffd9a0" intensity={0.85} distance={4.5} decay={2} />
       </group>
 
@@ -367,6 +534,7 @@ function Room({ s }: { s: SceneProps }) {
         <group position={[-0.1, 0.8, 0.4]}>
           <mesh position={[0, 0.05, 0]}><cylinderGeometry args={[0.06, 0.05, 0.1, 14]} /><meshStandardMaterial color="#e8eef2" /></mesh>
           <mesh position={[0.075, 0.06, 0]}><torusGeometry args={[0.03, 0.008, 6, 14]} /><meshStandardMaterial color="#e8eef2" /></mesh>
+          <Steam show={!s.reduceMotion && !s.low} />
         </group>
       </group>
 
@@ -391,6 +559,7 @@ function Rig({ reduce }: { reduce: boolean }) {
 }
 
 export default function Scene(props: SceneProps) {
+  const daylight = daylightOf(props.minutes)
   return (
     <Canvas
       shadows={!props.low}
@@ -400,10 +569,7 @@ export default function Scene(props: SceneProps) {
       gl={{ antialias: !props.low, powerPreference: props.low ? 'low-power' : 'default' }}
       aria-hidden
     >
-      <color attach="background" args={['#e9f0f4']} />
-      <ambientLight intensity={0.9} />
-      <hemisphereLight args={['#ffffff', '#d8c9b0', 0.9]} />
-      <directionalLight position={[3, 6, 5]} intensity={1.4} castShadow={!props.low} shadow-mapSize={[1024, 1024]} />
+      <Lights daylight={daylight} threat={props.threat} low={props.low} reduce={props.reduceMotion} />
       <Rig reduce={props.reduceMotion} />
       <Room s={props} />
     </Canvas>

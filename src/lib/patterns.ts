@@ -10,10 +10,12 @@ export const PATTERN_TESTS: PatternTest[] = [
   { id: 'money', label: 'Money or payment request', re: /\btransfer(red|ring)?\b|\bpay(ment|ing)?\b|\bdeposit\b|\bfee\b|\brefund(ed)?\b|bank account|\bwire\b|\bsending\b.*\bto\b|paynow|\bgift ?cards?\b|\bvouchers?\b/i, glossary: 'advance-fee' },
   { id: 'codes', label: 'Codes or credentials', re: /\botp\b|one[-\s]?time|pass ?word|\bpin\b|passcode|verification code|\bcode\b.*\b(read|share|tell|send)\b|\blogin\b.*details/i, glossary: 'otp' },
   { id: 'links', label: 'Links, numbers or attachments you didn’t ask for', re: /https?:\/\/|www\.|click (here|this)|tap here|attached|call this number|forward to|new bank|updated (bank|account) details|download.*app/i, glossary: 'phishing' },
-  { id: 'threats', label: 'Threats, fear or secrecy', re: /arrest|fine|penalt|legal action|police|court|custody|suspend|blocked|locked|seized|do ?n[o’']?t tell|keep.*secret|don['’]t tell|safety account|safe account/i, glossary: 'secrecy' },
-  { id: 'authority', label: 'Someone borrowing authority', re: /\bofficer\b|\binspector\b|fraud (team|cell|department)|tax (board|office|authorit)|customs|immigration|agency.*instruct/i, glossary: 'authority' },
+  { id: 'threats', label: 'Threats, fear or secrecy', re: /arrest|fine|penalt|legal action|police|court|custody|suspend|blocked|locked|seized|warrant|summons|compound|road tax|do ?n[o’']?t tell|keep.*secret|don['’]t tell|safety account|safe account/i, glossary: 'secrecy' },
+  { id: 'authority', label: 'Someone borrowing authority', re: /\bofficer\b|\binspector\b|fraud (team|cell|department)|tax (board|office|authorit)|customs|immigration|land transport|\btelco\b|mobile provider|agency.*instruct/i, glossary: 'authority' },
   { id: 'too-good', label: 'Too good to be true', re: /\bwon\b|winner|lottery|sweepstakes|guaranteed (returns?|profit)|free (money|gift|prize)|dob(in|e)?\b.*returns?|double your/i, glossary: 'advance-fee' },
   { id: 'emotion', label: 'Heart-tugging setup (love, worry, favour)', re: /\bmy love\b|\bmiss (you|u)\b|hurry.*(help|please)|grandchild|accident|hospital|\bdad,? (it['’]s|its)\b|emergency/i, glossary: 'romance' },
+  { id: 'remote', label: 'Screen-share, “support” or software you are told to add', re: /remote (access|desktop|support|view)|screen[-\s]?shar(e|ing)|anydesk|teamviewer|quick assist|ultraviewer|rustdesk|install (the |a |this )?(app|viewer|software|extension)|download (the |this )?(app|software|viewer)/i, glossary: 'remote-access' },
+  { id: 'odd-payment', label: 'Unusual payment route (gift cards, kiosk, cash out of the system)', re: /gift ?cards?|Scratch.*back|prepaid ?card|crypto (atm|kiosk|machine)|cash ?to ?send|western union|money ?gram|agent('s)? account/i, glossary: 'gift-card' },
 ]
 
 /** Which warning patterns appear in the text? (Patterns carry no /g flag, so test() is stateless.) */

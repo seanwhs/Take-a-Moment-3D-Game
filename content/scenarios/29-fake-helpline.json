@@ -1,0 +1,50 @@
+{
+  "id": "fake-helpline",
+  "order": 13.5,
+  "title": "The bank number I checked myself",
+  "device": "landline",
+  "channel": "Phone call",
+  "from": "“Bank fraud prevention desk” — number from the top result when I searched",
+  "time": "10:15 am",
+  "message": "Thank you for calling the bank’s 24-hour fraud line. Our system shows a S$1,900 transfer leaving your account in twenty minutes. Stay on the line with me — confirm this one-time code aloud while I stop it, then move the balance to the safety account for the night.",
+  "genuine": false,
+  "reach": 5,
+  "hint": "You did the right thing by calling — but the number you found for sale on the first result line. The only unchecked number in this story is printed on the back of your own card.",
+  "flags": [
+    "Code request",
+    "Safe account",
+    "Callback went wrong",
+    "Stay on the line"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Read him the code — he is stopping my money from leaving.",
+      "outcome": "risky",
+      "loss": 1900,
+      "feedback": "The code was not a shield; it was the key. There was no transfer of S$1,900 in progress — the “theft” was announced by the same desk that “saved” you. The safety account is a stranger’s name, and money moved into it walks straight out of your reach."
+    },
+    {
+      "id": "b",
+      "label": "Say “I’ll ring the number on the back of my card” and end it.",
+      "outcome": "safe",
+      "feedback": "The helpful voice goes hurried for exactly one second — “Please don’t, the case will close—” — and then the line is empty. The number etched in plastic knew your real bank without being told. Nothing was moving from your account that morning."
+    },
+    {
+      "id": "c",
+      "label": "Ask for his full name, staff number and the branch.",
+      "outcome": "ok",
+      "feedback": "The answers arrive instantly, official and complete — a script prints a name as cheaply as a logo. Details from inside their own call only deepen their permission to keep talking. Hang up, then ring a number the call cannot choose for you."
+    },
+    {
+      "id": "d",
+      "label": "Put him on speaker and do the transfer together, to stop it first.",
+      "outcome": "risky",
+      "loss": 1900,
+      "feedback": "“Stop the fraud” and “move the money” are the same sentence in his mouth, and you did his. A genuine bank never needs you to move anything to be safe. The safe account lie has worn many uniforms; this time it wore your own good intention."
+    }
+  ],
+  "analysis": "This is the cruellest twist in the modern playbook: scammers buy the top advertising spot for a bank’s “helpline”, so the victim’s own verification walk ends at their desk. Call-backs were supposed to be the safe move — the lesson grows one ring deeper: the door must be one you found on your own plastic, your own app, your own paper.",
+  "safeAction": "Always dial banking numbers from the back of your card or from a statement you keep. Never speak a one-time code aloud to anyone who has not been rung by you first.",
+  "chapter": "the-verify-routine"
+}

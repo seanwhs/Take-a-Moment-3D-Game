@@ -2,13 +2,13 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Download, Gamepad2, GraduationCap, RotateCcw, ShieldCheck, Shapes, Timer } from 'lucide-react'
 import { achievements } from '@/modules/data'
-import { getProgress, lastDays, metricValue, type Progress } from '@/modules/progress'
+import { freshProgress, getProgress, lastDays, metricValue, type Progress } from '@/modules/progress'
 import { useTitle } from '@/lib/useTitle'
 import { cn } from '@/lib/utils'
 
 export default function ProgressPage() {
   useTitle('My Progress')
-  const [p, setP] = useState<Progress>({ attempts: [], completedLessons: [], completedCourses: [], checklist: [] })
+  const [p, setP] = useState<Progress>(freshProgress)
   useEffect(() => setP(getProgress()), [])
   const safe = p.attempts.filter((a) => a.safe).length
   const rate = p.attempts.length ? Math.round((safe / p.attempts.length) * 100) : 0
@@ -31,7 +31,7 @@ export default function ProgressPage() {
   function reset() {
     if (confirm('Clear all Take a Moment learning progress on this device? This cannot be undone.')) {
       localStorage.removeItem('tam-v2-progress')
-      setP({ attempts: [], completedLessons: [], completedCourses: [], checklist: [] })
+      setP(freshProgress())
     }
   }
   return (
@@ -65,6 +65,7 @@ export default function ProgressPage() {
           ))}
         </div>
         <p className="text-muted-foreground mt-4 flex items-center gap-2 font-semibold text-lg"><Timer className="size-5" /> Best streak of safer choices: {bestStreak()}</p>
+        <p className="text-muted-foreground mt-1 text-lg">Daily pauses kept: <strong className="text-foreground">{new Set(p.daily ?? []).size}</strong> — one short scenario a day is how the reflex stays awake.</p>
       </section>
 
       <section className="mt-8">

@@ -68,13 +68,14 @@ npm run preview    # serve dist/ locally
 
 ## The game: The Pause Room (`/play`)
 
-A small 3D simulation built with **React Three Fiber** (three.js for React). A message arrives on the phone, landline or laptop in a living room, and the player chooses what to do. The five lights on the wall show how far the scam gets (Hook → Cash out), a "savings jar" drains when the player is fooled, and every scenario ends with a plain explanation and a link to the matching book chapter. All money is pretend.
+A small 3D simulation built with **React Three Fiber** (three.js for React). A message arrives on the phone, landline or laptop in a living room, and the player chooses what to do. Today's pause: one scenario per day, picked from the date itself. The five lights on the wall show how far the scam gets (Hook → Cash out), a "savings jar" drains when the player is fooled, and every scenario ends with a plain explanation and a link to the matching book chapter. All money is pretend.
 
 - **Scenarios are data.** Each file in `content/scenarios/*.json` is one scenario (**24** are included: 5 of them genuine messages, 3 branch into a second turn). Add a file, get a scenario. The format and conventions are in `content/scenarios/README.md`.
-- **The room is code, not downloads.** It is drawn from simple shapes — a furnished living room with a running wall clock, a bookshelf, an armchair, a lamp that dims on a bad call, and a savings jar that jiggles when pretend money leaves. There are no model files. It loads only when someone opens `/play`.
+- **The room is code, not downloads.** It is drawn from simple shapes — a furnished living room with a running wall clock, a bookshelf, an armchair, a lamp that dims on a bad call, and a savings jar that jiggles when pretend money leaves, an armchair cat whose tail knows when things go wrong, tea steam, and window light that follows the hour printed on the message — an 11:20 pm voice note arrives in the dark. There are no model files. It loads only when someone opens `/play`.
 - **A gentle sound layer (optional).** Every arrival makes its own soft noise (a landline ring, a phone buzz, a laptop ping), and the results have quiet chimes. All of it is synthesised with the Web Audio API — **no audio files**. One button mutes everything, and mute is remembered. Nothing plays before the player's first tap.
 - **Teaching is built into the result screen.** After a choice the player sees *"The road this message was on"* — the scam stages it actually reached — and each warning-sign chip that matches a term links into the Scam Dictionary.
 - **A ten-second "Take a moment."** The pause button opens a full breathing circle and countdown, so the site's central habit is *practised*, not just described. It respects reduced-motion and can be dismissed early.
+- **Today's pause.** Every calendar day the room picks one scenario from the date itself (the same one for everyone that day). Finish one scene in the room and the day counts; a day-streak and two habit achievements reward showing up regularly. It stays on the browser, and “Play again” never wipes it.
 - **Filters and a first-time note.** The scenario list can be narrowed to not-yet-played, ones that fooled you, or a single device.
 - **Accessible by design.** All text is real HTML, not drawn in 3D. Every action has a normal button, so the 3D room is optional. There is a Text-only mode, a Low graphics mode, reduced-motion support, and an automatic text fallback if WebGL isn't available. Your results can be printed from the summary. Game progress is kept in the player's own browser only and is mirrored into My Progress.
 
@@ -112,12 +113,23 @@ Text-size buttons (3 steps), a high-contrast mode, large touch targets, visible 
 - "The Fridge Drawing That Stopped a Scam" was supplied in two versions; both are included.
 - PDF pages are shown as images, so their text can't be selected or read by a screen reader. For accessibility, consider also adding text (a `.md` story or a `.docx`) for important comics.
 
-## What 2.1 adds (this release)
+## What 2.2 adds (this release)
+
+Still no new dependencies, same local-first rules; 24 → 32 scenarios:
+
+1. **Eight new scenarios** — an AI voice-note clone of a son at 11 pm (branching), a locking screen-warning pop-up, a grandchild "gift-card errand", a WhatsApp trading group steering cash to a crypto kiosk (branching), a bank helpline found through the top search result, an LTA-style toll-summons text, a fake telco chasing the six digits on your phone, and one genuinely ordinary family message so the room still practises calm.
+2. **Today's pause** — one date-picked scenario per day, with a day-streak, and two new habit achievements (Three-Day Habit, Week of Pauses). Deep link `/play?daily`.
+3. **The room keeps story-time** — window light, moon and a few stars follow the hour printed on each message; the wall clock reads it too; the lamp is brighter at dusk; tea steam rises; an armchair cat's tail flick speeds up when the scam wins.
+4. **Three new Scam Dictionary entries** — gift-card payment, remote-access "support", and the fake helpline (verification itself booby-trapped). Scenario chips link to them; every dictionary `try` list now reaches the new rooms.
+5. **Message checker, wider eyes** — two new transparent patterns (screen-share / forced software installs; unusual payment routes like gift cards, kiosks and cash-transfer services) and more threat words (warrant, summons, compound). Ten patterns in all.
+6. **Guide cross-links** for every new scenario, and a small build-content fix so leftover PDF temp folders can never break a build.
+
+## What 2.1 adds (the previous release)
 
 No new dependencies, no servers, same local-first rules. Everything below is plain data or code in this repo:
 
 1. **Eight new scenarios** (`content/scenarios/`) — now 24 in total: Singpass/phishing, robocall utility threat, advance-fee prize, payment-detail swap, dating-app romance (branching), AI deepfake video call (branching), rental reservation, a genuine in-app bank alert, plus pattern-matched clean-up steps for each. The Pause Room summary now prints.
-2. **The Scam Dictionary** (`/glossary`) — twenty-two named tricks in plain words; searchable, letter-filterable, read-aloud friendly, cross-linked from the game's warning chips, the message checker and the home page.
+2. **The Scam Dictionary** (`/glossary`) — twenty-five named tricks in plain words; searchable, letter-filterable, read-aloud friendly, cross-linked from the game's warning chips, the message checker and the home page.
 3. **Sound in The Pause Room (optional, synthesised)** — arrival rings/buzzes/pings per device, soft result chimes, a coin sparkle when the jar drops. No audio files, mute remembered, honours autoplay rules.
 4. **The room itself is lived-in** — armchair, bookshelf, lamp that dims when a scam wins, running wall clock, tea on the table, plants, skirting boards, animated scam lights, a jar that reacts to losses and a phone that buzzes across the table.
 5. **A real “Take a moment.”** — 10-second breathing overlay in the middle of the message.

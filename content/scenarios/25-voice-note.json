@@ -1,0 +1,72 @@
+{
+  "id": "voice-note",
+  "order": 13.1,
+  "title": "The voice note at 11 pm",
+  "device": "phone",
+  "channel": "WhatsApp",
+  "from": "“Wei Lin (son)” — nine-second voice note from a number you don’t recognise",
+  "time": "11:20 pm",
+  "message": "🔊 Voice note · 0:09 — “Ma, it’s me. Don’t call the house, Pa will panic. My phone broke, this is a colleague’s. Call me back on this number, it’s important. Please, ma.”",
+  "genuine": false,
+  "reach": 5,
+  "hint": "It sounded like him — the pitch, the tired evening drawl. One thing is different: your son’s own number is saved in your phone, and the real one can be dialled in ten seconds.",
+  "flags": [
+    "Familiar voice",
+    "New number",
+    "Keep it from Pa",
+    "Callback pressure"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Call the number on the voice note straight away.",
+      "then": {
+        "message": "“Ma, you got it. Listen — I scratched a parked car at Changi. The owner wants S$1,800 cash tonight or he goes to the police. Don’t tell Pa, he’ll be sick. You can send it through the agent in the group I’m adding you to?”",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Send the S$1,800 before Pa wakes up.",
+            "outcome": "risky",
+            "loss": 1800,
+            "feedback": "There was no scratch, no car, no agent. The voice was grown from a nine-second clip — your birthday video, the family group, any voicemail a stranger ever recorded. Once you pay “to keep it quiet”, the quiet has a price every night."
+          },
+          {
+            "id": "a2",
+            "label": "Say nothing else, hang up, and ring his real number.",
+            "outcome": "safe",
+            "feedback": "He picks up on the second ring, asleep in his own bed, already at work about the noise. One dial of a number you saved yourself — that single step cost nothing and ended everything."
+          },
+          {
+            "id": "a3",
+            "label": "Ask him one thing only the real Wei Lin would know.",
+            "outcome": "risky",
+            "loss": 0,
+            "feedback": "The answer came smoothly — whoever was on the line had your family chat to read from. A stolen voice is only half the trick; the longer you stay inside the call, the more of your own life they learn to wear."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Ring his own saved number, the one from his childhood.",
+      "outcome": "safe",
+      "feedback": "Your son answers, confused, from his own working phone. The voice note had no answer for that. Save it to memory now and forever: who contacted whom decides what you do next."
+    },
+    {
+      "id": "c",
+      "label": "Wake Pa, and message your daughter-in-law in the family group.",
+      "outcome": "safe",
+      "feedback": "Scam calls run on one bed, and that bed is silence. You tore it up with one family message. Whatever the voice was wearing, it now had three people to face instead of one worried mother."
+    },
+    {
+      "id": "d",
+      "label": "Reply to the new number: “Is this really you?”",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The reply came instantly, in his voice — two more notes, warmer, more frightened. Your answer didn’t test them; it told them you were awake, worried, and reachable at 11 pm. That is all an impersonator was ever fishing for."
+    }
+  ],
+  "analysis": "A few seconds of family video is enough to grow a moving, talking copy of a voice. What no clone can fake is the phone tree behind your real contacts: emergencies travel through numbers you saved, not ones strangers choose. The request was the same old scam — cash tonight, tell nobody — simply wearing a newer face.",
+  "safeAction": "Do not call back the number that messaged you. Ring your son’s saved number, and wake someone before any transfer. Keep a family phrase for exactly this call.",
+  "chapter": "new-frontiers-scams-in-the-age-of-ai"
+}

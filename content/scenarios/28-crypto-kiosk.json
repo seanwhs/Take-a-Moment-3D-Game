@@ -1,0 +1,73 @@
+{
+  "id": "crypto-kiosk",
+  "order": 13.4,
+  "title": "The trading group that loves me back",
+  "device": "phone",
+  "channel": "Chat group",
+  "from": "“Coach Daniel” — “SG Wealth Circle” group, added you yesterday",
+  "time": "8:30 pm",
+  "message": "Auntie your first S$500 became S$1,270 📈 see screenshot! Withdraw while it’s green — free only tonight. Put S$2,000 cash into the crypto kiosk at the mall (I video-call you, I guide your hands). Selfie of the screen = proof it’s yours. Your daughter will thank you next month.",
+  "genuine": false,
+  "reach": 5,
+  "hint": "Money that is forbidden to travel by bank is money being kept away from the only place that can still stop it. Who added you to this group — and who has never met you?",
+  "flags": [
+    "Guaranteed returns",
+    "Asks for money",
+    "Cash only",
+    "Stranger online",
+    "Urgency"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Top up the S$2,000 at the kiosk while he guides me.",
+      "outcome": "risky",
+      "loss": 2000,
+      "feedback": "The kiosk hands your cash to an address you cannot ring, freeze or complain to. “Coach Daniel” posts a thank-you sticker, edits your balance down tomorrow, and the group goes quiet whenever you ask. There was never S$1,270 — the screenshot is a picture."
+    },
+    {
+      "id": "b",
+      "label": "Say nothing, leave the group, and show everything to my son.",
+      "outcome": "safe",
+      "feedback": "The silence you left behind is the loudest reply a fake desk ever gets. Your son, who has heard of these groups, pulls the threads — and finds the same “coach” pictures on two other warning posts. You exited with all your cash and all your colour."
+    },
+    {
+      "id": "c",
+      "label": "Stay one more day to watch the profits grow.",
+      "then": {
+        "message": "Next morning, a “tax officer” joins the group: “Congratulations! One clearance fee of S$400 to the revenue desk, or the S$1,270 is frozen under capital rules. Pay today — the system closes the file at 5 pm.”",
+        "choices": [
+          {
+            "id": "c1",
+            "label": "Pay the S$400 to release my profit.",
+            "outcome": "risky",
+            "loss": 400,
+            "feedback": "This is the advance-fee heart of the whole machine: every withdrawal is blocked by one more small, official-sounding fee, forever. The profit number only ever went up because it was decoration."
+          },
+          {
+            "id": "c2",
+            "label": "Leave the group now and report the kiosk number to ScamShield.",
+            "outcome": "safe",
+            "feedback": "You caught it at the fee — the moment the trap always shows its teeth one last time. Reporting the numbers helps the next auntie’s phone stay quiet."
+          },
+          {
+            "id": "c3",
+            "label": "Ask the friendly group members if they had to pay too.",
+            "outcome": "risky",
+            "loss": 0,
+            "feedback": "Three “members” reply the same day, each with a photo of their payout. You are asking the cast of the play whether the play is real. A group that only exists inside one app is a set, not a community."
+          }
+        ]
+      }
+    },
+    {
+      "id": "d",
+      "label": "Ask “Coach Daniel” for his office address and licence number.",
+      "outcome": "ok",
+      "feedback": "An excellent instinct — real firms are proud of their address and MAS licence and print both everywhere. One caution: doing it inside their chat gives them a day to forge a “licence” picture. Check any name yourself on the official list, through a door you open."
+    }
+  ],
+  "analysis": "The investment rooms of 2026 are built like fans clubs: daily encouragement, screenshots of other people’s luck, and a “coach” who tends your hopes long before he ever mentions money. The tell is never the chart — it is the route the cash must take: kiosk, courier, or an account with a new name, always outside the banking system that could still protect you.",
+  "safeAction": "No cash, no kiosk, no screen-share. Leaving the group costs nothing. If something sounds too kind to be true, check the MAS investor alert list yourself, through your own browser.",
+  "chapter": "anatomy-of-a-scam"
+}

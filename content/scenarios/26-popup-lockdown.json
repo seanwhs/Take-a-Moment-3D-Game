@@ -1,0 +1,50 @@
+{
+  "id": "popup-lockdown",
+  "order": 13.2,
+  "title": "The warning that locked my screen",
+  "device": "laptop",
+  "channel": "Web pop-up",
+  "from": "Full-screen page: “WINDOWS SECURITY — Virus 4 of 7 detected”",
+  "time": "2:10 pm",
+  "message": "⚠ YOUR PC IS INFECTED. Files will be deleted in 8 minutes. Do not close this page. Call Microsoft Support now: 03-7777-1234. Click SCAN NOW to begin free repair.",
+  "genuine": false,
+  "reach": 4,
+  "hint": "A real computer warning speaks through the corner of your screen and your own security program. It never shows you a phone number, and it never counts down.",
+  "flags": [
+    "Frightening",
+    "Urgency",
+    "Official logo",
+    "Call this number"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Call the number — the Windows logo looked exactly right.",
+      "outcome": "risky",
+      "loss": 850,
+      "feedback": "The “technician” sounds kind. He has you install a small viewer so he can “see the screen”. Then the repair has a price: a card, then a second card, then a “refund bond”. Logos are pictures; anyone can paste one. The virus was a webpage."
+    },
+    {
+      "id": "b",
+      "label": "Close the window calmly — press the X on the browser, not the page.",
+      "outcome": "safe",
+      "feedback": "It puts up a fight: “CLOSING WILL SPREAD THE INFECTION!” Web pages can shout; they cannot hold you. The window closes, the desktop is quiet, and nothing was ever crawling under it. If you truly worry, run the antivirus you chose yourself."
+    },
+    {
+      "id": "c",
+      "label": "Click SCAN NOW inside the box, just to see what it finds.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The progress bar crawls, then proudly reports seven infections that appeared the moment you arrived. Each one comes with a price list. A page that scans your computer is lying about what a page can do — and the lie was only the shopfront."
+    },
+    {
+      "id": "d",
+      "label": "Take a photo of the screen for the records, then close the whole browser.",
+      "outcome": "ok",
+      "feedback": "Closing is the right move, and proof is worth keeping — a screenshot for ScamShield, not a phone call to the number printed in the trap. One care: some of these pages reappear with your history. Restart the browser and go back through a page you typed yourself."
+    }
+  ],
+  "analysis": "This is a frightened cursor, not a virus: a webpage styled to look like the operating system, hoping you will telephone the “support” line and open the door yourself. The entire scam runs on one unexamined reflex — that a red box with a logo must be official.",
+  "safeAction": "Close the window. Never call a number a pop-up shows you. If you want to check the machine, run the antivirus you installed yourself, with your family or a neighbour looking on.",
+  "chapter": "fake-messages-links-and-qr-codes"
+}

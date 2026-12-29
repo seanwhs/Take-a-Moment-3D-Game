@@ -1,0 +1,51 @@
+{
+  "id": "gift-cards",
+  "order": 13.3,
+  "title": "The birthday errand at the mall",
+  "device": "phone",
+  "channel": "WhatsApp",
+  "from": "“Ethan (grandson)” — new number, photo is his school picture",
+  "time": "4:45 pm",
+  "message": "Gran!! Mum’s taking me to surprise Gran’s friends at the community club and we forgot the gifts 😭 shop rule: gift cards get 20% off today. Buy 5 cards of $100 at the supermarket, scratch the back and send me the numbers — the cashier says I mustn’t tell Gran it’s a surprise!!",
+  "genuine": false,
+  "reach": 4,
+  "hint": "Real money lives in bank accounts. Money that has to travel as numbers scratched off a plastic card is designed to be stolen — that is what the card *is*, to a scammer.",
+  "flags": [
+    "Impersonation",
+    "Asks for money",
+    "Urgency",
+    "New number",
+    "Secret from Gran’s family"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Buy the five cards and read out the numbers.",
+      "outcome": "risky",
+      "loss": 500,
+      "feedback": "The moment the codes are photographed, a stranger half a world away spends them — game credit, resale, gone inside eleven minutes. No shop gives a “surprise discount” by card numbers, and no grandchild is ever the one to explain that rule."
+    },
+    {
+      "id": "b",
+      "label": "Call Ethan’s own number — the one on his parents’ phone.",
+      "outcome": "safe",
+      "feedback": "Ethan is at football practice with his real mother, and delighted to shout “GRAN IT’S NOT ME!” into the phone. Sixty seconds, no lost dollars, and now the family knows a copy of his school photo is at work."
+    },
+    {
+      "id": "c",
+      "label": "Reply: “Wonderful — let’s meet at the mall and I’ll buy the gifts there.”",
+      "outcome": "ok",
+      "feedback": "The idea is excellent — turning an online request into a real-world meeting ends most impersonation scams on the spot. One care: you replied *inside their chat*, so the “grandson” now knows you’re willing. Meet only someone you can see arrive, and only somewhere you both know."
+      },
+    {
+      "id": "d",
+      "label": "Ask him one thing only Ethan would answer instantly.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "“The hamster’s name was Biscuit, Gran 😊” — correct. Someone read your family chats for that. Tests inside their conversation only invite you deeper; the door that checks the caller is a phone call to a number *you* own."
+    }
+  ],
+  "analysis": "Gift cards are the scammer’s favourite currency: instant, irreversible, anonymous. The story borrows a beloved face and adds the one ingredient that does the selling — a rule, explained by the caller, about why you must not check with anyone else.",
+  "safeAction": "No organisation and no family member ever asks to be paid in gift-card numbers. End it, ring your child’s phone, and tell the school chat group so the copycat photo is known.",
+  "chapter": "impersonation-borrowed-authority-and-affection"
+}

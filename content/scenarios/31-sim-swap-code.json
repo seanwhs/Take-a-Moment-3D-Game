@@ -1,0 +1,50 @@
+{
+  "id": "sim-swap-code",
+  "order": 13.7,
+  "title": "The six digits that weren’t mine to give",
+  "device": "phone",
+  "channel": "Phone call",
+  "from": "Caller ID: “Mobile provider – Care Line”",
+  "time": "5:50 pm",
+  "message": "Ma’am, I’m calling from your mobile provider. Someone in Jakarta just requested a copy of your SIM. You’ll receive a 6-digit code in one minute — that is their request, not yours. Read it to me and I will cancel the copy on the spot. Please stay on the line until it arrives.",
+  "genuine": false,
+  "reach": 5,
+  "hint": "The code that arrives on your phone is the door to your accounts. The company built that door knows you can read the code to nobody — not even to the company. Why do they need you to stay on the line?",
+  "flags": [
+    "Code request",
+    "Impersonation",
+    "Frightening",
+    "Stay on the line"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Read him all six digits as soon as they arrive.",
+      "outcome": "risky",
+      "loss": 2400,
+      "feedback": "The code was not a hacker’s request — it was your own bank letting *you* in. Given away, your number changes hands in the invisible minutes after the call: PayNow unlinked, passwords reset by SMS, your accounts answered by a stranger wearing your phone."
+    },
+    {
+      "id": "b",
+      "label": "Say only the last two digits, so he can “check” it.",
+      "outcome": "risky",
+      "loss": 1200,
+      "feedback": "“Two digits is safe, gran,” the script says — and half a key is still a head start when the guesses run by machine. Codes are whole things, like doors. You cannot saw a door in half and call the remaining half private."
+    },
+    {
+      "id": "c",
+      "label": "Hang up, then ring the provider from my printed bill.",
+      "outcome": "safe",
+      "feedback": "On the bill’s real line, nothing about a Jakarta request exists. Your SIM never moved. The code in your SMS sits there, unused, doing exactly what a code does when nobody hands it over: nothing."
+    },
+    {
+      "id": "d",
+      "label": "Put the call on speaker so my husband can hear it too.",
+      "outcome": "ok",
+      "feedback": "Good — a scam hates witnesses, and one more pair of ears nearly always finds the hole. Still on the wire together, you both hear him rush the script: “The line could drop, please don’t hang up.” Two people hanging up is still the right answer."
+    }
+  ],
+  "analysis": "This call reverses the universe: it names the one number you own — your own phone — as the crime scene, and offers itself as the fire brigade. Every company that sends codes has said the same sentence aloud: we will never ask you for it, and neither will anyone claiming to be us.",
+  "safeAction": "Hang up, and call the provider on a number from your own bill. If a real SIM or account change ever worries you, they will check it happily without one digit of any code.",
+  "chapter": "otps-the-code-that-opens-the-door"
+}
