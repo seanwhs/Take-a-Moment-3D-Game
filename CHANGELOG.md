@@ -2,6 +2,43 @@
 
 Plain-language log of what changed in this repository. Newest first.
 
+## 2.7.0 — The year turns: identity, detention calls, and 67 rooms (January 2027)
+
+Research this round: the SPF/GovTech joint advisory on job scams abusing **Singpass/MyInfo**
+(15 May 2026), ICA’s June-2026 warnings on **fake-officer video calls and detained-kin**
+ schemes, and the CPF Board × police joint advisory of 11 Dec 2026 on **CPF-withdrawal** frauds
+ (the renunciation variant; one victim lost S$410,000) beside the genuine December
+ senior top-up that explicitly needs *no application* — the pair that teaches the difference.
+
+1. **Six more rooms — 61 → 67.** The “compliance” video demanding a blink-and-turn NRIC selfie
+   (harvesting the face that beats tomorrow’s face-checks), the job whose onboarding is a
+   Singpass hand-over (chain), the detained-child panic call with its two-hour deposit,
+   the “release your CPF early” renunciation filing, the ride-app “fare adjustment” text from
+   the late-2026 transport-impersonation wave — and the calm counterweight, `cpf-true-topup`:
+   a genuine gov.sg payout that asks for precisely nothing, played beside its fakes.
+2. **The conversation is now a conversation.** Chain scenarios render as a live call thread —
+   your move on the right, their next line arriving on the left after a real-feeling typing
+   beat (“the caller is typing…”, skipped under reduced motion). A branching scam finally
+   *looks* like the phone call it is, and Read-aloud follows the whole thread.
+3. **Progress learns your weak doors.** A new *Which tricks are yours now?* panel groups your
+   Pause Room first-answers by the dictionary category each room teaches: steady topics in
+   green with their score, anything that got through once paired with its exact room and its
+   name. (Built first, tested honestly — see 6.)
+4. **The dictionary cross-links itself.** Forty entries gained *Often beside this one* rows,
+   so a reader searching “OTP” arrives naturally at approval-prompt pressure, credential-
+   borrowing and the mule.
+5. **The checker, guides and radar follow the shelf**: three new detectors family, ride, and
+   detention-call phrasing; six new guide links; the on-surface radar now names twelve live
+   patterns, each walking straight into its room.
+6. **The test suite bites back.** `npm test` compiles the dictionary-mapping module for real
+   (via the bundled esbuild) and now **fails** when any room from the recent waves carries a
+   flag that never resolves to a Scam Dictionary entry — it caught four on its first run, all
+   fixed. 3,025 assertions guard content, branches, links and bounds; a 65-room floor asserts
+   the shelf itself.
+7. **Three new Academy lessons** in *AI and digital identity*: the camera that is not the
+   person, your log-in as your name, and detained relatives — each ending in the exact room.
+   One deeper achievement: **Room Steward** (34 different rooms explored).
+
 ## 2.6.0 — Vouchers, invitations, eager buyers and borrowing (January 2027)
 
 Research this round: the People's Association's voucher-link advisory (gov.sg sender, the

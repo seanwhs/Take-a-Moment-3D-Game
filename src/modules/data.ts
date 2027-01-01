@@ -431,6 +431,51 @@ export const pathways: Pathway[] = [
         ],
         try: { label: 'Print the fridge card', to: '/card' },
       },
+      {
+        title: 'The face on camera is not the person',
+        minutes: 3,
+        read: [
+          'In 2026 the ask became physical: hold your NRIC beside your face, blink slowly, turn your head — a “compliance officer” on video, unlocking an account that was never frozen. What is collected is a liveness video of your face with your ID: the exact material used to beat the face-checks of other apps, elsewhere, later, in your name.',
+          'The one sentence that dismounts it: nothing you legitimately own needs re-proving to a stranger who called first. Your bank has your face on file; your government log-in already knows you; neither schedules surprise video audits at breakfast.',
+          'If you have already recorded the blink: act that day, not that week — bank from the number on your card, freeze credit where the counsellor explains, report to police. Synthetic-identity cases move quietly for months; speed is the only loud defence.',
+        ],
+        points: [
+          'A face-and-ID video requested by a stranger is harvesting, never verifying.',
+          'Real account issues live inside the app you opened yourself.',
+          'If you did it: bank, police, and a family member — in that order, same day.',
+        ],
+        try: { label: 'Practise: the video that wants your face', to: '/play?s=id-selfie' },
+      },
+      {
+        title: 'Your log-in is your name',
+        minutes: 3,
+        read: [
+          'A 2026 advisory from police and GovTech describes job offers whose application ends in a request for your Singpass — a screenshot, a “verification”, an authorisation of MyInfo to “activate payroll”. What is being hired is your identity: phone lines, accounts, payouts and loans, made inside your name.',
+          'The inversion is the tell: a real employer checks your work and pays you; the fake one needs the key to government services before week zero. No legitimate process borrows a national log-in — that credential is the door to your entire paper person.',
+          'The same shape runs through the old favourites: the “bank desk” needing an OTP, the “court” needing MyInfo, the officer needing your calm compliance while the two hours tick. A stranger’s hurry makes the rules; your rules make it stop: type it yourself, ring it back, hang up on anything that races you.',
+        ],
+        points: [
+          'Log-ins are not information — they are the front door to your records.',
+          'Anyone who needs your Singpass before hiring you has already told you their plan.',
+          'If shared: change it, end all sessions, report the same day — shame is the scam’s second key.',
+        ],
+        try: { label: 'Practise: the job that needs your log-in', to: '/play?s=singpass-job' },
+      },
+      {
+        title: 'Detained relatives and the two-hour window',
+        minutes: 3,
+        read: [
+          'The phone rings with your child crying about some mess at a checkpoint, and an “officer” who needs a deposit, fast, and no one else who knows. Police describe this as an impersonation wave with new AI voices: nothing was seized except your capacity to think sideways, for two hours, at a fee. (Immigration’s own line: officials never call families to arrange money; the detainee keeps their own phone.)',
+          'The mechanism is isolation, not technology: the request not to tell anyone is the scam announcing itself. A real emergency is survivable by a family on the phone together; the fake one dissolves precisely there.',
+          'The defence is a single loop you can practise in the room today: hang up, ring their saved number, and if there is genuine danger, ring the police you find. A detained person in the story cannot be the one doing the explaining.',
+        ],
+        points: [
+          'No authority holds someone from their own family while asking the family for fees.',
+          'The saved number is the fingerprint scanner of kinship.',
+          'Break the secrecy and the whole file falls over; it was paper anyway.',
+        ],
+        try: { label: 'Practise: the officer and the detained son', to: '/play?s=ica-detained' },
+      },
     ],
     summary: {
       lead: 'This module’s verdict on the frightening new world: fake voices and faces change the disguise, not the demand. Identity is proven through doors that existed before the message, accounts are the real house, and a rehearsed family plan beats any deepfake.',
@@ -698,4 +743,5 @@ export const achievements: Achievement[] = [
   {id:'daily-seven',title:'Week of Pauses',description:'Finish a Pause Room scenario on seven separate days.',icon:'🗓️',goal:7,metric:'dailyDays'},
   {id:'round-regular',title:'Quick Draw, Calm Face',description:'Finish three Scam-or-Safe rapid rounds.',icon:'⚡',goal:3,metric:'roundsPlayed'},
   {id:'rapid-reflex',title:'Sharp Eye',description:'Score 9 out of 10 in a rapid round.',icon:'🦉',goal:9,metric:'roundsBest'},
+  {id:'room-steward',title:'Room Steward',description:'Try 34 different scenes in the 3D Pause Room.',icon:'🗝️',goal:34,metric:'gameDistinct'},
 ]

@@ -4,6 +4,9 @@ import { Download, FileUp, Gamepad2, GraduationCap, RotateCcw, ShieldCheck, Shap
 import { achievements } from '@/modules/data'
 import { freshProgress, getProgress, lastDays, metricValue, type Progress } from '@/modules/progress'
 import { scenarios } from '@/game/scenarios'
+import { scenarioById } from '@/game/scenarios'
+import { useGame } from '@/game/store'
+import { glossary, glossaryForFlag } from '@/lib/glossary'
 import { useTitle } from '@/lib/useTitle'
 import { cn } from '@/lib/utils'
 
@@ -123,6 +126,8 @@ export default function ProgressPage() {
         })()}
       </section>
 
+      <MasteryPanel />
+
       <section className="mt-8">
         <h2 className="text-2xl font-bold">Achievements</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -185,6 +190,77 @@ export default function ProgressPage() {
       </div>
       {backupNote && <p aria-live="polite" className="text-muted-foreground mt-3 text-base">{backupNote}</p>}
     </div>
+  )
+}
+
+
+/**
+ * Which named tricks beat you, and which you now beat back. Built from Pause Room
+ * first-flag outcomes — deliberately kind: topics needing work come with the exact
+ * room that practises them and the dictionary page that names them.
+ */
+function MasteryPanel() {
+  const { results: roomResults, firsts } = useGame()
+  const played = Object.keys(roomResults)
+  const rows = (() => {
+    const byTopic = new Map<string, { term: string; seen: number; safeFirst: number; riskyFirst: number; room: string }>()
+    for (const [id, r] of Object.entries(roomResults)) {
+      const s = scenarioById(id)
+      if (!s) continue
+      const g = s.flags[0] ? glossaryForFlag(s.flags[0]) : undefined
+      const key = s.genuine ? 'calm' : g?.id ?? 'other'
+      if (!byTopic.has(key)) byTopic.set(key, { term: s.genuine ? 'Recognising the genuine' : (g?.term ?? 'General patterns'), seen: 0, safeFirst: 0, riskyFirst: 0, room: s.id })
+      const cur = byTopic.get(key)!
+      cur.seen++
+      const first = (firsts as Record<string, string>)[id] ?? r.outcome
+      if (first === 'safe') cur.safeFirst++
+      if (first === 'risky') cur.riskyFirst++
+    }
+    return [...byTopic.entries()].filter(([, v]) => v.seen >= 1).sort((a, b) => b[1].seen - a[1].seen)
+  })()
+  const steady = rows.filter(([, v]) => v.riskyFirst === 0 && v.seen >= 2)
+  const work = rows.filter(([, v]) => v.riskyFirst > 0)
+  if (played.length === 0) return null
+  return (
+    <section className="mt-8 rounded-2xl border-2 bg-card p-6">
+      <h2 className="font-display text-2xl font-bold">Which tricks are yours now?</h2>
+      <p className="text-muted-foreground mt-1 text-lg">From your Pause Room first answers — the honest record, not the retries. Topics you beat twice with no slips rise to the green side; anything that got through once waits in the other, with its exact room attached.</p>
+      {steady.length > 0 && (
+        <div className="mt-4">
+          <p className="font-bold text-go">Steady on these:</p>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {steady.map(([id, v]) => (
+              <li key={id}>
+                <Link to={id === 'calm' ? '/play' : `/glossary?find=${encodeURIComponent(v.term)}`} className="bg-go-soft border-go inline-flex items-center gap-1 rounded-full border-2 px-3 py-1 font-semibold no-underline">
+                  <ShieldCheck className="size-4" /> {v.term} · {v.safeFirst}/{v.seen}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {work.length > 0 && (
+        <div className="mt-4">
+          <p className="font-bold">Still practising (which is practice working, not failing):</p>
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {work.map(([id, v]) => (
+              <li key={id} className="bg-pause-soft border-pause inline-flex items-center gap-1 rounded-full border-2 px-3 py-1 font-semibold">
+                {v.term} — {v.riskyFirst} of {v.seen} got through
+                {scenarioById(v.room) && (
+                  <> · <Link className="text-link underline" to={`/play?s=${v.room}`}>room it again</Link></>
+                )}
+                {id !== 'calm' && glossary.some((g) => g.id === id) && (
+                  <> · <Link className="text-link underline" to={`/glossary?find=${encodeURIComponent(glossary.find((g) => g.id === id)!.term)}`}>name it</Link></>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {steady.length === 0 && work.length === 0 && (
+        <p className="text-muted-foreground mt-3 text-lg">Play a few rooms and this panel learns which categories stand up under pressure.</p>
+      )}
+    </section>
   )
 }
 

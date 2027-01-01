@@ -1,0 +1,44 @@
+{
+  "id": "cpf-renounce",
+  "order": 26.2,
+  "title": "The way out of your CPF",
+  "device": "laptop",
+  "channel": "Email + call",
+  "from": "“Retirement Advisory Office”",
+  "time": "3:40 pm",
+  "message": "Good news: under a new release route, Singapore citizens may withdraw their full CPF savings tax-free before 60 — after a simple citizenship or PR renunciation filing. Our advisor can file this week; consultancy S$4,500, and the withdrawn sum transfers to your new overseas account.",
+  "genuine": false,
+  "reach": 5,
+  "hint": "The “simple filing” asks you to give up your citizenship by descent to unlock money that is already legally yours, for a fee — a trick CPF and police warned of in December 2026.",
+  "flags": ["Too good to be true", "Official name", "Fee first", "Money tonight", "Urgency"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "File the renunciation — one signature and my life’s savings are free.",
+      "outcome": "risky",
+      "loss": 4500,
+      "feedback": "A victim in the police/CPF warning lost S$410,000 this way. CPF cannot be withdrawn by renouncing anything: it is held for retirement by law, and renouncing status only severs the rights that protect it. The S$4,500 was the invoice; the rest of your life followed it out the door."
+    },
+    {
+      "id": "b",
+      "label": "Ask them to send the official CPF circular number for this “new route”.",
+      "outcome": "ok",
+      "feedback": "A sharp question — and one forged PDF will answer it. The real check is the other direction: a live call from the number on your own CPF statements, or cpf.gov.sg itself."
+          },
+    {
+      "id": "c",
+      "label": "Open CPF’s own site or app — the one I reach myself — and search for any such scheme.",
+      "outcome": "safe",
+      "feedback": "Nothing exists, and the real rules are dull and dull is safe: CPF is for retirement, with fixed withdrawal ages. A door that only opens for a fee, from a stranger, to move public money out of the public’s system, is not a door — it is a hole dug for you."
+    },
+    {
+      "id": "d",
+      "label": "Forward the email to your family group and bank officer before anything at all.",
+      "outcome": "safe",
+      "feedback": "Beautiful. This scheme depends on one person alone with a big number; three second opinions dismantle it for free. Anyone who rushes you out of your citizenship or your CPF is rushing past your defenders."
+    }
+  ],
+  "analysis": "In December 2026 the CPF Board and police warned of scams tricking people into renouncing citizenship or PR status to “unlock” CPF early, after a consultancy fee and a promise of a tax-free exit. One victim lost S$410,000, S$150,000 from CPF itself. CPF rules are boring on purpose — withdrawals are by age and scheme, never by cleverness, never by someone else’s forms.",
+  "safeAction": "Treat any route around CPF’s protected status as a fraud alarm — no legitimate scheme trades citizenship for cash. Verify at cpf.gov.sg or its helpline, found by you. Talk to two people before signing anything in this life.",
+  "chapter": "practice-lab-scam-or-safe"
+}

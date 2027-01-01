@@ -1,0 +1,64 @@
+{
+  "id": "singpass-job",
+  "order": 25.6,
+  "title": "The job that needs your log-in",
+  "device": "laptop",
+  "channel": "Email + chat",
+  "from": "“TalentHub Partners — HR”",
+  "time": "10:50 am",
+  "message": "Congratulations, you are shortlisted for the data-entry role! For onboarding we only need a quick Singpass verification: send a screenshot of your log-in, or use our link to authorise MyInfo — this activates payroll, same day S$80 advance released.",
+  "genuine": false,
+  "reach": 5,
+  "hint": "No real employer needs the key to your government account. The advance, and the rush to “verify”, are one and the same trick.",
+  "flags": ["Too good to be true", "Chat-only interview", "Ask for personal information", "Money tonight"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Send the Singpass screenshot — they asked, and pay is same-day.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "With your Singpass they are you: government payouts redirected, phone lines and bank accounts opened in your name. Police and GovTech named exactly this in 2026 — job ads used to harvest Singpass, then mule and impersonate with it. The S$80 never came; your identity did.",
+      "then": {
+        "stage": 5,
+        "message": "A week later a bill collector calls about a line purchased yesterday under your name, and the number the “HR” used now says it belongs to someone else.",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Report to police and call Singpass support and my bank immediately, from their published numbers.",
+            "outcome": "safe",
+            "feedback": "The repair path exists and the clock matters: reset, report, and your operators lock account creations. An early honest report is worth far more than the shame you may have felt — mule accounts and fake lines are stopped by names being spoken."
+          },
+          {
+            "id": "a2",
+            "label": "Pay the small collection amount to make the calls stop.",
+            "outcome": "risky",
+            "loss": 1200,
+            "feedback": "Feeding the pipeline is how they collect from a fresh harvest: each payment buys one quiet week and a larger claim. The collector itself may be their next costume."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Reply asking for a video interview with a named manager first.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "A meeting request that turns into a screen-share “interview” turns into a prompt to log in on camera — their favourite moment. The filter was never the interview; it was the first ask, which was never made by a real employer: your secrets."
+    },
+    {
+      "id": "c",
+      "label": "Check the agency on the government register, and the role on the company’s own site.",
+      "outcome": "safe",
+      "feedback": "Two honest minutes: real recruiters appear on official registers, real jobs on the employer’s own pages, and neither ever asks a candidate to authenticate as them. Absence on the register is the entire answer."
+    },
+    {
+      "id": "d",
+      "label": "Report the ad in the app, block, and tell any friend still job-hunting.",
+      "outcome": "safe",
+      "feedback": "Good. Job scams were among the biggest loss-makers of 2026 and this Singpass variant is their cruelest upgrade — a paid fake identity haunts you for years. A warning to the group is cheap insurance for everyone else."
+    }
+  ],
+  "analysis": "Police/GovTech’s May 2026 advisory warns on fake recruiters — often cloning real agencies or whole LinkedIn profiles — whose real application is harvesting Singpass logins and MyInfo authorisations. The money flows later: phone lines, bank accounts, and loans opened with your authenticated government ID.",
+  "safeAction": "A job asks for your CV, your skills and your references. It never asks for Singpass itself. If you already shared: reset the account, call Singpass, the bank, and report to police — that same day.",
+  "chapter": "anatomy-of-a-scam"
+}

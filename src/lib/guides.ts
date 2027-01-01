@@ -69,4 +69,10 @@ export const SCENARIO_GUIDES: Record<string, string> = {
   'fake-buyer': 'check-before-you-click',
   'debt-rescue': 'is-it-really-them',
   'gov-sms-true': 'is-it-really-them',
+  'id-selfie': 'when-the-voice-sounds-real',
+  'singpass-job': 'check-before-you-click',
+  'ica-detained': 'is-it-really-them',
+  'cpf-renounce': 'why-scams-work-on-clever-people',
+  'cpf-true-topup': 'our-family-scam-plan',
+  'ride-driver': 'check-before-you-click',
 }

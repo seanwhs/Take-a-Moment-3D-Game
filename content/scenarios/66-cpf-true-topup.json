@@ -1,0 +1,44 @@
+{
+  "id": "cpf-true-topup",
+  "order": 26.4,
+  "title": "The top-up nobody applied for",
+  "device": "phone",
+  "channel": "Gov SMS",
+  "from": "gov.sg (official sender)",
+  "time": "9:00 am",
+  "message": "A one-off CPF top-up of up to S$1,500 will be credited automatically to eligible members by 8 December. There is no form and nothing to claim or pay. Details in the app: cpfacts.gov.sg.",
+  "genuine": true,
+  "reach": 0,
+  "hint": "Read what this message does not ask: it wants no fee, no form, no log-in, no hurry. Government money for you arrives through institutions you already have.",
+  "flags": [],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Nothing to do — check the amount later inside my own CPF app.",
+      "outcome": "safe",
+      "feedback": "Exactly right. December 2026’s real senior top-up needs no applying, per the official notice: money that is genuinely yours simply arrives. Notice how calm that is — calmness is a signature fraud cannot forge."
+    },
+    {
+      "id": "b",
+      "label": "Forward it to my sister with a note: any “top-up” asking a fee is fake, this one is fine.",
+      "outcome": "safe",
+      "feedback": "Teaching the rule and the reason at once, in her own dialect of WhatsApp: the habit spreads like this. Families with one shared sentence outlast every campaign."
+    },
+    {
+      "id": "c",
+      "label": "Click the link in the SMS to register my bank for the transfer.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The trap was never the sender, it was the habit: the genuine letter’s job is to exist, not to collect. Registering anything for money coming to you is the door every fake payout needs. (And this one has no form at all — real credit never asked.)"
+    },
+    {
+      "id": "d",
+      "label": "Type the official site myself from memory before deciding anything.",
+      "outcome": "safe",
+      "feedback": "Perfect — the only two honest habits in one motion: type it yourself, and remember that nothing arriving to you may ever need a click from you. The app confirms in ten seconds; and in ten seconds the message has finished being real or fake."
+    }
+  ],
+  "analysis": "The positive control: the December 2026 CPF senior top-up — up to S$1,500, automatic, no application — announced in the same season as the fake “top-up” fees and CPF-exit “routes” this room also practises. Compare them: the real one requires nothing; the fakes require you, urgently.",
+  "safeAction": "Real payouts arrive. Fake payouts ask for something (fee, form, log-in, speed). If a message about your own money asks you to do anything, verify through the institution you typed yourself. Then read the rule again in the other messages.",
+  "chapter": "the-verify-routine"
+}

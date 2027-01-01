@@ -53,6 +53,15 @@ function Card({ g }: { g: GlossaryEntry }) {
           <Link to={guide} className="text-link font-bold inline-flex items-center gap-1"><BookOpen className="size-4" /> Read the short guide <ArrowRight className="size-4" /></Link>
         )}
       </div>
+      {(g.also ?? []).length > 0 && (
+        <p className="text-muted-foreground border-t-2 pt-3 text-base">
+          Often beside this one:{' '}
+          {(g.also ?? []).map((id, i) => {
+            const t = glossary.find((x) => x.id === id)
+            return t ? <span key={id}>{i > 0 && ' · '}<Link to={`/glossary?find=${encodeURIComponent(t.term)}`} className="text-link font-bold underline">{t.term}</Link></span> : null
+          })}
+        </p>
+      )}
     </article>
   )
 }

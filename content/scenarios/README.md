@@ -18,7 +18,7 @@ Turns can nest (a turn's choice may carry its own `then`). Optional `then.stage`
 to that scam step while the conversation runs — use it when the scam visibly advances mid-call
 (examples: `36-insurance-policy.json`, `48-approval-flood.json`).
 
-### Conventions this collection follows
+### Conventions this collection follows (67 rooms as of v2.7)
 
 - Genuine messages use `"reach": 0` and an empty `flags` list — the room stays calm for them.
 - `order` may be fractional (`7.5`), so a new scenario can be slotted between two existing ones

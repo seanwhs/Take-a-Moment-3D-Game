@@ -1,0 +1,63 @@
+{
+  "id": "id-selfie",
+  "order": 25.3,
+  "title": "The video that wants your face",
+  "device": "laptop",
+  "channel": "Video call",
+  "from": "“Compliance Desk — your card app”",
+  "time": "1:45 pm",
+  "message": "To unlock your frozen account we must record a quick identity scan. Please hold your NRIC beside your face in the camera, then blink slowly and turn your head left, right — this proves you are real and speeds up release.",
+  "genuine": false,
+  "reach": 4,
+  "hint": "A real bank already has your face on file and your card already unlocks it. What needs you to “prove you are real” to a stranger is collecting your face and card to build a fake you.",
+  "flags": ["Code or OTP request", "Official name", "Remote-access", "Urgency", "Familiar face and voice"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Hold up the NRIC and blink on camera — I want the account back.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "Nothing is frozen; the “scan” is the product. From your face video and card they build a synthetic identity — enough to pass some apps’ face-checks — and the accounts opened or emptied will carry your likeness while their money runs.",
+      "then": {
+        "stage": 4,
+        "message": "Two days later: a bank SMS — “Card applied for and approved: name matches your records. Collect at Orchard branch?” — but you never applied.",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Call the bank on my own card number immediately, report identity misuse, and freeze credit.",
+            "outcome": "safe",
+            "feedback": "Fast and correct. Early identity-misuse reports are how you cut the line before the accounts work; the number on your card, not on the SMS, is the door."
+          },
+          {
+            "id": "a2",
+            "label": "Ignore it — surely a mistake, I’ll deal with it later.",
+            "outcome": "risky",
+            "loss": 2200,
+            "feedback": "Synthetic-identity fraud is quiet and slow: the “mistake” becomes a default on a loan you can prove, painfully, you never took. The report you postponed was the whole defence."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Hang up and open my banking app myself to check for a freeze notice.",
+      "outcome": "safe",
+      "feedback": "Nothing was frozen. Your own app is the honest mirror; a video call that arrives from nowhere is a funhouse one, and no genuine security step is a selfie with your NRIC held up."
+    },
+    {
+      "id": "c",
+      "label": "Ask the “officer” their staff number, and whether I can do this at a branch.",
+      "outcome": "ok",
+      "feedback": "A strong instinct — insist on a branch or your own app and the scam loses — but the answer costs less than the ask: any process with your card and face on a stranger’s camera is a process to refuse outright. Real checks never race you."
+    },
+    {
+      "id": "d",
+      "label": "End the call and tell a family member now.",
+      "outcome": "safe",
+      "feedback": "The single best move against “stay on and do this alone.” Identity theft is built in privacy; a witness and a second phone end the whole thing. Your family will thank you more than any compliance desk."
+    }
+  ],
+  "analysis": "This is the liveness / identity-scan scam, riding the 2025-26 spread of face verification: an “officer” who must record you holding your NRIC and blinking. Nothing is being proved about you; your face and card details are being harvested to defeat face-checks elsewhere — the same wave of video-call ICA and “compliance” impersonations police flagged in June 2026.",
+  "safeAction": "No real institution asks for a blink-and-turn video with your NRIC. Your phone camera should never be a bank form: hang up, check the app yourself, and if you already did it, call your bank on the card’s own number and report identity misuse.",
+  "chapter": "new-frontiers-scams-in-the-age-of-ai"
+}

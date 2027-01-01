@@ -1,0 +1,45 @@
+{
+  "id": "ica-detained",
+  "order": 25.9,
+  "title": "The officer and the detained son",
+  "device": "phone",
+  "channel": "Call",
+  "from": "“ICA — enforcement division”",
+  "time": "8:10 am",
+  "message": "Ma’am, your son was held at the checkpoint last night with documents in someone else’s name. This case is confidential — do not call him or his family lines. Pay S$5,000 to the court deposit below through our payment page within two hours and his phone will be returned to you tonight.",
+  "genuine": false,
+  "reach": 5,
+  "hint": "A secret between you and an “officer”, a deadline in hours, and a demand not to ring the person it is about — those three sentences describe one scam: grandparent-fear, wearing a government badge.",
+  "flags": ["Authority", "Do not tell anyone", "Urgency", "Asks for money", "Frightening"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Pay the deposit — my son’s voice was on the phone too, crying.",
+      "outcome": "risky",
+      "loss": 5000,
+      "feedback": "The weeping voice was the most expensive audio of your life: a short clip, a cloned throat, a scripted pause before the “officer” took back the phone. ICA has warned about exactly these 2026 video-and-voice detainment scams: nobody was detained; no page was any court’s."
+    },
+    {
+      "id": "b",
+      "label": "Hang up and call my son’s own saved number — then my daughter’s.",
+      "outcome": "safe",
+      "feedback": "The most powerful two minutes of the whole defence: he answers, bored, making breakfast. A detainer-voice scam cannot survive a second channel — so ring one. The family call is the fingerprint scanner that always works."
+    },
+    {
+      "id": "c",
+      "label": "Stay on the line and ask for the case number, then verify through ICA’s published website.",
+      "outcome": "safe",
+      "feedback": "Correct — provided the verification site is the one you type, not theirs. Check ICA’s own page, which says plainly that it never phones families for deposits, never keeps cases from the detainee, and has no payment page at 8 am."
+    },
+    {
+      "id": "d",
+      "label": "Answer his questions and decide nothing until you meet your own family tonight.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "Almost — the not-paying instinct is right, but the call is a room you can only leave. Staying available keeps the pressure alive; the two-hours scare is fiction precisely because real courts do not text payment pages. Hang up, ring your son: same peace in half the time."
+    }
+  ],
+  "analysis": "The detained-relative scam — ICA- and police-flavoured, often a family voice at the edges of the call — is one of the classic high-fear impersonations, updated for 2026 with cloned voices and staged “checkpoint” details. Its entire protection is isolation: the secrecy request is the scam itself. Break the isolation and it evaporates.",
+  "safeAction": "Call the relative on your saved number before any other step. No agency holds a family member while forbidding family contact, and nothing a “court” charges arrives by payment link within hours.",
+  "chapter": "impersonation-borrowed-authority-and-affection"
+}

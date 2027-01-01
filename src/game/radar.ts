@@ -26,4 +26,8 @@ export const RADAR: RadarItem[] = [
   { label: 'Voucher & payout blasts', blurb: '“CDC expiring Sunday” — the address is the whole test', scenarioId: 'voucher-link' },
   { label: 'Sellers, not just buyers', blurb: 'The “buyer” sends you a verification link', scenarioId: 'fake-buyer' },
   { label: 'The fee to stop the courts', blurb: 'Fake debt bureaus charging retainer to prevent bankruptcy', scenarioId: 'debt-rescue' },
+  { label: 'The face-scan “verification”', blurb: 'Blink-and-turn video calls harvesting your NRIC selfie', scenarioId: 'id-selfie' },
+  { label: 'Detained-relative panic calls', blurb: 'Cloned voices, “checkpoint” files, two-hour deposits', scenarioId: 'ica-detained' },
+  { label: '“Release your CPF early”', blurb: 'Renunciation filings sold as unlocking retirement savings', scenarioId: 'cpf-renounce' },
+  { label: 'Ride-app “fare adjustments”', blurb: 'Driver-first texts with payment links, late-2026 wave', scenarioId: 'ride-driver' },
 ]

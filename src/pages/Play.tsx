@@ -163,6 +163,39 @@ const MEDAL_INFO: Record<Exclude<Medal, null>, { name: string; text: string }> =
   gold: { name: 'Gold — The room is yours', text: 'Every scenario played, mostly unaided, and a sharp rapid round to prove it. This reflex now travels with you.' },
 }
 
+
+/** Chain turns, shown as the conversation it really is: their line, your move, their next line. */
+function Conversation({ s, thread, waiting }: { s: Scenario; thread: { you: string; them: string }[]; waiting: boolean }) {
+  return (
+    <div className="bg-card max-w-xl rounded-2xl border-2 p-5 sm:p-6" role="log" aria-label="Conversation so far">
+      <p className="text-muted-foreground flex items-center gap-2 text-sm font-semibold">
+        {s.device === 'landline' ? <PhoneCall className="size-4" /> : s.device === 'laptop' ? <Laptop className="size-4" /> : <Phone className="size-4" />}
+        {s.channel} · {s.time} · {s.from}
+      </p>
+      <ul className="mt-4 space-y-3">
+        <li className="bg-muted max-w-[88%] rounded-2xl rounded-tl-sm p-4 text-lg leading-snug">{s.message}</li>
+        {thread.map((t, i) => (
+          <li key={i} className="space-y-3">
+            <div className="bg-pause-soft border-pause ml-auto max-w-[88%] rounded-2xl rounded-tr-sm border-2 p-3.5 text-base font-semibold">
+              <span className="text-muted-foreground mr-2 text-xs font-bold uppercase">You</span>{t.you}
+            </div>
+            <div className={cn('bg-muted max-w-[88%] rounded-2xl rounded-tl-sm p-4 text-lg leading-snug', i === thread.length - 1 && 'animate-fade-in')}>{t.them}</div>
+          </li>
+        ))}
+        {waiting && (
+          <li className="text-muted-foreground flex items-center gap-1.5 text-lg" aria-label="The caller is typing">
+            <span className="bg-secondary inline-block size-2.5 animate-pulse rounded-full" />
+            <span className="bg-secondary inline-block size-2.5 animate-pulse rounded-full [animation-delay:150ms]" />
+            <span className="bg-secondary inline-block size-2.5 animate-pulse rounded-full [animation-delay:300ms]" />
+            <span className="ml-1 text-base font-semibold">the caller is typing…</span>
+          </li>
+        )}
+      </ul>
+      <p className="text-muted-foreground mt-4 text-sm font-semibold">Everything here is a scene. Your choices are yours; their lines are scripted.</p>
+    </div>
+  )
+}
+
 /**
  * The rapid round — ten quick judgements, no money, no clock.
  * Two buttons per message; the truth and one lesson appear after each.
@@ -312,7 +345,15 @@ export default function Play() {
 
   const [turn, setTurn] = useState<Choice['then']>()
   const [paused, setPaused] = useState(false)
-  useEffect(() => { if (phase !== 'message') { setTurn(undefined); setPaused(false) } }, [phase, scenarioId])
+  const [thread, setThread] = useState<{ you: string; them: string }[]>([])
+  const [typing, setTyping] = useState(false)
+  useEffect(() => { if (phase !== 'message') { setTurn(undefined); setPaused(false); setThread([]); setTyping(false) } }, [phase, scenarioId])
+  // the caller's next line appears after a real-feeling beat (never under reduced motion)
+  useEffect(() => {
+    if (!typing) return
+    const t = window.setTimeout(() => setTyping(false), 950)
+    return () => clearTimeout(t)
+  }, [typing])
   const shuffled = useMemo(() => {
     const list = [...(turn?.choices ?? scenario?.choices ?? [])]
     for (let i = list.length - 1; i > 0; i--) {
@@ -397,7 +438,14 @@ export default function Play() {
   function decide(c: Choice) {
     unlockAudio()
     play('tap')
-    if (c.then) { setTurn(c.then); setPaused(false); return }
+    if (c.then) {
+      if (reduceMotion) setTurn(c.then)
+      else { setTyping(true); window.setTimeout(() => setTurn(c.then), 950) }
+      setThread((t) => [...t, { you: c.label, them: c.then!.message }])
+      play('page')
+      setPaused(false)
+      return
+    }
     choose(c.id)
     if (c.outcome === 'safe') play('safe')
     else if (c.outcome === 'ok') play('ok')
@@ -651,7 +699,13 @@ export default function Play() {
         {phase === 'message' && scenario && (
           <section className="space-y-6">
             <h2 className="font-display text-3xl font-extrabold">{scenario.title}</h2>
-            <div id="game-message"><DeviceMock s={turn ? { ...scenario, message: turn.message } : scenario} /></div>
+            <div id="game-message">
+              {thread.length === 0 ? (
+                <DeviceMock s={scenario} />
+              ) : (
+                <Conversation s={scenario} thread={thread} waiting={typing} />
+              )}
+            </div>
             <div className="flex flex-wrap gap-3">
               <ReadAloud targetId="game-message" resetKey={`${scenario.id}-${turn?.message ?? ''}`} />
               <Button variant="secondary" size="sm" aria-expanded={paused} onClick={() => { unlockAudio(); setPaused((p) => !p) }}>Take a moment</Button>

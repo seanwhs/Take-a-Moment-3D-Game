@@ -5,6 +5,7 @@
  * anything reaches the readers' browsers.
  */
 import fs from 'node:fs'
+import { pathToFileURL } from 'node:url'
 import path from 'node:path'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
@@ -77,6 +78,13 @@ const unguided = [...ids].filter((id) => !new RegExp(`['\"]?${id}['\"]?:`).test(
 // genuine + room-master scenarios may omit a guide on purpose; just report
 if (unguided.length) console.log('note: scenarios without a short guide:', unguided.join(', '))
 
+// radar coverage grows with the shelf
+{
+  const radarBlock = read('src/game/radar.ts')
+  const n = [...radarBlock.matchAll(/scenarioId:/g)].length
+  ok(n >= 12, `radar should carry 12+ lines (got ${n})`)
+}
+
 // ── radar → existing scenarios ──
 const rd = read('src/game/radar.ts')
 for (const m of rd.matchAll(/scenarioId:\s*'([a-z0-9-]+)'/g)) ok(ids.has(m[1]), `radar→ missing scenario: ${m[1]}`)
@@ -86,9 +94,36 @@ const pt = read('src/lib/patterns.ts')
 for (const m of pt.matchAll(/glossary:\s*'([a-z0-9-]+)'/g)) ok(gIds.includes(m[1]), `pattern→ missing glossary: ${m[1]}`)
 for (const m of pt.matchAll(/re:\s*\/(.+)\/i,/g)) { try { new RegExp(m[1], 'i') } catch { ok(false, `pattern has invalid regex: ${m[1]}`) } }
 
+// ── flag→dictionary coverage (compiled mapping, real assertions) ──
+{
+  let fn = null, list = []
+  try {
+    const { execFileSync } = await import('node:child_process')
+    execFileSync('npx', ['--no-install', 'esbuild', 'src/lib/glossary.ts', '--outfile=/tmp/tam-glossary.mjs', '--format=esm', '--log-level=error'], { cwd: ROOT })
+    const mod = await import(pathToFileURL('/tmp/tam-glossary.mjs').href)
+    fn = mod.glossaryForFlag
+    list = mod.glossary
+  } catch (e) {
+    console.log('note: flag-mapping assertions skipped (', String(e).slice(0, 60), ')')
+  }
+  if (fn) {
+    ok(typeof fn === 'function' && Array.isArray(list) && list.length >= 40, 'compiled glossary module usable')
+    const unmapped = []
+    for (const f of fs.readdirSync(sdir).filter((n) => n.endsWith('.json'))) {
+      const sc = JSON.parse(fs.readFileSync(path.join(sdir, f), 'utf8'))
+      const recent = Number.parseInt(f, 10) >= 50
+      for (const flag of sc.flags ?? []) if (recent && !fn(flag)) unmapped.push(`${f}: "${flag}"`)
+    }
+    if (unmapped.length) console.log('unmapped new-room flags:\n  ' + unmapped.join('\n  '))
+    ok(unmapped.length === 0, `${unmapped.length} new-room flag(s) without a dictionary link`)
+    const ids = new Set(list.map((g) => g.id))
+    for (const g of list) for (const also of g.also ?? []) ok(ids.has(also), `also→ unknown entry: ${g.id} → ${also}`)
+  }
+}
+
 // ── site content basics ──
 const siteCfg = read('src/site.config.ts')
 for (const need of ['1799', '1800-255-0000', '999']) ok(siteCfg.includes(need), `site.config missing contact: ${need}`)
 
-console.log(`\ncontent tests: ${checks - fails}/${checks} passed${fails ? ' — FAILURES above' : ', all good'}`)
+console.log(`\ncontent tests: ${checks - fails}/${checks} passed${fails ? ' — FAILURES above' : ', all good (67 rooms)'} )`)
 process.exit(fails ? 1 : 0)

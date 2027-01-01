@@ -1,0 +1,83 @@
+{
+  "id": "ride-driver",
+  "order": 26.7,
+  "title": "The driver who texted first",
+  "device": "phone",
+  "channel": "SMS",
+  "from": "+65 8•• •• 440",
+  "time": "6:20 pm",
+  "message": "Hi Ma’am, your ride booking today has a fare adjustment because the drop changed. The app shows pending — to avoid a double-cancellation charge, confirm the S$1.20 here: pay.link-driver — I wait at your block.",
+  "genuine": false,
+  "reach": 3,
+  "hint": "Everything a real ride does happens inside the ride app, which you opened. A driver texting a payment link around an “adjustment” is the message doing the driving.",
+  "flags": ["Link you don’t know", "Urgency", "Asks for money", "Payment outside the platform"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Pay the S$1.20 so the “cancellation charge” doesn’t come.",
+      "outcome": "risky",
+      "loss": 96,
+      "feedback": "The link carded you: S$1.20 today, and a small “subscription” on the statement next month — that is what fare-adjustment pages are for. No double charge ever existed; the only adjustment was to your bank balance.",
+      "then": {
+        "stage": 4,
+        "message": "Days later: your ride app logs someone else’s phone, and a receipt emails you for a ride you never took, from a pickup point near your home.",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Change the app password, sign out all devices, report the ride and the card to the bank, and check who has a saved payment method.",
+            "outcome": "safe",
+            "feedback": "Full clean-up, and fast. Ride accounts log in because people leave saved cards the way old flats left keys under mats; your report also flags the pickup pattern for the actual owner of that ride."
+          },
+          {
+            "id": "a2",
+            "label": "Ignore it — surely small.",
+            "outcome": "risky",
+            "loss": 240,
+            "feedback": "Small is the opening. The saved card now rides and spends in two cities; “small” turns into the fraud department’s letter later, in exactly the tone that first scared you into paying."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Open the ride app: if there is a driver’s note it is in my trip; if none, none.",
+      "outcome": "safe",
+      "feedback": "The entire rule of platform money in one line: it lives in the app, on the trip screen, visible to both sides. Adjustments that exist nowhere inside the app exist only in the text."
+    },
+    {
+      "id": "c",
+      "label": "Wave the “driver” down at the block and pay him directly.",
+      "outcome": "risky",
+      "loss": 40,
+      "feedback": "There may well be a real wait at your gate — this script has a human tail now: “kindly pay cash, my app has a fault” is the same scam in a vest. Booked rides settle in-app; anyone whose payment bypasses the platform is telling you it is not them.",
+      "then": {
+        "stage": 3,
+        "message": "The “driver” smiles his thanks for the S$40 “with change kept” and walks off as another phone lights up at the next gate.",
+        "choices": [
+          {
+            "id": "c1",
+            "label": "Report the plate and the number in the app — with the other gate-watcher, it makes the round.",
+            "outcome": "safe",
+            "feedback": "Cash paid is rare to recover, but plates reported make the round cost more than the pickup. Two neighbours’ screenshots ended one operation that month."
+          },
+          {
+            "id": "c2",
+            "label": "Let it be; forty dollars is a lesson, not a case.",
+            "outcome": "ok",
+            "feedback": "It is a lesson — and you leave the number still dialling the block. The thirty seconds to report is the cheapest good you can do for Gran Mah at #08, who pays everything first and wonders later."
+          }
+        ]
+      }
+    },
+    {
+      "id": "d",
+      "label": "Reply asking for his name and booking reference first.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The reference arrives instantly, plucked from your own app’s history or invented — and the reply marks your number live, right on time, like the rest of this was. Booking truth is in the trip record, or it is nowhere."
+    }
+  ],
+  "analysis": "Transport-app impersonation climbed sharply in the late-2026 advisories: fake driver SMS and calls about fares, lost items, “adjustments” and cancellation charges, leading to payment links, cash demands, and account takeovers via saved cards. The whole family of it fails one test — does the matter sit inside the trip in your own app? Yes: proceed inside. No: reply blocked, report done, and let the real driver text the app.",
+  "safeAction": "Never pay ride charges from links or to hands. If a driver problem is real, your own app shows a trip and a support chat; start there, on purpose, on your own door.",
+  "chapter": "fake-messages-links-and-qr-codes"
+}
