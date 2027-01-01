@@ -1,0 +1,45 @@
+{
+  "id": "charity-appeal",
+  "order": 18.1,
+  "title": "The photo in the family group",
+  "device": "phone",
+  "channel": "WhatsApp",
+  "from": "“Community Relief Fund” forward",
+  "time": "7:12 am",
+  "message": "Baby Aisyah, 2 years old — surgery tomorrow, family cannot pay. Whatever you can give goes direct to the father’s PayNow: Kumar s/o R. Every minute counts. Screenshot your donation and share so more hearts open. Forward if you care. ❤️",
+  "genuine": false,
+  "reach": 3,
+  "hint": "Genuine appeals welcome questions and name a registered organisation. This one names a person — and kindness with a deadline is the oldest press in the book.",
+  "flags": ["Emotional pull", "Asks for money", "Urgency", "Personal payment account"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Donate what I can — S$50 is nothing against a child.",
+      "outcome": "risky",
+      "loss": 50,
+      "feedback": "The photograph is years old and belongs to a different story, sometimes a different country. The PayNow name matches no charity — because there is no charity. Your kindness was the product all along."
+    },
+    {
+      "id": "b",
+      "label": "Ask the group: which hospital, which registered fund? I will pay the hospital directly.",
+      "outcome": "safe",
+      "feedback": "Real campaigns light up at that question — hospital billing windows are how genuine medical appeals work. Fakes delete the message, block, or press you harder. Either answer teaches you everything, for free."
+    },
+    {
+      "id": "c",
+      "label": "Share it on — forwarding costs nothing and might help.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The forward is the machine: every heart emoji recruits the next generation of targets, and your name vouches for theirs. Check first; share only what survived the check."
+    },
+    {
+      "id": "d",
+      "label": "Ignore it — when a photo moves me, I donate to an organisation I already trust instead.",
+      "outcome": "safe",
+      "feedback": "A gentle, grown-up rule: grief is redirected to institutions with registration numbers, receipts and audits. The photo’s campaign gets nothing — and your actual charity still happens."
+    }
+  ],
+  "analysis": "Fake appeals bloom after every disaster and never leave the group chats of generous families. The signature tells: money to a personal account, an identity the appeal asks you not to verify, urgency measured in hours, and rewards for spreading it. Registered charities publish their numbers, receipts and official bank details precisely because checks help them.",
+  "safeAction": "Verify the organisation itself — its registration, its website found by you, its official account — or pay the institution in the story (the hospital, the relief agency) directly. Never a person’s name in a forwarded plea.",
+  "chapter": "impersonation-borrowed-authority-and-affection"
+}

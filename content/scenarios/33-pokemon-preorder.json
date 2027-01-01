@@ -1,0 +1,64 @@
+{
+  "id": "pokemon-preorder",
+  "order": 14.2,
+  "title": "The cards for the birthday",
+  "device": "laptop",
+  "channel": "Marketplace chat",
+  "from": "cardhaven_sg · 23 reviews",
+  "time": "2:15 pm",
+  "message": "Sealed booster boxes — batch arrives in March. Reserve yours with an S$99 deposit today and your grandson gets them for his birthday. Bank transfer only, slots running out.",
+  "genuine": false,
+  "reach": 4,
+  "hint": "The birthday is weeks away, but the deal must close today. Who does that hurry serve — you or the seller?",
+  "flags": ["Mild pressure", "Asks for money", "Payment outside the platform"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Pay the S$99 deposit to the bank account the seller sends.",
+      "outcome": "risky",
+      "loss": 224,
+      "feedback": "The March date passes. First there is a S$45 “shipping fee”, then S$80 “customs” — and in April the profile is gone. Each new fee was the real scam all along.",
+      "then": {
+        "stage": 4,
+        "message": "Two months later: “Sorry! Customs cleared but a S$45 handling fee is needed to dispatch. Here is the new account — the boxes are already in Singapore!”",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Pay the S$45 — the boxes are so close.",
+            "outcome": "risky",
+            "loss": 45,
+            "feedback": "There is always one more fee. This is how the pre-order scam works: the goods never exist, so the fees are the only product."
+          },
+          {
+            "id": "a2",
+            "label": "Stop paying, screenshot the chat, report the listing.",
+            "outcome": "safe",
+            "feedback": "The money already sent is unlikely to return, but every paid stranger asks for more — and you ended that sentence for yourself and for the next buyer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "If I order, it goes through the platform’s own checkout with tracked delivery — or I buy in a shop.",
+      "outcome": "safe",
+      "feedback": "In-app checkout holds the money until delivery; a bank transfer to a chat stranger holds nothing. Paying with protection is not paranoia, it is just paying."
+    },
+    {
+      "id": "c",
+      "label": "Offer to pay half now, half on collection.",
+      "outcome": "risky",
+      "loss": 49,
+      "feedback": "Half a deposit is still an outside-the-platform transfer. The seller agreed instantly — which should itself have told you something. There was never going to be a collection."
+    },
+    {
+      "id": "d",
+      "label": "Ask my grandson’s cousin, who knows these cards, to look at the seller first.",
+      "outcome": "safe",
+      "feedback": "Two eyes on a stranger is an old wisdom in new clothes. Young people know this particular pond — the fakes, the stolen photos, the review counts that can be bought."
+    }
+  ],
+  "analysis": "Pre-order scams were the fastest-growing e-commerce trick in 2026: trading cards, collectibles, concert merchandise. The listing looks perfect because the photos are stolen from real shops. The deposit is paid outside the app precisely so the app cannot protect you.",
+  "safeAction": "Pay only inside the platform’s own checkout with tracked delivery, or at a shop you can visit. Any fee that appears only after you have paid is a bell, not a formality.",
+  "chapter": "anatomy-of-a-scam"
+}

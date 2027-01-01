@@ -1,0 +1,71 @@
+{
+  "id": "insurance-policy",
+  "order": 15.3,
+  "title": "The policy you never bought",
+  "device": "landline",
+  "channel": "Incoming call",
+  "from": "“Insurer service desk”",
+  "time": "11:05 am",
+  "message": "Good morning! This is the service department. Your monthly premium of S$140 failed twice and the policy will lapse today. I will connect you to our special department to cancel it — please stay on the line.",
+  "genuine": false,
+  "reach": 5,
+  "hint": "You did not call them, the policy may not exist, and real help never needs you to stay on the line while it finds a second office for you.",
+  "flags": ["Unexpected", "Authority", "Urgency", "Threat of loss"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Stay on the line and take the transfer.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The hold music is theatre. Whoever answers next has read your file and your feelings on the first call.",
+      "then": {
+        "stage": 3,
+        "message": "“This is Officer Lim from the Monetary Authority’s fraud unit. Your details were used in a money-laundering case opened last month. To freeze the funds you must move your savings to a government safety account, and tell no one — the investigation is confidential. A colleague can collect cash if banking is too slow.”",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Move S$6,500 to the safety account to stop the case.",
+            "outcome": "risky",
+            "loss": 6500,
+            "feedback": "There is no safety account and no case. Regulators never freeze money this way and never take confidentiality oaths from the public. The money left the building before you hung up."
+          },
+          {
+            "id": "a2",
+            "label": "Hang up, then call the insurer on the number printed on my real policy doc.",
+            "outcome": "safe",
+            "feedback": "The real insurer had never heard of the failed premiums — and confirmed no department of theirs transfers callers to regulators. Two minutes on your own number dissolved the whole case."
+          },
+          {
+            "id": "a3",
+            "label": "Agree to “prove the transaction” by sharing my screen with the helper app.",
+            "outcome": "risky",
+            "loss": 1200,
+            "feedback": "Inside the screen-share they watched your banking app, your balance, and your face blink as you approved the transfer. Investigations never happen over a viewer app sent by the investigator."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Hang up. Check my real policies inside the insurer’s own app.",
+      "outcome": "safe",
+      "feedback": "Nothing was failing. An app you installed yourself is the honest mirror; a cold caller is a funhouse one. You looked in the right one."
+    },
+    {
+      "id": "c",
+      "label": "Stay and argue — I never bought any policy.",
+      "outcome": "ok",
+      "feedback": "Your doubt is exactly right, and it survived the whole call. But staying costs twenty minutes of your calm; the same certainty arrives free the moment you hang up and verify yourself."
+    },
+    {
+      "id": "d",
+      "label": "Say I will cancel by paying one month’s fee through their secure link first, after I verify the caller.",
+      "outcome": "risky",
+      "loss": 140,
+      "feedback": "A “cancellation fee” is the advance-fee trick in a clerical costume. Real policies are cancelled by letter or in-app, and no cancellation costs money out of your pocket that day."
+    }
+  ],
+  "analysis": "Insurance-service scams were new on the police list in 2025 and still running in 2026. A caller claims unpaid premiums on a policy you never bought, then “transfers” you to a fake regulator or police officer who demands a safety account, cash collection, or a screen-share to “secure” the funds. In 2026 police named several real brands impersonated this way.",
+  "safeAction": "End the call. Look at your real policies in the insurer’s own app, or ring the number printed on your documents. No regulator, insurer or police unit moves public money to a “safety account” — that phrase alone ends any legitimate claim.",
+  "chapter": "impersonation-borrowed-authority-and-affection"
+}

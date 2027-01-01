@@ -1,0 +1,45 @@
+{
+  "id": "approval-flood",
+  "order": 20.1,
+  "title": "Approve, approve, approve",
+  "device": "phone",
+  "channel": "Push notification",
+  "from": "Your bank’s app — the real one",
+  "time": "11:40 pm",
+  "message": "Is this you? Login from “Changi-CAFE-WiFi-44”. Approve if yes, decline if not. The phone rings a second later: “Bank fraud team. Someone is trying to enter your account — press APPROVE right now so our system can trap the hacker. Stay online with me while you do it.”",
+  "genuine": false,
+  "reach": 5,
+  "hint": "No security system in the world needs a stranger coaching you through a screen, on the phone, at midnight. Approvals are yours alone — and if it is not you, it is decline.",
+  "flags": ["Code or OTP request", "Authority", "Urgency", "Keep you on the line"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Approve it — the fraud officer said it traps the hacker.",
+      "outcome": "risky",
+      "loss": 1200,
+      "feedback": "You did not approve a check; you signed a stranger’s login. Approving is how the new doors open now — the same rule as an OTP, in different clothes. Transfers begin while the caller is still talking."
+    },
+    {
+      "id": "b",
+      "label": "Decline, hang up, and call the bank on the number printed on the back of my card.",
+      "outcome": "safe",
+      "feedback": "Real fraud teams are reached from the card, not from a call that arrives at midnight. Your bank confirms the pattern on other customers tonight and locks the door with you — while you're on that line."
+    },
+    {
+      "id": "c",
+      "label": "Stay on the line while they “watch the hacker try again”.",
+      "outcome": "risky",
+      "loss": 950,
+      "feedback": "Watching has a shape: they talk you through your own app, ask you to “test a small transfer” to a safe account, or request a viewer app so they can see. The caller stays pleasant to the last pound, because pleasant goes with the exit."
+    },
+    {
+      "id": "d",
+      "label": "Decline the prompt, screenshot the caller’s number, report it, and sleep.",
+      "outcome": "safe",
+      "feedback": "Decline closes the door; the screenshot hands their number to people who chase it. A midnight prompt that means nothing is the one prompt worth respecting."
+    }
+  ],
+  "analysis": "Criminals trigger your own bank’s legitimate approval prompts — a login, a card addition — then ring pretending to help you “trap” the attacker by approving. Fatigue does the rest: late, again, tired, one tap to end it. Banks never, in any script, ask you to approve or decline in real time while a caller stays on the line.",
+  "safeAction": "If it is not you: decline, hang up, and call the number on your card yourself. Then tell someone. An approval is a signature, and signatures are never taken over the phone.",
+  "chapter": "otps-the-code-that-opens-the-door"
+}

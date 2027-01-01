@@ -1,0 +1,70 @@
+{
+  "id": "investment-mentor",
+  "order": 14.6,
+  "title": "The learning group",
+  "device": "phone",
+  "channel": "WhatsApp",
+  "from": "+65 8•• •• 88 · “Class Admin”",
+  "time": "7:30 pm",
+  "message": "You signed up for the free investment masterclass. Here is the learner group — tonight our instructor reveals two stocks. See the members’ profit screenshots! 👇",
+  "genuine": false,
+  "reach": 5,
+  "hint": "In a room full of people praising the teacher, who arranged the room? Real teachers are checked against the regulator’s list.",
+  "flags": ["Too good to be true", "Unknown group invite", "Urgency of empty slots"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Join and watch quietly for a while first.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "Sixty messages cheer the instructor within minutes. Most of those voices are one person with six phones. Watching is not safe here — the room is the trap.",
+      "then": {
+        "stage": 4,
+        "message": "The next morning, a private “Dear student” message: “Your trial portfolio is ready. Deposit S$500 into the app I link and the instructor will manage your first week. Profits can be withdrawn any time, I guarantee.”",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Deposit S$500 — the screenshots show it works.",
+            "outcome": "risky",
+            "loss": 500,
+            "feedback": "The app shows beautiful gains all week. When you withdraw, a “tax” of S$250 is required. Then an “upgrade” fee. The numbers on screen were slides, and the money left yesterday."
+          },
+          {
+            "id": "a2",
+            "label": "Check who the instructor claims to be against the MAS Investor Alert List.",
+            "outcome": "safe",
+            "feedback": "You typed the firm’s name into the regulator’s own website and found… nothing, or worse, the firm’s real name listed as impersonated. That single check dissolves the whole room."
+          },
+          {
+            "id": "a3",
+            "label": "Leave the group, block, and report it in the app.",
+            "outcome": "safe",
+            "feedback": "No fees, no deposits, no slideshows. Reporting the number is what stopped it for whoever was next on their list."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Leave immediately, report the number and block it.",
+      "outcome": "safe",
+      "feedback": "You never entered the room. Investment-group scams cost the most per victim of any scam in Singapore — an average of tens of thousands — and the defence is simply not meeting the mentor."
+    },
+    {
+      "id": "c",
+      "label": "Ask the admin for the firm’s licence number and website.",
+      "outcome": "ok",
+      "feedback": "A good instinct — but they will send a forged licence photo in seconds. If you ask, take the name to the regulator’s own website rather than any link they give you."
+    },
+    {
+      "id": "d",
+      "label": "Click the group link — it is only to look, not to pay.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The “look” is a recruitment video followed by the private message with the app. Scammers who cannot count on your greed count on your curiosity — and giving your number to the group guarantees the messages continue."
+    }
+  ],
+  "analysis": "In 2026 police flagged a new pattern: ads borrowing credible names — a university, a well-known brokerage — offering free tips. Left contact details become WhatsApp invites to “investment learning communities”, where fake mentors give picks and fake members praise them. Money leaves through deposits; it never returns through withdrawals.",
+  "safeAction": "Never join these groups, and check any firm on the MAS Investor Alert List through the regulator’s own website. If profit needs a deposit first, it is not profit — it is the fee trick wearing a suit.",
+  "chapter": "the-verify-routine"
+}

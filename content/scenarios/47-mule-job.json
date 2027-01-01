@@ -1,0 +1,46 @@
+{
+  "id": "mule-job",
+  "order": 19.7,
+  "title": "Two hundred just to hold",
+  "device": "laptop",
+  "channel": "Email",
+  "from": "hr@quickship-logistics.xyz",
+  "time": "11:25 am",
+  "message": "Payments assistant (remote, 1 hr/week): a supplier deposits S$4,000 to your account; you forward S$3,800 within 24h and keep S$200. Signing bonus paid first. Your age is no barrier.",
+  "genuine": false,
+  "reach": 4,
+  "hint": "Money is not laundered by machines — it is laundered by accounts like yours. What does “just forward it” make your name into?",
+  "flags": ["Too good to be true", "Chat-only interview", "Money through your account"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Take it — one transfer a week, and I have never needed less honest work.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The S$200 arrives like clockwork. The knock comes later: the bank freezes the account, and the police file — because the S$4,000 was an old couple’s retirement money, moved through your name so their trail would die at your door."
+    },
+    {
+      "id": "b",
+      "label": "Reply “no”, then report and delete.",
+      "outcome": "safe",
+      "feedback": "Muling is a crime even when nobody meant anything — since late 2025, courts cane people who simply pass money along. One polite “no” keeps your account yours."
+    },
+    {
+      "id": "c",
+      "label": "Do one transfer first and see — how much trouble can one payment be?",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "One payment is the whole offence; the law counts intent from the pattern, and your account is now the pattern. The “supplier” will message again within the week, and your reply gets shorter every time."
+    },
+    {
+      "id": "d",
+      "label": "Forward it to my neighbour’s grandson — he is job-hunting and would love this.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "A kindness aimed the wrong way. He is twenty-two, broke, and exactly who they recruit. If you want to help him, send the email with a sentence: “this is a mule scheme — it is how young men get records, not salaries.”"
+    }
+  ],
+  "analysis": "Money mules are the exhaust pipe of every other scam: the collected proceeds of grandparent calls and parcel texts must pass through ordinary accounts to look clean. Police investigated thousands in the first half of 2026 and caning is now in sentence for it. Mules are usually recruited gently, paid promptly, and blamed completely.",
+  "safeAction": "No money of strangers passes through your account — that is the whole rule. If you have already moved some, tell your bank and the police yourself, today; voluntary reports change everything about what follows.",
+  "chapter": "anatomy-of-a-scam"
+}

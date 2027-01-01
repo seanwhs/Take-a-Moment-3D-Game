@@ -1,0 +1,64 @@
+{
+  "id": "subscription-warning",
+  "order": 17.3,
+  "title": "The order you never placed",
+  "device": "laptop",
+  "channel": "Browser pop-up",
+  "from": "“Billing security”",
+  "time": "8:05 pm",
+  "message": "UNUSUAL ACTIVITY: 2 charges of S$199.99 are queued on your account and will ship in 20 minutes. If this was not you, call the billing desk immediately: 800-44-996. Do not close this window.",
+  "genuine": false,
+  "reach": 4,
+  "hint": "Websites cannot queue charges on your bank account — and a page that tells you what to do, with a phone number of its own choosing, is a page performing at you.",
+  "flags": ["Pop-up with official logo", "Urgency", "Call-back number", "Threat of loss"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Call the number on the screen before anything ships.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "A “technician” answers, calm and credentialed, and can already “see” two pending charges — from the script you just read them. Their fix needs you to stay on the line a little longer.",
+      "then": {
+        "stage": 3,
+        "message": "“I will walk you through a refund. Two options: I call your bank with you on the line, or you install our small repair viewer so I can press the right buttons for you. Which is faster for you?”",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Install the viewer and let them “press for you”.",
+            "outcome": "risky",
+            "loss": 400,
+            "feedback": "From inside that window they watched your banking code, emptied a balance with a transfer you approved yourself, and stayed polite throughout. A refund that arrives through a stranger’s remote hand never arrives at all."
+          },
+          {
+            "id": "a2",
+            "label": "“My nephew will talk to you” — hang up, then phone my bank on the card’s own number.",
+            "outcome": "safe",
+            "feedback": "Your bank sees nothing pending and laughs kindly with you. The number on the pop-up stays in your call log as the only proof — which is exactly why you kept it instead of fighting."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Close the browser, then check my real account statements in my own app.",
+      "outcome": "safe",
+      "feedback": "The pop-page cannot follow you out of the browser; your statements can confirm in a minute what no stranger on a screen ever could. Nothing was queued because nothing is queued like that."
+    },
+    {
+      "id": "c",
+      "label": "Click “cancel the order” on the page — surely cancelling is safe.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The cancel flow is the capture flow: card number, then name, then date of birth “to verify”, then a code it asks you to read aloud. Pages that demand verification of your details for something you never bought are not your account’s page."
+    },
+    {
+      "id": "d",
+      "label": "Restart the computer — that always clears these things.",
+      "outcome": "ok",
+      "feedback": "It does clear them, so no harm done — and if anything had already been clicked or installed, the restart belongs in the recovery steps too. The one thing to add: the bank should still hear from you, on the number on your card, if anything was typed."
+    }
+  ],
+  "analysis": "Tech-support pages pretend your account has been charged so you will call a stranger instead of your bank. The “20 minutes” deadline and “do not close this window” line exist so the thinking part of you stays busy while the frightened part reaches for the phone.",
+  "safeAction": "Close the tab and check your own app or statements. Bank and store issues always appear inside the real account — never as an order that can only be cancelled through a stranger.",
+  "chapter": "fake-messages-links-and-qr-codes"
+}

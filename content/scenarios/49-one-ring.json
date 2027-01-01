@@ -1,0 +1,45 @@
+{
+  "id": "one-ring",
+  "order": 20.5,
+  "title": "The call that rang once",
+  "device": "phone",
+  "channel": "Missed call",
+  "from": "+60 12-•• ••33",
+  "time": "6:55 pm",
+  "message": "One ring, then silence: a missed call from a foreign number. It stopped before you found your reading glasses. Curiosity is the whole design — the number is chosen because the ring is shorter than the answer.",
+  "genuine": false,
+  "reach": 2,
+  "hint": "Who calls once, at that time, about nothing? They want you calling back — because the money moves when your finger does.",
+  "flags": ["Unexpected", "Unknown number", "Foreign number"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Ring back to see who it was.",
+      "outcome": "risky",
+      "loss": 45,
+      "feedback": "“The number you have dialled…” — a recorded hum, then a click, and a premium line billing by the minute while you listened to nothing. The call cost more than the whole month of that number’s other targets."
+    },
+    {
+      "id": "b",
+      "label": "Block the number and report it in the ScamShield app.",
+      "outcome": "safe",
+      "feedback": "One tap ends your part, and the report adds the number to a pool banks and telcos use to cut it off for everyone. Small, civic, effective."
+    },
+    {
+      "id": "c",
+      "label": "Ring back once, quickly, and hang up before anyone answers.",
+      "outcome": "risky",
+      "loss": 45,
+      "feedback": "The billing starts at connection, not at hello — and their system answers in milliseconds even if your ears hear silence. There is no careless version of calling back; the trap is the call itself."
+    },
+    {
+      "id": "d",
+      "label": "Delete it and think no more about it.",
+      "outcome": "ok",
+      "feedback": "No harm, no cost — though a thirty-second block and report stops the same number stinging someone livelier than you. The scam dies a little with every report."
+    }
+  ],
+  "analysis": "The one-ring bait (“wangiri”) is cheap, endless, and aimed at the polite: a single ring triggers the decent reflex to return what rang. Returned calls land on premium lines billed by the minute. Missed calls like these are also number-checkers — if you ring back, your line is flagged as answered and handed on.",
+  "safeAction": "Never ring back an unknown number, however brief the ring. Block, report, forget. A call that mattered will leave a message — an SMS, a voicemail with a reason.",
+  "chapter": "fake-messages-links-and-qr-codes"
+}

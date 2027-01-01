@@ -1,0 +1,45 @@
+{
+  "id": "refund-proper",
+  "order": 19.3,
+  "title": "The refund that needs nothing",
+  "device": "laptop",
+  "channel": "Email",
+  "from": "orders@teaparty.com.sg",
+  "time": "1:40 pm",
+  "message": "Good news and bad: the cast-iron pot you ordered is out of stock, so we have refunded S$38.90 to your original card (3–5 working days). Nothing you need to do — status is visible under My Orders. Sorry! — Tea Party",
+  "genuine": true,
+  "reach": 0,
+  "hint": "Some refunds are real. The question is what a refund asks of you: real ones ask for nothing at all.",
+  "flags": [],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Do nothing — check My Orders in a couple of days.",
+      "outcome": "safe",
+      "feedback": "The refund appears, exactly as written, with no click from you. A real correction lives inside your account; a fake one lives in a link outside it. That single line tells the two apart."
+    },
+    {
+      "id": "b",
+      "label": "Click the email’s “confirm refund” button so the money isn’t held up.",
+      "outcome": "risky",
+      "loss": 240,
+      "feedback": "The page asked for card details and a code “to route the refund” — a refund genuinely needs neither. The code was an approval, your card was cloned, and small charges began before the tab even closed."
+    },
+    {
+      "id": "c",
+      "label": "Call the shop on the number saved from my order page, say thanks, ask one detail.",
+      "outcome": "safe",
+      "feedback": "The voice on the real line confirms the stock problem and apologises a second time, just to be sure. Verification through a door you chose is confirmation, not doubt — they were happy you called."
+    },
+    {
+      "id": "d",
+      "label": "Reply asking them to send it to a different, newer card instead.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "You volunteered a card that had never touched the shop. Real refunds simply retrace the payment they came from — swapping routes is what the fake emails exist to do, and now a stranger knows which cards you carry."
+    }
+  ],
+  "analysis": "Genuine refund. It gives an order reference you recognise, moves money back the way it came, and asks for precisely nothing. The fake kind borrows these days of real events — an order, a delay, a stock problem — then bolts a fee or a form onto something that needs neither.",
+  "safeAction": "Let a real refund land unheard: it must appear inside your own account without a click. Any refund needing your card details, a code or a “fee” is an imposter wearing a kind face.",
+  "chapter": "practice-lab-scam-or-safe"
+}

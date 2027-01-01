@@ -14,6 +14,9 @@ Each choice: `id`, `label`, `outcome` (`safe` | `ok` | `risky`), `feedback`, and
 All money in the game is pretend.
 
 For a follow-up turn, give a choice `then: { message, choices }` in place of `outcome` and `feedback`.
+Turns can nest (a turn's choice may carry its own `then`). Optional `then.stage` (1-5) lights the wall
+to that scam step while the conversation runs — use it when the scam visibly advances mid-call
+(examples: `36-insurance-policy.json`, `48-approval-flood.json`).
 
 ### Conventions this collection follows
 

@@ -1,0 +1,43 @@
+{
+  "id": "family-protocol",
+  "order": 18.9,
+  "title": "The test that felt like a joke",
+  "device": "phone",
+  "channel": "Call",
+  "from": "Jason (grandson)",
+  "time": "6:30 pm",
+  "message": "Grandpa! Emergency — can I sleep at yours Sunday and borrow your camera for the school project? I’m at Auntie Melissa’s, her battery died so I’m on her phone. Don’t tell Mum, she says I waste your money. 😅",
+  "genuine": true,
+  "reach": 0,
+  "hint": "Count the asks: no money, no codes, nothing to click. But the number is new to you, and the message says don’t-tell-Mum. One playful question settles either case.",
+  "flags": [],
+  "choices": [
+    {
+      "id": "a",
+      "label": "“Sunday is fine. And first — the family password, young man.”",
+      "outcome": "safe",
+      "feedback": "“Tiger Ice Cream! Grandpa, I was going to make you say it in front of Auntie Melissa!” The call gets warmer, not shorter. That is the whole test: honest family find the ritual funny, and answer it gladly. A stranger cannot."
+    },
+    {
+      "id": "b",
+      "label": "Say yes, no checks — it is my grandson and it is only a camera.",
+      "outcome": "ok",
+      "feedback": "Nothing goes wrong this time — this really was him. But the habit is built on being used while it feels silly, so the calls that are not him get the same benefit of your doubt. Ask anyway; it is free, and it is yours."
+    },
+    {
+      "id": "c",
+      "label": "Say you are busy this Sunday just in case.",
+      "outcome": "ok",
+      "feedback": "Safe, and a small sadness. Verification exists so that you can say yes to real people more easily, not so that every ask becomes a no. The question costs nothing — next time ask it."
+    },
+    {
+      "id": "d",
+      "label": "Hang up and ring his own number to say yes there.",
+      "outcome": "safe",
+      "feedback": "He picks up between popcorn packets, mildly annoyed the phone died, delighted about the camera. You did the second-channel check in ten seconds, and the ritual held — this is exactly how the rule is meant to feel when it passes."
+    }
+  ],
+  "analysis": "Likely genuine: nothing financial is asked, the odd details fit (dead phone, borrowed number, sibling-style requests to keep things from Mum). But borrowed numbers and “don’t tell” lines are how the fake versions are built too. The difference is what happens next: a real grandchild answers the family password and laughs; an impersonator dodges it, hurries you, or hangs up.",
+  "safeAction": "Ask the family question anyway — on a dead phone, on his own number, at dinner. Then say yes warmly. Verification is not suspicion toward family; it is the seatbelt that lets you enjoy the ride.",
+  "chapter": "practice-lab-scam-or-safe"
+}

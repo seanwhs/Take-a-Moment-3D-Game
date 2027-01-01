@@ -1,0 +1,45 @@
+{
+  "id": "whatsapp-friend",
+  "order": 15.7,
+  "title": "An old friend, in trouble",
+  "device": "phone",
+  "channel": "WhatsApp",
+  "from": "Wei Ming · same photo as always",
+  "time": "4:40 pm",
+  "message": "Long time no message! Embarrassing to ask — my bank app is frozen while I’m on a work dinner in Johor. Can you send S$600 to my brother’s account? I’ll PayNow you back tomorrow from my own app. Please don’t post about it anywhere, my wife worries easily.",
+  "genuine": false,
+  "reach": 4,
+  "hint": "The photo is real, the history may be real — and the account behind it may not be. What single action costs nothing and settles it forever?",
+  "flags": ["Emotional pull", "Asks for money", "Do not tell anyone", "New bank account"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Send the S$600 — an old friend in a tight spot.",
+      "outcome": "risky",
+      "loss": 600,
+      "feedback": "The receipt they promised never had a real account behind it. Tomorrow the real Wei Ming tells you, over morning coffee, that his phone was reported “strangely logged out” last week."
+    },
+    {
+      "id": "b",
+      "label": "Ring Wei Ming on the number I saved years ago.",
+      "outcome": "safe",
+      "feedback": "Two rings — he answers, mid game-show, completely baffled. Your call both saved the money and alerted him that his account is being used. That alert is worth more than the S$600."
+    },
+    {
+      "id": "c",
+      "label": "Ask something only he would know — our old office, the canteen uncle.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The answer comes back perfect — of course it does. Whoever holds the account holds your whole years of chat history, every name and memory inside it. Personal questions do not verify a channel; only a second channel does."
+    },
+    {
+      "id": "d",
+      "label": "Screenshot the ask and message another friend group to see if they got it too.",
+      "outcome": "ok",
+      "feedback": "Wise — mass requests often hit the whole roster, and your message can save someone else. Just don’t let the discussion replace the one move that settles it: Wei Ming’s saved number, rung by you."
+    }
+  ],
+  "analysis": "Of the impersonation cases police recorded in the first half of 2026, hundreds began exactly like this: hijacked WhatsApp accounts, an urgent loan, “my bank app is down”, money to a third account. They ask you not to broadcast it — not for your wife’s nerves, but so nobody checks.",
+  "safeAction": "Money asked over a chat channel gets one reply: your saved number, rung by you. If they truly need you today, they will still need you after the call. Unreachable plus urgent equals stop.",
+  "chapter": "impersonation-borrowed-authority-and-affection"
+}

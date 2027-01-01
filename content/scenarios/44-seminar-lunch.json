@@ -1,0 +1,70 @@
+{
+  "id": "seminar-lunch",
+  "order": 18.5,
+  "title": "The free lunch trip",
+  "device": "landline",
+  "channel": "Incoming call",
+  "from": "“Old friend of the club”",
+  "time": "2:15 pm",
+  "message": "You are invited, no cost — coach to Johor, buffet lunch, a wellness talk, and our licensed advisor presents the gold savings plan: 6% every month, refundable anytime, and only today’s signup gets the allocation. Bring a friend!",
+  "genuine": false,
+  "reach": 5,
+  "hint": "A free buffet, a bus, printed certificates, and returns no bank offers. Where all of that comes from if not from the plan you will be shown?",
+  "flags": ["Too good to be true", "Free gift bait", "Urgency", "Group pressure"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Go — a lunch is a lunch, and I will simply not buy.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The room is rehearsed: testimonials at the right tables, a “manager” who watches you refuse twice and then offers the smaller plan. People do say no to phones. Saying no at a banquet, to a friend’s own club, after three free courses — that is another skill entirely.",
+      "then": {
+        "stage": 4,
+        "message": "Dessert arrives with the “allocation papers”: S$2,000 today holds your gold at 6% monthly, refundable anytime, witnessed by the room. Two neighbours you know are signing at the next table.",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Take the small plan — S$2,000, and it is refundable.",
+            "outcome": "risky",
+            "loss": 2000,
+            "feedback": "The refund window lived on paper that stays in their folder. “Refundable” printed in the room, with no independent contract to take home, is a sentence, not a product."
+          },
+          {
+            "id": "a2",
+            "label": "Take the brochure, sign nothing, and check the firm on the MAS list from home.",
+            "outcome": "safe",
+            "feedback": "The list tells the truth in two minutes: either absent, or caught impersonating a real name. Taking paper is fine when you know the paper is only decoration."
+          },
+          {
+            "id": "a3",
+            "label": "“Ask my son to sign instead — the money is his.”",
+            "outcome": "safe",
+            "feedback": "A sentence that ends the pitch on the spot. Anything built to survive a thirty-year-old’s reading is worth reading; the flinch tells you the rest."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Decline warmly and tell the club committee you will not be added to such lists.",
+      "outcome": "safe",
+      "feedback": "Kind and firm — and the committee note protects your friends too. These trips survive on rosters that grow through politeness."
+    },
+    {
+      "id": "c",
+      "label": "Ask whether the advisor’s firm is licensed — and where the plan is registered.",
+      "outcome": "ok",
+      "feedback": "The right questions, and they will have answers printed for them: a licence number photographed off a real firm, a registration that goes nowhere. If you ask, verify on the regulator’s own website — never on theirs."
+    },
+    {
+      "id": "d",
+      "label": "Bring my sister — she loves a buffet and the gold plan sounds solid.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "Recruiting a witness doubles their effect: signing beside family feels safer to both of you, which is exactly why the script wants pairs. Whatever you would not sign alone is not made better by company."
+    }
+  ],
+  "analysis": "Offline seminar scams — gold plans, “retirement villas”, wellness shares — target retirees precisely because savings and politeness travel together. The mechanism is reciprocity: the bus and buffet are priced into the pitch. A 6% monthly promise does not need lunch; it needs competitors, and it has none in the real market.",
+  "safeAction": "Check the firm on the MAS Investor Alert List through the regulator’s own website, from home, before any signature. Nothing refundable about a plan you were fed toward.",
+  "chapter": "anatomy-of-a-scam"
+}

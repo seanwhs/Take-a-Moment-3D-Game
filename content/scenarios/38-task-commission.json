@@ -1,0 +1,70 @@
+{
+  "id": "task-commission",
+  "order": 16.1,
+  "title": "Ten dollars a like",
+  "device": "phone",
+  "channel": "Telegram",
+  "from": "@HR_Alice · “Work from home”",
+  "time": "9:05 pm",
+  "message": "Part-time, phone only: like 5 products daily, S$2 each, paid every evening. Today only 13 slots left. No experience needed — seniors welcome, we train you. Reply JOIN.",
+  "genuine": false,
+  "reach": 5,
+  "hint": "The first payment is real — that is what makes it a payment scheme and not a job. Who pays money to someone for clicking? Real work pays for work.",
+  "flags": ["Too good to be true", "Urgency", "Pay to work"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Try it — I will do a few likes and take the easy money.",
+      "outcome": "risky",
+      "loss": 12,
+      "feedback": "The S$12 really arrives that evening, exactly as promised. That is the sample size of their shop. By Wednesday the “senior tasks” need a small deposit to unlock.",
+      "then": {
+        "stage": 4,
+        "message": "On Thursday the team leader messages: “Your account is now Silver. Deposit S$180 to unlock the silver task set — S$110 per day. I have advanced two tasks onto your balance, so the deposit is already half spent.”",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Deposit the S$180 — my name is already in for four tasks.",
+            "outcome": "risky",
+            "loss": 180,
+            "feedback": "The advanced tasks become frozen “pending”. Next week a gold level, a vip level, a combined task of S$1,800. Each payment buys a bigger chair, never the way out."
+          },
+          {
+            "id": "a2",
+            "label": "Stop. Block the leader, report the group, keep their S$12.",
+            "outcome": "safe",
+            "feedback": "You leave with their money — which is precisely why the trap exists. Anyone who “needs a deposit” to pay you was never going to pay you."
+          },
+          {
+            "id": "a3",
+            "label": "Message the other “members” privately first to see if real people get paid.",
+            "outcome": "ok",
+            "feedback": "Some of them are scripted. Some are real neighbours drifting upward into bigger deposits — and your private message may wake one of them. It costs you nothing, but the exit is still simply leaving."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Report the account inside the app and block, without replying.",
+      "outcome": "safe",
+      "feedback": "Job scams were among the top four by losses in 2026, and this task-and-like engine is their most common shape. A report takes twenty seconds and removes one recruit from their pipeline."
+    },
+    {
+      "id": "c",
+      "label": "Reply JOIN but never deposit anything. Free money is free.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "You cannot half-enter this machine. The first payout exists to move you — the real tasks are deposits. Even the S$12 you “won’t need” rewires your instincts a little each evening."
+    },
+    {
+      "id": "d",
+      "label": "Ask which company I would actually be working for, and where it is registered.",
+      "outcome": "ok",
+      "feedback": "The right question — and you will receive a beautiful forged certificate in answer. If you do ask, look the firm’s real name up yourself on the government’s company register — never through any file, photo or link they send."
+    }
+  ],
+  "analysis": "Task scams pay small commissions for likes, follows and “boosting” listings, then require deposits to unlock bigger task sets. Police recorded thousands of these cases in 2026 with losses in the tens of millions. The first payouts are real and budgeted — every later payment runs the other direction.",
+  "safeAction": "Real work pays you; you never pay it. Any “job” needing a deposit, upgrade or unlock fee is a money pump for strangers. Block and report without asking questions.",
+  "chapter": "anatomy-of-a-scam"
+}

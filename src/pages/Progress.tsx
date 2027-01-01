@@ -66,6 +66,7 @@ export default function ProgressPage() {
         </div>
         <p className="text-muted-foreground mt-4 flex items-center gap-2 font-semibold text-lg"><Timer className="size-5" /> Best streak of safer choices: {bestStreak()}</p>
         <p className="text-muted-foreground mt-1 text-lg">Daily pauses kept: <strong className="text-foreground">{new Set(p.daily ?? []).size}</strong> — one short scenario a day is how the reflex stays awake.</p>
+        {(p.roundsPlayed ?? 0) > 0 && <p className="text-muted-foreground mt-1 text-lg">Rapid rounds: <strong className="text-foreground">{p.roundsPlayed}</strong> · best <strong className="text-foreground">{p.roundsBest}/10</strong> — ten quick “scam or safe” calls in the Pause Room.</p>}
       </section>
 
       <section className="mt-8">

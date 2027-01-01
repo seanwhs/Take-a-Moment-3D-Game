@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { guidePath, SCENARIO_GUIDES } from '@/lib/guides'
 import { glossaryForFlag } from '@/lib/glossary'
-import { ArrowRight, CalendarCheck, Check, CircleAlert, CircleCheck, Lightbulb, Phone, PhoneCall, Laptop, Printer, RotateCcw, Volume2, VolumeX } from 'lucide-react'
+import { ArrowRight, CalendarCheck, Check, CircleAlert, CircleCheck, Lightbulb, Phone, PhoneCall, Laptop, Printer, RotateCcw, Volume2, VolumeX, Zap } from 'lucide-react'
 import { CleanUp } from '@/components/CleanUp'
 import { viaFor } from '@/lib/cleanup'
 import { ReadAloud } from '@/components/ReadAloud'
@@ -10,9 +10,11 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { GameStage, hasWebGL } from '@/game/GameStage'
 import { scenarioById, scenarios } from '@/game/scenarios'
-import { bestPauseStreak, savingsOf, totalLoss, unpromptedSafe, useGame } from '@/game/store'
+import { bestPauseStreak, bestRound, medalOf, savingsOf, totalLoss, unpromptedSafe, useGame } from '@/game/store'
 import { dailyStreak, dayKey, pickDaily } from '@/game/daily'
-import { START_SAVINGS, STAGES, flatChoices, type Choice, type Device, type Outcome, type Scenario } from '@/game/types'
+import { buildRound } from '@/game/rapid'
+import { RADAR, RADAR_SEASON } from '@/game/radar'
+import { START_SAVINGS, STAGES, flatChoices, type Choice, type Device, type Medal, type Outcome, type RoundCardResult, type RoundGuess, type RoundRecord, type Scenario } from '@/game/types'
 import { play, setSoundEnabled, stopRing, unlockAudio } from '@/game/audio'
 import { items, itemPath } from '@/lib/library'
 import { siteConfig } from '@/site.config'
@@ -154,9 +156,122 @@ function BreathOverlay({ reduce, onDone }: { reduce: boolean; onDone: () => void
   )
 }
 
+
+const MEDAL_INFO: Record<Exclude<Medal, null>, { name: string; text: string }> = {
+  bronze: { name: 'Bronze — Doorway crossed', text: 'You have been around the room and taken four messages seriously. That is more than most ever do.' },
+  silver: { name: 'Silver — Steady hands', text: 'You pause through the hard ones, and you hardly need the hint any more. The habit is forming.' },
+  gold: { name: 'Gold — The room is yours', text: 'Every scenario played, mostly unaided, and a sharp rapid round to prove it. This reflex now travels with you.' },
+}
+
+/**
+ * The rapid round — ten quick judgements, no money, no clock.
+ * Two buttons per message; the truth and one lesson appear after each.
+ * Keys: 1 = scam, 2 = genuine, Enter/Space = next.
+ */
+function RapidRound({ queue, onFinish, onQuit }: { queue: Scenario[]; onFinish: (rec: RoundRecord) => void; onQuit: () => void }) {
+  const [i, setI] = useState(0)
+  const [results, setResults] = useState<RoundCardResult[]>([])
+  const [reveal, setReveal] = useState<RoundCardResult | null>(null)
+  const s = queue[Math.min(i, queue.length - 1)]
+  const doneCount = results.filter((r) => r.correct).length
+
+  function answer(g: RoundGuess) {
+    if (reveal) return
+    unlockAudio()
+    const correct = (g === 'scam') !== s.genuine
+    const r = { scenarioId: s.id, guess: g, correct }
+    setResults((prev) => [...prev, r])
+    setReveal(r)
+    play(correct ? 'round-right' : 'round-wrong')
+  }
+  function next() {
+    if (!reveal) return
+    play('page')
+    if (i + 1 >= queue.length) {
+      let best = 0, cur = 0
+      for (const r of results) { cur = r.correct ? cur + 1 : 0; if (cur > best) best = cur }
+      onFinish({
+        playedAt: new Date().toISOString(),
+        dayKey: dayKey(),
+        total: queue.length,
+        correct: results.filter((r) => r.correct).length,
+        bestStreak: best,
+        wrong: results.filter((r) => !r.correct).map((r) => r.scenarioId),
+      })
+      return
+    }
+    setI(i + 1)
+    setReveal(null)
+  }
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null
+      if (el && /input|textarea|select/i.test(el.tagName)) return
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      if (!reveal && (e.key === '1' || e.key === '2')) { e.preventDefault(); answer(e.key === '1' ? 'scam' : 'safe') }
+      else if (reveal && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); next() }
+      else if (reveal && (e.key === 'ArrowRight' || e.key === 'n')) { e.preventDefault(); next() }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
+  if (!s) return null
+  const verdict = reveal
+    ? reveal.correct
+      ? { box: 'border-go bg-go-soft', title: 'Good call.' }
+      : { box: 'border-pause bg-pause-soft', title: 'An easy one to miss — look closer.' }
+    : null
+  return (
+    <section className="space-y-6" aria-label="Rapid round">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="font-display text-3xl font-extrabold">Rapid round — first instincts</h2>
+          <p className="text-muted-foreground text-lg">Message {Math.min(i + 1, queue.length)} of {queue.length}. No money moves here; the only point is the flinch, trained.</p>
+        </div>
+        <p className="rounded-xl bg-secondary px-4 py-2 text-lg font-bold" aria-live="polite">Right so far: {doneCount}</p>
+      </div>
+      <ol className="flex flex-wrap gap-1.5" aria-label="Round progress">
+        {queue.map((c, n) => {
+          const r = results[n]
+          return <li key={c.id + n} aria-hidden className={cn('size-3 rounded-full', n === i && !reveal ? 'bg-pause' : r ? (r.correct ? 'bg-go' : 'bg-stop') : 'bg-secondary')} />
+        })}
+      </ol>
+      <div id="rapid-message" className="flex justify-center"><DeviceMock s={s} /></div>
+      {!reveal ? (
+        <div className="mx-auto grid max-w-2xl gap-3 sm:grid-cols-2">
+          <button type="button" onClick={() => answer('scam')} className="rounded-2xl border-4 border-stop bg-stop-soft p-6 text-left text-xl font-extrabold cursor-pointer hover:opacity-90">
+            <CircleAlert className="mb-1 size-8 text-stop" aria-hidden /> It’s a scam<span className="text-muted-foreground mt-1 block text-base font-semibold">Press 1</span>
+          </button>
+          <button type="button" onClick={() => answer('safe')} className="rounded-2xl border-4 border-go bg-go-soft p-6 text-left text-xl font-extrabold cursor-pointer hover:opacity-90">
+            <CircleCheck className="mb-1 size-8 text-go" aria-hidden /> Genuine — looks safe<span className="text-muted-foreground mt-1 block text-base font-semibold">Press 2</span>
+          </button>
+        </div>
+      ) : (
+        <div className={cn('mx-auto max-w-2xl space-y-3 rounded-2xl border-2 p-6 text-lg', verdict!.box)} aria-live="polite">
+          <h3 className="font-display text-2xl font-extrabold">{verdict!.title}</h3>
+          <p><strong>Truth:</strong> that message was {s.genuine ? 'genuine — real organisations do contact you like this' : 'a scam'}.</p>
+          <p>{s.analysis}</p>
+          <p><strong>The safe move:</strong> {s.safeAction}</p>
+          {s.flags.length > 0 && !s.genuine && (
+            <ul className="flex flex-wrap gap-2" aria-label="What gave it away">
+              {s.flags.map((f) => <li key={f}><Badge variant="stop">{f}</Badge></li>)}
+            </ul>
+          )}
+          <div className="flex flex-wrap gap-3 pt-1">
+            <Button size="lg" onClick={next}>{i + 1 >= queue.length ? 'Finish the round' : 'Next message'} <ArrowRight /> <span aria-hidden className="opacity-60">(Enter)</span></Button>
+            <ReadAloud targetId="rapid-message" resetKey={s.id} />
+          </div>
+        </div>
+      )}
+      <p className="text-muted-foreground text-base">Changed your mind about the pace? <button type="button" onClick={onQuit} className="text-link font-bold underline cursor-pointer">Leave this round</button> — nothing is lost.</p>
+    </section>
+  )
+}
+
 export default function Play() {
   useTitle('The Pause Room')
-  const { phase, scenarioId, results, hintShown, settings, attempts, daily, start, open, choose, retry, next, toMenu, resetAll, showHint, setSetting, markDaily, firsts } = useGame()
+  const { phase, scenarioId, results, hintShown, settings, attempts, daily, rounds, start, open, choose, retry, next, toMenu, resetAll, showHint, setSetting, markDaily, recordRound, firsts } = useGame()
+  const [roundQueue, setRoundQueue] = useState<Scenario[] | null>(null)
   const reduceMotion = useReducedMotion()
   const [webgl] = useState(hasWebGL)
   const scenario = scenarioById(scenarioId)
@@ -174,6 +289,7 @@ export default function Play() {
     const s = params.get('s')
     if (s && scenarioById(s)) { start(s); return }
     if (params.get('daily')) { const d = pickDaily(scenarios); if (d) start(d.id) }
+    if (params.get('round')) { const q = buildRound(scenarios, 10, 0).queue; if (q.length) setRoundQueue(q) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   // Sound follows the player's toggle and never plays before a first gesture.
@@ -204,21 +320,56 @@ export default function Play() {
     return list
   }, [scenario, turn, phase])
 
-  useEffect(() => { panel.current?.focus({ preventScroll: true }) }, [phase, scenarioId])
+  useEffect(() => { panel.current?.focus({ preventScroll: true }) }, [phase, scenarioId, roundQueue])
+  // Keyboard: 1–4 pick a choice, H asks for the hint, B takes the moment.
+  useEffect(() => {
+    if (phase !== 'message' || !scenario || turn) return
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null
+      if (el && /input|textarea|select/i.test(el.tagName)) return
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      const n = parseInt(e.key, 10)
+      if (n >= 1 && n <= shuffled.length) { e.preventDefault(); decide(shuffled[n - 1]) }
+      else if (e.key.toLowerCase() === 'h' && !hintShown) { unlockAudio(); play('tap'); showHint() }
+      else if (e.key.toLowerCase() === 'b') { unlockAudio(); setPaused((p) => !p) }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  })
 
   const stage = useMemo(() => {
+    if (phase === 'message' && scenario && !scenario.genuine && turn) {
+      // live wall: the scam walks its own road while the player answers
+      return { lit: Math.min(scenario.reach, turn.stage ?? 2), tone: 'amber' as const, threat: false }
+    }
     if (phase !== 'result' || !scenario || !result) return { lit: 0, tone: 'amber' as const, threat: false }
     if (scenario.genuine) return { lit: 0, tone: 'amber' as const, threat: false }
     return result.outcome === 'risky'
       ? { lit: scenario.reach, tone: 'red' as const, threat: true }
       : { lit: 2, tone: 'amber' as const, threat: false }
-  }, [phase, scenario, result])
+  }, [phase, scenario, result, turn])
 
   const arriveDevice = phase === 'arrive' && scenario ? scenario.device : null
   const sceneMinutes = scenario && phase !== 'menu' && phase !== 'summary' ? minutesOf(scenario.time) : null
   const done = scenarios.filter((s) => results[s.id]).length
   const streak = bestPauseStreak(attempts)
   const quietSafe = unpromptedSafe(firsts, attempts)
+  const lastWrong = rounds.at(-1)?.wrong ?? []
+  const bestScore = bestRound(rounds)
+  const medal = medalOf(results, firsts, attempts, rounds, scenarios.length)
+
+  function startRound() {
+    unlockAudio()
+    play('tap')
+    const q = buildRound(scenarios, 10, rounds.length, lastWrong).queue
+    if (q.length) setRoundQueue(q)
+  }
+  function finishRound(rec: RoundRecord) {
+    recordRound(rec)
+    setRoundQueue(null)
+    if (!daily.includes(rec.dayKey)) markDaily(rec.dayKey)
+    play('chime-up')
+  }
 
   // Today's pause: one scenario per calendar day, chosen from the date itself.
   const todayKey = dayKey()
@@ -290,6 +441,10 @@ export default function Play() {
             onDevice={(d: Device) => { if (phase === 'arrive' && scenario?.device === d) open() }}
             onFail={() => setSetting('textOnly', true)}
             minutes={sceneMinutes}
+            showLabels={phase === 'menu' && !roundQueue}
+            dailyDone={didToday}
+            dateLabel={new Date().toLocaleDateString('en-SG', { weekday: 'short', day: 'numeric', month: 'short' })}
+            onTea={() => { unlockAudio(); play('pour'); setPaused(true) }}
           />
         </div>
       )}
@@ -318,12 +473,15 @@ export default function Play() {
 
       <div ref={panel} tabIndex={-1} className="mt-8 outline-none" aria-label="Game">
         {paused && <BreathOverlay reduce={reduceMotion} onDone={() => setPaused(false)} />}
-        {phase === 'menu' && (
+        {roundQueue && <RapidRound queue={roundQueue} onFinish={finishRound} onQuit={() => setRoundQueue(null)} />}
+        {!roundQueue && phase === 'menu' && (
           <section className="space-y-6">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 className="font-display text-3xl font-extrabold">Choose a scenario</h2>
-                <p className="text-muted-foreground mt-1 text-lg">{done} of {scenarios.length} finished. Start anywhere. {quietSafe > 0 && <span className="font-semibold">{quietSafe} handled calmly and unaided.</span>}</p>
+                <p className="text-muted-foreground mt-1 text-lg">{done} of {scenarios.length} finished. Start anywhere. {quietSafe > 0 && <span className="font-semibold">{quietSafe} handled calmly and unaided.</span>} {medal && (
+                  <span className="ml-1 rounded-full bg-pause px-3 py-1 text-base font-bold text-primary" title={MEDAL_INFO[medal].text}>Medal: {MEDAL_INFO[medal].name}</span>
+                )}</p>
               </div>
               <Button size="lg" onClick={() => { const first = scenarios.find((s) => !results[s.id]) ?? scenarios[0]; start(first.id) }}>
                 {done === 0 ? 'Start the first one' : done === scenarios.length ? 'Play again' : 'Continue'} <ArrowRight />
@@ -337,6 +495,7 @@ export default function Play() {
                   <li>All money in this room is pretend. Mistakes here cost nothing, which is the point.</li>
                   <li>One message arrives at a time. Read it, breathe, tap any button in any order.</li>
                   <li>Nothing is uploaded. Your results live inside this browser only.</li>
+                  <li>Prefer the keyboard? Number keys pick choices; H is the hint, B the breathing pause.</li>
                 </ul>
               </div>
             )}
@@ -365,6 +524,40 @@ export default function Play() {
                 <Button variant="outline" onClick={() => start(dailyToday.id)}><RotateCcw /> Sit with it again</Button>
               </section>
             )}
+
+            <section className="bg-card flex flex-wrap items-center gap-4 rounded-2xl border-2 border-pause p-5 sm:p-6" aria-label="Rapid round">
+              <span aria-hidden className="bg-pause-soft text-primary grid size-14 shrink-0 place-items-center rounded-full text-3xl">⚡</span>
+              <div className="min-w-0 grow">
+                <h3 className="font-display text-2xl font-extrabold">Scam or safe — rapid round</h3>
+                <p className="text-lg">Ten messages, two buttons each, no clocks and no consequences. The round mixes in real messages on purpose — safety has to be recognisable too.</p>
+                <p className="text-muted-foreground mt-1 text-base">{rounds.length > 0 ? <><span className="font-semibold">Best so far: {bestScore} of 10.</span> Across {rounds.length} round{rounds.length > 1 ? 's' : ''}. Wrong calls return next round until they feel obvious.</> : 'No rounds yet. About two minutes, start and stop whenever.'}</p>
+              </div>
+              <Button size="lg" onClick={startRound}><Zap /> Play a rapid round <ArrowRight /></Button>
+            </section>
+
+            <section className="bg-card rounded-2xl border-2 p-5 sm:p-6" aria-label="On the radar" id="radar">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="font-display text-2xl font-extrabold">On our radar</h3>
+                <p className="text-muted-foreground text-base">What police flagged while these rooms were built · {RADAR_SEASON}</p>
+              </div>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {RADAR.map((r) => {
+                  const sc = scenarios.find((x) => x.id === r.scenarioId)
+                  return (
+                    <li key={r.label}>
+                      <button type="button" disabled={!sc} onClick={() => { if (sc) { setRoundQueue(null); start(sc.id) } }} className="hover:border-primary flex w-full items-start gap-3 rounded-xl border-2 p-4 text-left cursor-pointer disabled:cursor-default">
+                        <span aria-hidden className="bg-stop-soft text-stop mt-0.5 grid size-8 shrink-0 place-items-center rounded-full text-base font-black">!</span>
+                        <span>
+                          <span className="font-display block text-lg font-bold">{r.label}</span>
+                          <span className="text-muted-foreground block text-base">{r.blurb}</span>
+                          {sc && <span className="text-link block text-base font-bold underline underline-offset-4">Practise: {sc.title} →</span>}
+                        </span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
 
             <div className="flex flex-wrap items-center gap-2" aria-label="Filter scenarios">
               {(
@@ -407,7 +600,7 @@ export default function Play() {
           </section>
         )}
 
-        {phase === 'arrive' && scenario && (() => {
+        {!roundQueue && phase === 'arrive' && scenario && (() => {
           const { arrive, action, Icon } = DEVICE_COPY[scenario.device]
           return (
             <section className="bg-card max-w-2xl space-y-4 rounded-2xl border-2 p-6 sm:p-8">
@@ -455,7 +648,7 @@ export default function Play() {
           </section>
         )}
 
-        {phase === 'result' && scenario && result && (() => {
+        {!roundQueue && phase === 'result' && scenario && result && (() => {
           const choice = flatChoices(scenario.choices).find((c) => c.id === result.choiceId)!
           const tone = TONE[result.outcome]
           const last = scenarios.every((s) => results[s.id])
@@ -515,7 +708,7 @@ export default function Play() {
           )
         })()}
 
-        {phase === 'summary' && (
+        {!roundQueue && phase === 'summary' && (
           <section className="max-w-3xl space-y-6">
             <h2 className="font-display text-3xl font-extrabold">Your results</h2>
             {(() => {
@@ -531,6 +724,20 @@ export default function Play() {
                       ? 'You paused every time. Real messages are no harder than these.'
                       : 'Every scam in this room works on someone, every day. The habit that beats them all is the same: Don’t give. Don’t click. Verify.'}
                   </p>
+                  <div className="flex flex-wrap items-center gap-3 border-t-2 pt-3">
+                    {medal && (
+                      <span className="bg-pause rounded-full px-4 py-1.5 text-base font-black text-primary" title={MEDAL_INFO[medal].text}>🏅 {MEDAL_INFO[medal].name}</span>
+                    )}
+                    {rounds.length > 0 && <span className="bg-secondary rounded-full px-4 py-1.5 text-base font-semibold">Rapid rounds: {rounds.length} · best {bestScore}/10</span>}
+                    {lastWrong.length > 0 && (
+                      <span className="text-muted-foreground text-base">Last round, the tricky ones:{' '}
+                        {lastWrong.map((id) => scenarioById(id)).filter(Boolean).map((s, n) => (
+                          <button key={s!.id} type="button" onClick={() => start(s!.id)} className="text-link font-bold underline cursor-pointer">{n > 0 && ', '}{s!.title}</button>
+                        ))}
+                      </span>
+                    )}
+                  </div>
+                  {medal && <p className="text-muted-foreground text-base italic">{MEDAL_INFO[medal].text}</p>}
                 </div>
               )
             })()}

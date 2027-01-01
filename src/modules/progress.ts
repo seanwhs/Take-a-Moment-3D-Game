@@ -1,8 +1,8 @@
 import { achievements, type Achievement } from './data'
 const KEY='tam-v2-progress'
-export type Attempt={scenarioId:string;safe:boolean;date:string;source?:'practice'|'pause-room';label?:string}
-export type Progress={attempts:Attempt[];completedLessons:string[];completedCourses:string[];checklist:string[];daily:string[]}
-const empty:Progress={attempts:[],completedLessons:[],completedCourses:[],checklist:[],daily:[]}
+export type Attempt={scenarioId:string;safe:boolean;date:string;source?:'practice'|'pause-room'|'rapid';label?:string}
+export type Progress={attempts:Attempt[];completedLessons:string[];completedCourses:string[];checklist:string[];daily:string[];roundsPlayed?:number;roundsBest?:number}
+const empty:Progress={attempts:[],completedLessons:[],completedCourses:[],checklist:[],daily:[],roundsPlayed:0,roundsBest:0}
 /** A clean slate — for initial render and for the reset button. */
 export const freshProgress=():Progress=>({attempts:[],completedLessons:[],completedCourses:[],checklist:[],daily:[]})
 export function getProgress():Progress{try{const raw=localStorage.getItem(KEY);return raw?{...empty,...JSON.parse(raw)}:empty}catch{return empty}}
@@ -23,6 +23,8 @@ export function metricValue(a:Achievement,p:Progress):number{
     case 'lessons': return p.completedLessons.length
     case 'courses': return p.completedCourses.length
     case 'dailyDays': return new Set(p.daily ?? []).size
+    case 'roundsPlayed': return p.roundsPlayed ?? 0
+    case 'roundsBest': return p.roundsBest ?? 0
     default: return 0
   }
 }

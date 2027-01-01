@@ -1,8 +1,63 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { RoundedBox } from '@react-three/drei'
 import * as THREE from 'three'
 import type { Device } from './types'
+
+
+/**
+ * Little paper signs standing in the room. Drawn on a 2D canvas, so they use the
+ * same fonts as the page and no network fetches — reliable on weak connections.
+ */
+function makeLabelTexture(text: string, tone: 'ink' | 'go' | 'stop' | 'pause') {
+  const pad = 26
+  const fsz = 64
+  const c = document.createElement('canvas')
+  const ctx = c.getContext('2d')!
+  const font = `700 ${fsz}px "Atkinson Hyperlegible Next", system-ui, sans-serif`
+  ctx.font = font
+  const w = Math.ceil(ctx.measureText(text).width) + pad * 2
+  const h = fsz + pad * 2
+  c.width = w; c.height = h
+  const colors: Record<string, [string, string, string]> = {
+    ink: ['rgba(251,252,253,0.94)', '#22405c', '#b6c4d0'],
+    go: ['rgba(225,243,234,0.96)', '#0e5a39', '#2fa36b'],
+    stop: ['rgba(252,233,230,0.96)', '#8f1f16', '#d6372b'],
+    pause: ['rgba(255,243,209,0.96)', '#7a5a10', '#d99e1f'],
+  }
+  const [bg, fg, bd] = colors[tone]
+  ctx.fillStyle = bg
+  const r = h / 2
+  ctx.beginPath()
+  if (typeof ctx.roundRect === 'function') ctx.roundRect(0, 0, w, h, r)
+  else ctx.rect(0, 0, w, h)
+  ctx.fill()
+  ctx.strokeStyle = bd; ctx.lineWidth = 6
+  ctx.beginPath()
+  if (typeof ctx.roundRect === 'function') ctx.roundRect(3, 3, w - 6, h - 6, r - 3)
+  else ctx.rect(3, 3, w - 6, h - 6)
+  ctx.stroke()
+  ctx.font = font
+  ctx.fillStyle = fg
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'middle'
+  ctx.fillText(text, w / 2, h / 2 + 4)
+  const tex = new THREE.CanvasTexture(c)
+  tex.anisotropy = 4
+  void document.fonts?.ready.then(() => { tex.needsUpdate = true })
+  return { tex, aspect: w / h }
+}
+
+function Tag({ position, text, width, tone = 'ink', facing = 0 }: { position: [number, number, number]; text: string; width?: number; tone?: 'ink' | 'go' | 'stop' | 'pause'; facing?: number }) {
+  const { tex, aspect } = useMemo(() => makeLabelTexture(text, tone), [text, tone])
+  const w = width ?? 0.62
+  return (
+    <mesh position={position} rotation-y={facing}>
+      <planeGeometry args={[w, w / aspect]} />
+      <meshBasicMaterial map={tex} transparent depthWrite={false} />
+    </mesh>
+  )
+}
 
 const C = {
   wall: '#e6eef3', back: '#c5d6e0', floor: '#b48f66', slab: '#7d6247', rug: '#9fb6c8',
@@ -23,6 +78,14 @@ interface SceneProps {
   onDevice: (d: Device) => void
   /** Minutes from midnight, taken from the scenario's own clock ("10:55 pm" → 23:55-ish). */
   minutes: number | null
+  /** Paper name tags in the room: shown on the menu, hidden during play. */
+  showLabels: boolean
+  /** Has today's pause been kept? The wall calendar gets a green tick. */
+  dailyDone: boolean
+  /** e.g. "Tue 30 Dec" — the calendar's own date. */
+  dateLabel: string
+  /** Clicking the tea cup calls the breathing pause. */
+  onTea: () => void
 }
 
 /** 0 = dark of night, 1 = full day. Dawn 06:00–08:00, dusk 17:00–19:30. */
@@ -205,9 +268,9 @@ function Cat({ threat, reduce, position }: { threat: boolean; reduce: boolean; p
   )
 }
 
-function Device({ name, active, reduce, onDevice, children, position }: {
+function Device({ name, active, reduce, onDevice, children, position, tag }: {
   name: Device; active: boolean; reduce: boolean; onDevice: (d: Device) => void
-  children: React.ReactNode; position: [number, number, number]
+  children: React.ReactNode; position: [number, number, number]; tag?: string
 }) {
   const ring = useRef<THREE.Mesh>(null)
   useFrame(({ clock }) => {
@@ -226,6 +289,7 @@ function Device({ name, active, reduce, onDevice, children, position }: {
       onPointerOut={() => { document.body.style.cursor = '' }}
     >
       {children}
+      {active && tag && <Tag position={[0, 0.42, 0]} text={tag} width={0.56} tone="pause" />}
       <mesh ref={ring} rotation-x={-Math.PI / 2} position={[0, 0.02, 0]} visible={false}>
         <ringGeometry args={[0.38, 0.46, 40]} />
         <meshBasicMaterial color={C.amber} transparent opacity={0.8} />
@@ -305,7 +369,7 @@ function Landline({ active, reduce }: { active: boolean; reduce: boolean }) {
 const STAGE_GREY = new THREE.Color('#8896a2')
 const STAGE_ON = { amber: new THREE.Color(C.pause), red: new THREE.Color(C.stop) }
 const BLACK = new THREE.Color('#000000')
-function StageLights({ lit, tone }: { lit: number; tone: 'amber' | 'red' }) {
+function StageLights({ lit, tone, showLabels }: { lit: number; tone: 'amber' | 'red'; showLabels: boolean }) {
   const meshes = [useRef<THREE.Mesh>(null), useRef<THREE.Mesh>(null), useRef<THREE.Mesh>(null), useRef<THREE.Mesh>(null), useRef<THREE.Mesh>(null)]
   const progress = useEased(lit, 2.2)
   useFrame(({ clock }) => {
@@ -330,9 +394,14 @@ function StageLights({ lit, tone }: { lit: number; tone: 'amber' | 'red' }) {
           <meshStandardMaterial color={STAGE_GREY} emissiveIntensity={0} />
         </mesh>
       ))}
+      {showLabels && STAGE_NAMES.map((n, i) => (
+        <Tag key={n} position={[i * 0.48, -0.34, 0.02]} text={n} width={0.42} />
+      ))}
     </group>
   )
 }
+
+const STAGE_NAMES = ['Hook', 'Pressure', 'Doorway', 'Harvest', 'Cash out']
 
 /** Wall clock that actually runs — the room lives quietly in the background. */
 function Clock({ time }: { time: { seconds: number; minutes: number } }) {
@@ -361,7 +430,7 @@ function Clock({ time }: { time: { seconds: number; minutes: number } }) {
 }
 
 /** Savings jar that pulses softly when pretend money leaves. */
-function Jar({ ratio }: { ratio: number }) {
+function Jar({ ratio, label }: { ratio: number; label: boolean }) {
   const level = useEased(Math.max(0.02, 0.26 * Math.min(1, Math.max(0, ratio))), 2.2)
   const inner = useRef<THREE.Mesh>(null)
   const pop = useRef(0)
@@ -385,6 +454,25 @@ function Jar({ ratio }: { ratio: number }) {
       <mesh ref={inner}><cylinderGeometry args={[0.12, 0.12, 0.26, 24]} /><meshStandardMaterial color="#e8b92f" metalness={0.5} roughness={0.35} /></mesh>
       {/* a coin resting on top */}
       <mesh position={[0.05, 0.31, 0.03]}><cylinderGeometry args={[0.035, 0.035, 0.012, 12]} /><meshStandardMaterial color="#d9a41f" metalness={0.6} roughness={0.3} /></mesh>
+      {label && <Tag position={[0, 0.52, 0]} text="Savings kept" width={0.48} tone="pause" />}
+    </group>
+  )
+}
+
+/** Wall calendar: today’s date, and a green tick once the daily pause is kept. */
+function Calendar({ dateLabel, done }: { dateLabel: string; done: boolean }) {
+  return (
+    <group position={[2.78, 2.32, -2.89]}>
+      <mesh><boxGeometry args={[0.5, 0.56, 0.03]} /><meshStandardMaterial color="#fbfbf6" /></mesh>
+      <mesh position={[0, 0.21, 0.017]}><boxGeometry args={[0.5, 0.14, 0.008]} /><meshStandardMaterial color={C.stop} /></mesh>
+      <Tag position={[0, 0.21, 0.03]} text={dateLabel.split(' ')[0]} width={0.3} tone="stop" />
+      <Tag position={[0, -0.02, 0.03]} text={dateLabel.split(' ').slice(1).join(' ')} width={0.42} />
+      {done && (
+        <mesh position={[0, -0.19, 0.03]}>
+          <circleGeometry args={[0.075, 20]} />
+          <meshBasicMaterial color={C.go} />
+        </mesh>
+      )}
     </group>
   )
 }
@@ -502,8 +590,11 @@ function Room({ s }: { s: SceneProps }) {
         <mesh position={[0, 1.5, 0]}><sphereGeometry args={[0.24, 16, 16]} /><meshStandardMaterial color="#1a2430" transparent opacity={0} /></mesh>
       </group>
 
-      <StageLights lit={s.lit} tone={s.litTone} />
+      <StageLights lit={s.lit} tone={s.litTone} showLabels={s.showLabels} />
       <Clock time={clockTime} />
+      <Calendar dateLabel={s.dateLabel} done={s.dailyDone} />
+      {s.showLabels && <Tag position={[1.9, 1.98, -2.88]} text="The room’s clock" width={0.5} />}
+      {s.showLabels && <Tag position={[0, 3.02, -2.86]} text="How far a scam gets if you don’t pause" width={1.7} />}
 
       {/* fridge with the child's drawing */}
       <group position={[3.0, 1.05, -2.3]}>
@@ -512,6 +603,10 @@ function Room({ s }: { s: SceneProps }) {
         {[C.stop, C.pause, C.go].map((c, i) => (
           <mesh key={c} position={[0, 0.3 - i * 0.2, 0.465]}><planeGeometry args={[0.4, 0.13]} /><meshStandardMaterial color={c} /></mesh>
         ))}
+        {['Don’t give.', 'Don’t click.', 'Verify.'].map((txt, i) => (
+          <Tag key={txt} position={[0, 0.3 - i * 0.2, 0.475]} text={txt} width={0.34} tone={i === 2 ? 'go' : 'ink'} />
+        ))}
+        {s.showLabels && <Tag position={[0, 1.22, 0.46]} text="The fridge drawing" width={0.55} />}
         {/* a magnet or two */}
         <mesh position={[-0.38, 0.85, 0.456]}><circleGeometry args={[0.045, 12]} /><meshStandardMaterial color={C.stop} /></mesh>
         <mesh position={[0.34, -0.55, 0.456]}><circleGeometry args={[0.045, 12]} /><meshStandardMaterial color={C.go} /></mesh>
@@ -523,13 +618,13 @@ function Room({ s }: { s: SceneProps }) {
         {[[-1.15, -0.5], [1.15, -0.5], [-1.15, 0.5], [1.15, 0.5]].map(([x, z]) => (
           <mesh key={`${x}${z}`} position={[x, 0.37, z]} castShadow><cylinderGeometry args={[0.05, 0.05, 0.75, 10]} /><meshStandardMaterial color={C.wood} /></mesh>
         ))}
-        <Device name="phone" position={[-0.55, 0.8, 0.1]} active={s.device === 'phone'} reduce={s.reduceMotion} onDevice={s.onDevice}>
+        <Device name="phone" position={[-0.55, 0.8, 0.1]} active={s.device === 'phone'} reduce={s.reduceMotion} onDevice={s.onDevice} tag="Tap the phone">
           <Phone active={s.device === 'phone'} reduce={s.reduceMotion} />
         </Device>
-        <Device name="laptop" position={[0.35, 0.8, -0.1]} active={s.device === 'laptop'} reduce={s.reduceMotion} onDevice={s.onDevice}>
+        <Device name="laptop" position={[0.35, 0.8, -0.1]} active={s.device === 'laptop'} reduce={s.reduceMotion} onDevice={s.onDevice} tag="Tap the laptop">
           <Laptop active={s.device === 'laptop'} reduce={s.reduceMotion} />
         </Device>
-        <Jar ratio={s.savingsRatio} />
+        <Jar ratio={s.savingsRatio} label={s.showLabels} />
         {/* a cup of tea, always warm */}
         <group position={[-0.1, 0.8, 0.4]}>
           <mesh position={[0, 0.05, 0]}><cylinderGeometry args={[0.06, 0.05, 0.1, 14]} /><meshStandardMaterial color="#e8eef2" /></mesh>
@@ -542,7 +637,7 @@ function Room({ s }: { s: SceneProps }) {
       <group position={[-2.7, 0, -1.6]}>
         <mesh position={[0, 0.55, 0]} castShadow><cylinderGeometry args={[0.38, 0.38, 0.06, 24]} /><meshStandardMaterial color={C.wood} /></mesh>
         <mesh position={[0, 0.27, 0]} castShadow><cylinderGeometry args={[0.05, 0.05, 0.55, 10]} /><meshStandardMaterial color={C.wood} /></mesh>
-        <Device name="landline" position={[0, 0.58, 0]} active={s.device === 'landline'} reduce={s.reduceMotion} onDevice={s.onDevice}>
+        <Device name="landline" position={[0, 0.58, 0]} active={s.device === 'landline'} reduce={s.reduceMotion} onDevice={s.onDevice} tag="Answer the landline">
           <Landline active={s.device === 'landline'} reduce={s.reduceMotion} />
         </Device>
       </group>

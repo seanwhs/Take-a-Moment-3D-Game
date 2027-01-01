@@ -1,0 +1,69 @@
+{
+  "id": "gas-officer",
+  "order": 17.7,
+  "title": "The meter man coming today",
+  "device": "landline",
+  "channel": "Incoming call",
+  "from": "“Utility service office”",
+  "time": "9:50 am",
+  "message": "Emergency meter audit in your block today. A technician will visit at 2 pm. Your valve fails the new standard — replacement parts must be paid at any convenience-store kiosk by 6 pm, or the gas is switched off on Friday.",
+  "genuine": false,
+  "reach": 4,
+  "hint": "Audits are scheduled over weeks, on paper and in your account — never sold in an afternoon through a kiosk.",
+  "flags": [
+    "Authority",
+    "Threat of loss",
+    "Urgency",
+    "Kiosk or voucher payment"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Go to the kiosk before 6 pm and pay the S$180 like instructed.",
+      "outcome": "risky",
+      "loss": 180,
+      "feedback": "The kiosk voucher codes went straight to a stranger’s phone. No technician came at 2 pm — real utility work is arranged by letter and by staff you can check, and utilities do not collect part fees through gift racks."
+    },
+    {
+      "id": "b",
+      "label": "Hang up and ring the utility company on the number printed on my paper bill.",
+      "outcome": "safe",
+      "feedback": "No audit exists for your block. The number on your own bill is the one asset the call could not forge — the only door worth using is the one already in your hand."
+    },
+    {
+      "id": "c",
+      "label": "Let the technician in at 2 pm just to look at the meter.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "Looking is the point: while one man talks in the kitchen, the second learns where things are kept, or “borrows your phone to log the reading” — from which the transfer app is opened. Uniforms are the cheapest costume in the trade.",
+      "then": {
+        "stage": 3,
+        "message": "At the door, two men in neat vests: one to inspect, one to photograph the valve “for the file”. They say you can also pay on the spot by bank transfer, and would you lend your phone so the system pings them directly with the payment.",
+        "choices": [
+          {
+            "id": "c1",
+            "label": "Lend the phone — they only need to confirm the payment.",
+            "outcome": "risky",
+            "loss": 460,
+            "feedback": "Borrowed phones are handed back with more than a file opened: the banking app was entered with your face unlock while you “went to fetch the pen”, and that pen trip is what the whole choreography was about."
+          },
+          {
+            "id": "c2",
+            "label": "“I will ring the utility myself to confirm you are real” — close the door, make the call.",
+            "outcome": "safe",
+            "feedback": "Genuine workers welcome that call; a pause is free for the honest and fatal for the fake. The lift of the handset is the strongest door you own."
+          }
+        ]
+      }
+    },
+    {
+      "id": "d",
+      "label": "Message the block’s residents’ group: is anyone else getting this call?",
+      "outcome": "ok",
+      "feedback": "Good instinct — a sweep across one block is how these campaigns are shaped. When twelve neighbours answer “same call, different names”, the report writes itself: pass it on to ScamShield and the utility."
+    }
+  ],
+  "analysis": "Doorstep and utility-audit scams blend a cold call with a knock. The tells are the payment route — kiosks, vouchers, transfers to unfamiliar accounts — and the schedule: real infrastructure work is announced in weeks on paper and inside your own utility account, not sold today in an afternoon.",
+  "safeAction": "No entry, no payment until you have called the utility yourself using the number on your bill. Real visits confirm across two channels at once; fake ones collapse on the second.",
+  "chapter": "fake-messages-links-and-qr-codes"
+}

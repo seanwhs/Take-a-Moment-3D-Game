@@ -16,6 +16,10 @@ export type SoundName =
   | 'coin'
   | 'bell'
   | 'chime-up'
+  | 'round-right'
+  | 'round-wrong'
+  | 'pour'
+  | 'page'
 
 let ctx: AudioContext | null = null
 let master: GainNode | null = null
@@ -127,6 +131,20 @@ function playOnce(name: Exclude<SoundName, 'ring-landline'>) {
       break
     case 'chime-up': // small celebration (summary screen)
       ;[523, 659, 784, 1047].forEach((f, i) => tone(f, t + i * 0.13, 0.5, 'triangle', 0.14))
+      break
+    case 'round-right': // quiet woodblock tick — a good call in the rapid round
+      tone(1047, t, 0.07, 'triangle', 0.12)
+      tone(1319, t + 0.06, 0.09, 'triangle', 0.07)
+      break
+    case 'round-wrong': // low and soft, never blaming
+      tone(392, t, 0.22, 'sine', 0.14, 330)
+      break
+    case 'pour': // the tea: a warm breath of sound for the breathing pause
+      noiseBurst(t, 0.5, 0.05, 900)
+      tone(659, t + 0.1, 0.4, 'sine', 0.06, 587)
+      break
+    case 'page': // turning to the next card
+      noiseBurst(t, 0.14, 0.05, 2200)
       break
   }
 }

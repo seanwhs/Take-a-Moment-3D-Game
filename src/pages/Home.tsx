@@ -64,7 +64,7 @@ export default function Home() {
         <h2 id="journey-h" className="font-display text-3xl font-extrabold">Your safety journey</h2>
         <p className="mt-2 max-w-2xl text-lg text-muted-foreground">Practise real-life decisions, learn at your pace and build a family plan. Your progress stays on this device.</p>
         <div className="mt-5 grid gap-4 grid-cols-[repeat(auto-fill,minmax(15rem,1fr))]">
-          {[['/play','The Pause Room (3D)','Thirty-two live messages, pretend money, zero shame.'],['/practice','Scenario practice','Quick everyday situations with instant feedback.'],['/academy','Safety Academy','Six modules with real lessons — each ends in a summary, a cheat sheet, and practice.'],['/family','Family Safety','Create a shared plan to verify urgent requests.'],['/glossary','Scam dictionary','The tricks, named in plain words.'],['/progress','My Progress','Review your practice and achievements.']].map(([to,title,desc])=><Link key={to} to={to} className="rounded-xl border-2 bg-card p-5 no-underline transition hover:border-primary"><span className="block text-lg font-bold">{title}</span><span className="mt-2 block text-sm text-muted-foreground">{desc}</span><span className="mt-4 block font-bold text-link">Explore →</span></Link>)}
+          {[['/play','The Pause Room (3D)','Forty-nine live messages, a rapid round, pretend money, zero shame.'],['/practice','Scenario practice','Quick everyday situations with instant feedback.'],['/academy','Safety Academy','Six modules with real lessons — each ends in a summary, a cheat sheet, and practice.'],['/family','Family Safety','Create a shared plan to verify urgent requests.'],['/glossary','Scam dictionary','The tricks, named in plain words.'],['/progress','My Progress','Review your practice and achievements.']].map(([to,title,desc])=><Link key={to} to={to} className="rounded-xl border-2 bg-card p-5 no-underline transition hover:border-primary"><span className="block text-lg font-bold">{title}</span><span className="mt-2 block text-sm text-muted-foreground">{desc}</span><span className="mt-4 block font-bold text-link">Explore →</span></Link>)}
         </div>
       </section>
 
@@ -86,7 +86,7 @@ export default function Home() {
         <div className="bg-card grid gap-6 rounded-2xl border-2 p-7 sm:p-10 md:grid-cols-[1.4fr_1fr] md:items-center">
           <div className="space-y-3">
             <h2 className="font-display text-3xl font-extrabold">Practise in The Pause Room</h2>
-            <p className="text-lg">A small 3D game with {scenarios.length} scenarios — texts, calls and chats, some genuine, most not. A message arrives and you decide what to do. The money is pretend, so mistakes cost nothing and teach a lot.</p>
+            <p className="text-lg">A small 3D game with {scenarios.length} scenarios — texts, calls and chats, some genuine, most not. A message arrives and you decide what to do. Prefer speed? The rapid round is ten snap judgements, no clocks. The money is pretend, so mistakes cost nothing and teach a lot.</p>
           </div>
           <div className="flex flex-col items-start gap-3 md:items-end md:justify-self-end">
             <Button asChild size="lg"><Link to="/play">Play the game <ArrowRight /></Link></Button>

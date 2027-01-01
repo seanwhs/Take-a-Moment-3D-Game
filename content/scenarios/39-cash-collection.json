@@ -1,0 +1,44 @@
+{
+  "id": "cash-collection",
+  "order": 16.5,
+  "title": "The officer at the door",
+  "device": "landline",
+  "channel": "Incoming call",
+  "from": "“CID — commercial affairs”",
+  "time": "3:20 pm",
+  "message": "This is the police commercial office. Your identity was used in a laundering case at the border. Your savings must not move through any bank app — that leaks the investigation. An officer will collect your cash and gold at 5 pm for forensic sealing and return everything when the case closes. Tell no one.",
+  "genuine": false,
+  "reach": 5,
+  "hint": "When has a police officer ever needed paper from your home — and asked you to keep it from your own family while doing it?",
+  "flags": ["Authority", "Do not tell anyone", "Threat of arrest", "Cash handover"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Put the cash and the gold bangles in a bag by the door.",
+      "outcome": "risky",
+      "loss": 5200,
+      "feedback": "A polite man with a fake card took the bag at twenty past five. No case exists, no sealing happens, and nothing returns — the handover is chosen precisely because it leaves no transfer trail for a bank to reverse."
+    },
+    {
+      "id": "b",
+      "label": "Ask for a case number, hang up, then phone the police helpline I find myself.",
+      "outcome": "safe",
+      "feedback": "The real police checked the number in their system: nothing. A genuine case is confirmed by calling them — never welcomed by staying on their line. Your bag stayed closed."
+    },
+    {
+      "id": "c",
+      "label": "Say yes for now, then call my son tonight before anyone comes.",
+      "outcome": "ok",
+      "feedback": "The phone call was the entire defence, and you made it late but made it. The secrecy window is the weakness — but “sleep on it” is only a plan; the collection is scheduled for five."
+    },
+    {
+      "id": "d",
+      "label": "Agree to cooperate if they let me ring back the number printed on my old police liaison letter.",
+      "outcome": "safe",
+      "feedback": "The voice changes the moment you mention any channel you found yourself. Authority that survives your verification is worth answering; authority that flees from it was only borrowed."
+    }
+  ],
+  "analysis": "Police flagged this shift in 2026: after the fear call, a “courier” collects cash, gold or valuables at the doorstep — an attempt to keep money moving outside of bank records, and one that has already caned its first offenders. There is no forensic sealing, no safe account, and no legitimate investigation conducted over a victim’s landline in secret.",
+  "safeAction": "Hang up, and call the police themselves on a number you found — not one you were given. Nothing the “officer” asked for leaves your house, and no honest family member will blame you for asking.",
+  "chapter": "impersonation-borrowed-authority-and-affection"
+}

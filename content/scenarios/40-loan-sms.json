@@ -1,0 +1,68 @@
+{
+  "id": "loan-sms",
+  "order": 16.9,
+  "title": "The loan already approved",
+  "device": "phone",
+  "channel": "SMS",
+  "from": "+65 8•• •• 902",
+  "time": "10:20 am",
+  "message": "APPROVED: S$15,000 credit line, 1.8% p.a., straight to your bank, no credit check. Loyalty offer — first S$300 waiver ends in 30 minutes. Reply YES.",
+  "genuine": false,
+  "reach": 4,
+  "hint": "Money lenders who are licensed do not need to advertise on your mobile like this — and no legitimate loan is released by a message asking you to hurry.",
+  "flags": [
+    "Urgency",
+    "Approval out of nowhere",
+    "Fees before money released"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Reply YES — the rate is good and I could genuinely use some of it.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "Warmth arrives instantly, a form arrives slower, and the money moves the other way first:",
+      "then": {
+        "stage": 3,
+        "message": "“Congratulations. Just a S$280 stamping + insurance fee to release the S$15,000 today. Pay to this account and the loan team will call within the hour. If it is easier, a small deposit also lifts your limit.”",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Pay the S$280 — it is nothing against S$15,000.",
+            "outcome": "risky",
+            "loss": 280,
+            "feedback": "Now the file needs a “rapid-disbursement upgrade”. Lenders who truly had S$15,000 would simply deduct the fee from it. A loan that costs money before it arrives was never an offer — it is a bill."
+          },
+          {
+            "id": "a2",
+            "label": "Stop paying, tell them to forget it, block.",
+            "outcome": "safe",
+            "feedback": "Your name is on their list as one who answered, so the calls will try other numbers and gentler faces. Blocking and reporting is how the list burns instead of grows."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Ignore, block the number and report it.",
+      "outcome": "safe",
+      "feedback": "Clean exit. Loan ads by SMS from mobile numbers are a strong flag in themselves — contact for unlicensed lending is illegal on their side, which is exactly why they must knock by text."
+    },
+    {
+      "id": "c",
+      "label": "Look the firm’s name up on the regulator’s licensed-lenders list.",
+      "outcome": "ok",
+      "feedback": "The checking habit is right — and there is something to find: real firms pay for proper advertising. If the name is absent, or a real name is being borrowed, the answer was already in the text message’s cheapness."
+    },
+    {
+      "id": "d",
+      "label": "Reply anyway — what is the harm in seeing the terms.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The reply is the harm. A live number, one who negotiates, one who answered a first text — you have become a lead worth calling all month. Scammers cannot read minds, so they read lists, and you just wrote your name on one."
+    }
+  ],
+  "analysis": "Loan scams were a top-ten type in 2026 — “pre-approved” credit with no check, then an advance fee to release it: stamping, insurance, upgrade, tax. The money never exists; the fees do. Some of this machine also runs as unlicensed lending with a nastier collection stage afterwards.",
+  "safeAction": "Loans are arranged at a licensed firm’s office or verified website, through your own door. Any fee that must be paid before a loan is released ends the conversation.",
+  "chapter": "fake-messages-links-and-qr-codes"
+}

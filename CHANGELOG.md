@@ -2,6 +2,62 @@
 
 Plain-language log of what changed in this repository. Newest first.
 
+## 2.4.0 — The big practice expansion (January 2027)
+
+The room, the dictionary and the checker all grew, aimed squarely at what police flagged
+during late 2026, especially for older adults and their families (SPF Mid-Year Scam &
+Cybercrime Brief, 26 Aug 2026; FTC/FBI senior-AI-fraud advisories; ScamShield alerts).
+
+1. **Seventeen new scenarios — 32 → 49.** The two biggest 2026 patterns now have a room each:
+   **investment learning groups** (fake WhatsApp mentors + applause, the year’s costliest scam)
+   and **e-commerce pre-orders** (deposit-then-fees for cards and collectables, the most common
+   scam type). Also new: hijacked WhatsApp friends asking for emergency loans, task-and-like
+   jobs that take deposits to “unlock” work, insurance-policy pressure calls (three-turn),
+   a fake billing pop-up, “safety account” cash collections brought to the doorstep, meter-man
+   entry scams, PayNow charity bait in family groups, approval-prompt fatigue (a whole scenario
+   of approve/decline), SIM-swap loan bait, one-ring missed-call bait, a free seminar lunch —
+   and a **money-mule job** (so the room shows how losses actually move). Plus two *genuine*
+   messages — “the message that checks itself” and a refund that needs nothing — to keep
+   fear from becoming the reflex.
+2. **“Scam or safe” rapid round.** Ten quick judgements — no money, no timer, no shame — built
+   from all 49 scenarios (mixing in the genuine ones on purpose), replayable forever, and every
+   wrong call is **re-queued** into your next round until it becomes obvious. Rounds you finish are kept
+   locally (the last fifty), with your best score always one glance away on the menu. Best
+   streaks within a round count toward the site-wide achievements.
+3. **Two new achievements** for the round (**Quick Draw, Calm Face** — three of them;
+   **Sharp Eye** — a 9/10 round). Progress pages now count rapid rounds.
+4. **A “first instincts” breathing pause in the room itself** — the teacup is now clickable:
+   tap it any evening and the same 10-second pause that follows a message arrives in your face,
+   with its own warm “pour” sound. The tea is always a door back to calm.
+5. **On our radar.** The menu tells you plainly which scams police highlighted in mid-2026 and
+   *links straight to the room for each* — the 2026 “live” data lives inside the content of the
+   site, no network needed.
+6. **A new academy lesson for caregivers and families** on AI voice-cloning fraud targeting
+   grandparent scams, with the code-word routine, “don’t trust your ears” practice tips and the
+   hang-up-and-call-back script. Plus, in the fundamentals module, a fresh plain-language lesson
+   summarising **what is happening now** (2026 trends) and what to do about it.
+7. **The message checker learned 8 new warning patterns**: task/loot jobs, pre-order/collectable
+   deposits, approval prompts, impersonation-style family asks, cash-handover / doorstep, fake
+   charity, pre-approved loan bait, and money through your own account. Every pattern points at
+   its dictionary entry.
+8. **Seven new plain-English Scam Dictionary entries** — pre-order/fake-listing, one-ring call,
+   approval-prompt pressure, fake charity appeal, doorstep authority, tech-support pop-up and loan advance-fee — plus the dictionary’s auto-matching of warning flags was rewritten and
+   broadened, so more chips like *“Money through your account”* or *“Group pressure”* now link
+   straight to their names.
+9. **Live in-scene coaching.** The wall now shows its five stages labelled (“Hook … Cash out”)
+   when you pick a room; a small wall **calendar** shows today and turns green when the day’s
+   pause is kept; fridge notes carry the three rules; the savings jar is labelled; landline,
+   phone and laptop announce themselves; and choosing an option that moves the scam
+   **advances the wall lights mid-scenario** (a fake escalation, shown honestly), so you watch
+   the machine climb while you read.
+10. **Medals.** Your Play summary quietly awards a bronze/silver/gold “Pause Room” badge for
+    play depth, unprompted calls and a strong rapid round; a new keyboard layer (1–4 pick
+    choices, H hint, B a moment) rounds out the room for anyone who prefers hands to mouse.
+
+Everything stays local-first: same no-upload rules, fonts drawn on canvas (no images),
+Web Audio–only sounds, and the reduced-motion / text-only escape hatches were extended, not
+just re-labelled. Same stack, still no new dependencies.
+
 ## 2.3.4 — Scammer motives, where they teach (December 2026)
 
 - The header keeps one short, unchanging reminder (a pause is your superpower) —

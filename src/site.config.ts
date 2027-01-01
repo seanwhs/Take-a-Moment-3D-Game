@@ -20,6 +20,7 @@ export const siteConfig = {
     { name: 'ScamShield Helpline', number: '1799', tel: '1799', note: 'Open 24 hours. Ask if a message or call is a known scam.', site: 'https://www.scamshield.gov.sg' },
     { name: 'Police Hotline', number: '1800-255-0000', tel: '18002550000', note: 'To report a scam or get advice.', site: 'https://www.police.gov.sg' },
     { name: 'Police report online', number: '', tel: '', note: 'If you lost money or details, lodge a report from home.', site: 'https://www.police.gov.sg/e-services/lodge-police-report' },
+    { name: 'National Mindline', number: '1771', tel: '1771', note: '24-hour emotional support. Being scammed hurts more than most things; shame and panic are treatable, and you are not the first.', site: 'https://www.imher.gov.sg/mental-health-matters/national-mindline' },
   ],
   // Reporting contacts outside Singapore. Checked December 2026. Confirm before each release.
   overseas: [

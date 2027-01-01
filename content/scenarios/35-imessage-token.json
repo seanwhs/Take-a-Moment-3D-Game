@@ -1,0 +1,70 @@
+{
+  "id": "imessage-token",
+  "order": 14.9,
+  "title": "The blue bubble",
+  "device": "phone",
+  "channel": "iMessage",
+  "from": "redelivery@parcel-notice.icu",
+  "time": "9:18 am",
+  "message": "Delivery attempt failed — unit number missing. Set a new delivery time within 12 hours by paying the S$0.99 redelivery fee: [link]",
+  "genuine": false,
+  "reach": 5,
+  "hint": "Blue bubbles feel personal, but this one came from an email address, not a courier. Would a delivery firm send a payment link to a stranger?",
+  "flags": ["Unexpected", "Link you don’t know", "Mild pressure"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Open the link and type the card — it is only 99 cents and the parcel matters.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The page copies your courier’s website exactly, because it is a copy. Your card details are taken the moment you press pay.",
+      "then": {
+        "stage": 4,
+        "message": "A minute later your phone buzzes: your bank’s approval screen. “New card added to a Google Pay wallet — Singapore, Changi. Approve if this is you.”",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Approve it — the courier said it is needed to finish payment.",
+            "outcome": "risky",
+            "loss": 480,
+            "feedback": "That approval did not pay 99 cents. It signed your card into a stranger’s phone. Purchases begin before you finish reading this."
+          },
+          {
+            "id": "a2",
+            "label": "Decline, then ring the bank on the number printed on my card.",
+            "outcome": "safe",
+            "feedback": "Declining closed the door you had cracked open. Because you called the bank yourself, the card was frozen within minutes. Cost: a scare. Lesson: an approval you did not start is an OTP wearing different clothes."
+          },
+          {
+            "id": "a3",
+            "label": "Call the number on the “courier” page and ask them about it.",
+            "outcome": "risky",
+            "loss": 210,
+            "feedback": "The number on a fake page reaches the same people who made the page. They will say they are from the bank’s fraud team now. The story never ends in your favour — that is what makes it a story."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Open the courier’s own app, or the shop’s order page, and check there.",
+      "outcome": "safe",
+      "feedback": "Nothing is waiting for you, because nothing was ever held. The parcel lives or dies inside the apps you chose yourself — never inside a message’s link."
+    },
+    {
+      "id": "c",
+      "label": "Forward the message to my daughter and ask if it looks real.",
+      "outcome": "ok",
+      "feedback": "Asking someone is never the wrong move — the message will come back labelled fake within minutes. Just know that the check itself (the courier’s app or order page) takes the same two minutes alone."
+    },
+    {
+      "id": "d",
+      "label": "Ignore, block the sender, report junk.",
+      "outcome": "safe",
+      "feedback": "A tidy exit. In 2026 this wave rode on iMessage specifically — police named it by name — and blocking the sender is what breaks the pipeline for your whole contact list."
+    }
+  ],
+  "analysis": "Police called this out by name: courier phishing delivered through iMessage. The blue bubble feels like a friend; the sender is really an email address. The tiny fee page harvests card details, and a follow-up “security” approval tricks you into adding your card to someone else’s wallet.",
+  "safeAction": "Check deliveries only in the courier’s app or the shop’s own order page. Never pay a message, and never approve a card or device you did not start yourself.",
+  "chapter": "otps-the-code-that-opens-the-door"
+}
