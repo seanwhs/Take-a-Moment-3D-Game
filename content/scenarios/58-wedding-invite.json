@@ -1,0 +1,45 @@
+{
+  "id": "wedding-invite",
+  "order": 23.9,
+  "title": "The wedding in the e-card",
+  "device": "phone",
+  "channel": "WhatsApp",
+  "from": "“Ms Chong (your daughter’s office)”",
+  "time": "5:10 pm",
+  "message": "🎊 Dearest Uncle — you are warmly invited to our son’s wedding banquet this Saturday! Kindly scan the QR for seating & e-angbao (so no cash needed at door). Sorry we invite late, the printed cards went missing. Please forward to family too 🙏",
+  "genuine": false,
+  "reach": 3,
+  "hint": "A wedding you have not heard of, a QR to “pay” your blessing, and a forwarding wish. Politeness has a strange costume today.",
+  "flags": ["Unexpected", "QR code", "Asks for money", "Emotional pull"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Scan and pay the e-angbao — a wedding blessing is a kind thing.",
+      "outcome": "risky",
+      "loss": 120,
+      "feedback": "The QR opens a handsome “banquet page” where your blessing goes to a personal PayNow that matches no caterer, and the form attached takes your card details on the way. There is no wedding. Families’ joy is simply a theme they rotate, like the parcel and the charity child."
+    },
+    {
+      "id": "b",
+      "label": "Ask my daughter: anyone she knows at that office?",
+      "outcome": "safe",
+      "feedback": "The whole scam dissolves in a sentence of family gossip — “nobody’s son is marrying.” Second channels are free at weddings and at phones alike; this is what the verification habit feels like when it passes: ordinary."
+    },
+    {
+      "id": "c",
+      "label": "Reply with warm congratulations and ask which table my family is at.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The reply proves the number is alive and the story moves: a “cousin” calls, another page appears, the QR grows a “deposit” for the missing cards. An invitation is confirmed at the telephone of someone you know, never inside the invitation."
+    },
+    {
+      "id": "d",
+      "label": "Report, block, and tell the family group by voice that fake invites are around.",
+      "outcome": "safe",
+      "feedback": "The warning travels without the weapon. These wave through clans and church groups fastest because nobody wishes to be the relative who refused a blessing; a call fixes both problems at once."
+    }
+  ],
+  "analysis": "Digital invitations became their own scam class in the 2025–2026 advisories: an unclaimed wedding or funeral e-card, a QR to RSVP or pay respects, and a payment page for the angbao that is never a family’s. The elegance of the page is the bait — invitations are one of the few messages people are delighted to be tricked by.",
+  "safeAction": "A real wedding reaches you through a person you know. Confirm out loud before scanning anything; and never let a QR — however gold-leafed — do the talking for the host.",
+  "chapter": "fake-messages-links-and-qr-codes"
+}

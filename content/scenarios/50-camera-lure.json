@@ -1,0 +1,69 @@
+{
+  "id": "camera-lure",
+  "order": 20.9,
+  "title": "The camera that needs you",
+  "device": "phone",
+  "channel": "SMS",
+  "from": "+65 8•• •• 517",
+  "time": "8:24 pm",
+  "message": "Notice: the CCTV camera outside your block #14 is faulty and recorded a scrape on your car. View the footage and claim the repair refund at our portal — download the TownCam app to watch: [link]",
+  "genuine": false,
+  "reach": 5,
+  "hint": "When did a camera ever ask you to install something? The app is not a viewer — it is the visitor.",
+  "flags": [
+    "Unexpected",
+    "Download an app",
+    "Link you don’t know",
+    "Threat of loss"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Download the app — I want to see what happened to my car.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The app installs from outside the app store, and its first job is quiet: it forwards your texts. From now on, every code your bank sends arrives at theirs too.",
+      "then": {
+        "stage": 4,
+        "message": "That night your phone shows three things: a bank SMS you did not read, a “transfer successful” you never made, and a login from another city. The app you installed read the two codes before you saw them.",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Call the bank on my card’s number, then delete the app and turn off the phone.",
+            "outcome": "safe",
+            "feedback": "Fast, in that order. The bank froze the account with two transfers left to stop. Deleting the app came second because the money was still moving — the code was the door, and you shut it while it was opening."
+          },
+          {
+            "id": "a2",
+            "label": "Open the app and ask it what happened.",
+            "outcome": "risky",
+            "loss": 800,
+            "feedback": "There is no support desk inside a stolen-phones app; every minute was spent while the transfers finished. From a compromised phone you cannot have a safe conversation — a borrowed phone, or the landline, is the way."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Check with the town council and my parking operator through their official app or office.",
+      "outcome": "safe",
+      "feedback": "Nothing was faulty and nothing was scratched. Camera notices — the real kind — come through managers you can ring and offices you can visit, never through a download link in a text."
+    },
+    {
+      "id": "c",
+      "label": "Reply and ask for the footage first — if it is real, of course I want proof.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The reply is the harvest. A live number that argues about its own car is a mark worth a second attempt, with a smarter link next week. Anything the scam wants you to want — the footage, the refund — is bait, not a request."
+    },
+    {
+      "id": "d",
+      "label": "Report the number in the ScamShield app and block it.",
+      "outcome": "safe",
+      "feedback": "Police flagged exactly this wave in 2026 — malicious-app lures sent through texts and even a friend’s hijacked WhatsApp. A report in twenty seconds makes the next block’s camera blind."
+    }
+  ],
+  "analysis": "This is the malware-app scam: an invented problem about your car, your gate or your camera, solved by downloading an app from outside the official store. Inside, it silently copies the one-time codes your bank trusts — the money vanishes with no link, no form, nothing you did in a browser.",
+  "safeAction": "Never install from a message’s link; view app stores only through the store you chose. Anything already installed: power off, call your bank from another phone, and report the number.",
+  "chapter": "new-frontiers-scams-in-the-age-of-ai"
+}

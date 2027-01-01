@@ -1,0 +1,69 @@
+{
+  "id": "wrong-transfer",
+  "order": 22.5,
+  "title": "The money that arrived by mistake",
+  "device": "phone",
+  "channel": "Call + bank SMS",
+  "from": "“Ms Lim, sorry to disturb”",
+  "time": "4:05 pm",
+  "message": "Your phone buzzes with the bank SMS: S$800 credited. Then a call, flustered and polite: “It was my client’s payment — I sent it to the wrong number, I am so sorry. Please refund it to this OTHER account of mine; the first one is being frozen for an audit.”",
+  "genuine": false,
+  "reach": 4,
+  "hint": "The refund that leaves must match the money that came — same account it came from, same name. A route to somewhere else is not a correction, it is the plan.",
+  "flags": [
+    "Emotional pull",
+    "New bank account",
+    "Money through your account",
+    "Irreversible payment"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Send it to the second account — poor woman, and the audit sounds real.",
+      "outcome": "risky",
+      "loss": 800,
+      "feedback": "The “mistake” was stolen money passed through your clean account: your refund, from your real balance, to the scammer’s real one. The original credit reverses days later — and the S$800 you sent does not come back.",
+      "then": {
+        "stage": 4,
+        "message": "A week later, a bank letter: a disputed transfer of S$800 was credited to your account and must be returned. Your refund to the “second account” counts as yours to explain.",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Call the bank myself, tell the whole story, keep the SMS and number.",
+            "outcome": "safe",
+            "feedback": "An honest, timely account can still untangle you — mules who volunteer are treated very differently from mules who are found. It was never safe; explaining it early kept it survivable."
+          },
+          {
+            "id": "a2",
+            "label": "Pay the letter’s amount again, quietly, to make it stop.",
+            "outcome": "risky",
+            "loss": 800,
+            "feedback": "You paid an honest debt with two pockets emptied: the second S$800 was never credited — the same fake route took it. Silence helps exactly one party in this story."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Say “I will let my bank sort it out with you” — hang up, call the bank myself.",
+      "outcome": "safe",
+      "feedback": "The bank confirms the credit came from a flagged account and holds it untouched until they handle the recall. The money never moved — because money that arrives from strangers returns only through the institution that delivered it."
+    },
+    {
+      "id": "c",
+      "label": "Refund it back to the same account and name it came from.",
+      "outcome": "ok",
+      "feedback": "Closest to decent — but the clever way was bank-mediated. If a genuine sender calls inside the hour: “your bank has the number; ask them to route it and I will confirm when it is done.” Honest parties accept that sentence; the scammer always won’t."
+    },
+    {
+      "id": "d",
+      "label": "Keep the S$800 — it landed in my account, not theirs.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "Keeping mistaken money is not free: it resolves into a dispute, a frozen line, and sometimes a visit — and if the S$800 was itself scammed from someone else, your keeping makes you the last stop of their loss. Call the bank; let the clean hands be provable."
+    }
+  ],
+  "analysis": "The wrong-transfer trick turns an honest person into a money mule without ever saying that word. Real money that arrives wrongly returns the same door it came — handled by the bank — and never through a “second account during an audit”. The flustered, apologetic voice exists so your refund moves faster than your call to the bank.",
+  "safeAction": "Do not send to accounts “provided by phone”. Call your own bank, tell them the credit came from a stranger’s complaint, and route everything through them. Save the number and the SMS.",
+  "chapter": "anatomy-of-a-scam"
+}

@@ -1,0 +1,70 @@
+{
+  "id": "star-endorsement",
+  "order": 22.9,
+  "title": "The face from the old show",
+  "device": "laptop",
+  "channel": "Social video ad",
+  "from": "“Money Morning with Auntie Pillai” (promoted)",
+  "time": "3:20 pm",
+  "message": "Video: a beloved old presenter you grew up with, warm and certain: “At 61 I finally learned this little routine the banks hate. Twenty minutes a day — I’m showing 300 people free this week. If you saw my show, you know I would never sell a dream. Tap to join the webinar.”",
+  "genuine": false,
+  "reach": 5,
+  "hint": "It is her face. It is her voice. A recording can be stitched from a hundred seconds of any famous face — the words she never said are the tell, not the likeness.",
+  "flags": ["Too good to be true", "Guaranteed returns", "Unknown group invite", "Link you don’t know"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Register — if she is in it, it must be checked.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The webinar runs beautifully: charts, testimonials, a live “question corner” scripted to sound like you. Famous faces are the most easily borrowed property on the internet, and this one was borrowed without asking.",
+      "then": {
+        "stage": 4,
+        "message": "At the close: “Every registrant gets a funded demo. For the live accounts only, a small one-time allocation of S$450 with our licensed desk — the same platform the show used. Tonight only.”",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Pay the S$450 — it is the show’s platform.",
+            "outcome": "risky",
+            "loss": 450,
+            "feedback": "The platform is a slideshow with a login, and the “allocation fee” is the whole business model: money in, never out, plus an “exit tax” when you try."
+          },
+          {
+            "id": "a2",
+            "label": "Search what the real presenter has ever endorsed, on her own page",
+            "outcome": "safe",
+          "feedback": "Her real account — verified, blue, recently posted — warns of exactly this clip. Two minutes on the actual person’s actual page is what “I know her face” was always worth."
+          },
+          {
+            "id": "a3",
+            "label": "Report the ad, block the page, tell your old viewing friends before they register",
+            "outcome": "safe",
+            "feedback": "These ads buy audiences by the warmth people carry toward a voice from childhood. A family warning travels the same warmth — faster, because it asks nothing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Scroll past: anyone’s face can be printed now, so a face proves nothing.",
+      "outcome": "safe",
+      "feedback": "Correct and complete. Deepfake endorsements have been worldwide police headlines through 2026; the defence is not spotting the fake — it is refusing any money-route that starts in an ad."
+    },
+    {
+      "id": "c",
+      "label": "Send it to my sister — she adores that show!",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "Affection is the forwarding mechanism’s fuel. Your sister trusts two things now: the presenter, and you. The ad exploits the first; please stop helping it use the second."
+    },
+    {
+      "id": "d",
+      "label": "Comment asking if she really endorses it.",
+      "outcome": "ok",
+      "feedback": "The instinct — involve the real person — deserves the right route: go to the presenter’s own verified account and ask or check there. Under a bought ad, answers come from the people who bought it."
+    }
+  ],
+  "analysis": "AI endorsement ads splice a trusted face and voice onto a pitch they never made — regulators in 2026 found people losing their savings precisely because “it was her”. The ad cannot be judged by likeness; the money route decides: if a stranger’s platform is reachable only via this ad, the face is irrelevant.",
+  "safeAction": "Famous face does not equal permission: check the person’s own verified account, then check the firm on the regulator’s list. Investments discovered through ads — any ad — deserve to be declined before they are examined.",
+  "chapter": "new-frontiers-scams-in-the-age-of-ai"
+}

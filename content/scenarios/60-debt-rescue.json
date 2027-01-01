@@ -1,0 +1,45 @@
+{
+  "id": "debt-rescue",
+  "order": 24.7,
+  "title": "The rescue from bankruptcy",
+  "device": "landline",
+  "channel": "Incoming call",
+  "from": "“National Debt Bureau”",
+  "time": "2:50 pm",
+  "message": "Hello, from the National Debt Bureau. Your name is on a list for a High Court debt file next month. Our officers can move you into the government’s new protection scheme before it is too late — a one-time processing retainer of S$3,500, or we can help you borrow it today from our lending partner.",
+  "genuine": false,
+  "reach": 5,
+  "hint": "A bureau that phones you first, asks for a retainer to stop the courts — and lends you the fee. There is no such bureau. There is free counselling, and it never charges.",
+  "flags": ["Authority", "Threat of arrest", "Fee first", "Urgency"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Pay the S$3,500 retainer, or the loan they help me take.",
+      "outcome": "risky",
+      "loss": 3500,
+      "feedback": "Court was never coming; the fee was the case. Families learn this shape from the 2025–26 advisories: “consultants” charging thousands to exploit genuine debt-protection schemes, often with a friendly loan attached that is also theirs. The real scheme is filed by people — or by non-profit counsellors — through official courts and agencies, never a phone bureau with a retainer."
+    },
+    {
+      "id": "b",
+      "label": "Hang up, and call the non-profit credit counselling service whose number my family looks up.",
+      "outcome": "safe",
+      "feedback": "There is such a service in Singapore — free or low-cost sessions, no retainer, no drama, and it exists because debt and shame belong together like the two of them always have. Going to the real counsellor also kills the caller’s story in one sentence."
+    },
+    {
+      "id": "c",
+      "label": "Tell my family about the debts on my own, this week.",
+      "outcome": "safe",
+      "feedback": "The sentence the scam counted on you never saying. Debt is arithmetic; silence is interest. The day the kitchen table hears it, the caller’s entire business model — the secrecy — is gone before the fee is ever asked again."
+    },
+    {
+      "id": "d",
+      "label": "Ask for their bureau address and licence first.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "They will have a card, and the card will look correct; the “bureau” exists as printed paper. If you want proof, it is in the other direction: an officer of a real court agency tells you to verify through the official website you find yourself. Anything that only proves itself with its own documents is a costume."
+    }
+  ],
+  "analysis": "Advisories through 2025–2026 describe the pattern: cold callers claiming a court list or bankruptcy risk, an upfront “retainer” to file you into a government relief scheme — sometimes bundled with a loan from their “partner” to pay it. Genuine schemes are applied for through official channels, and the country’s debt help is anchored by free counselling services with their own published names and addresses.",
+  "safeAction": "No debt relief asks a fee to stop a court date. Hang up; if the worry is real (it often is), go to the non-profit counselling service, found through your own search — help that charges you first is not help.",
+  "chapter": "the-verify-routine"
+}

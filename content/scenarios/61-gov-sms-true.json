@@ -1,0 +1,44 @@
+{
+  "id": "gov-sms-true",
+  "order": 25.0,
+  "title": "The government message that is real",
+  "device": "phone",
+  "channel": "SMS",
+  "from": "gov.sg (official sender)",
+  "time": "11:15 am",
+  "message": "Your household’s CDC vouchers are ready to redeem. To claim, log in via the official site or app using your Singpass: voucher.redeem.gov.sg. No fee applies.",
+  "genuine": true,
+  "reach": 0,
+  "hint": "Compare it with the other voucher text you met today. Same subject; almost opposite manners. What exactly makes this one trustworthy?",
+  "flags": [],
+  "choices": [
+    {
+      "id": "a",
+      "label": "The address starts voucher.redeem.gov.sg and it asks for nothing unusual — this is the real shape.",
+      "outcome": "safe",
+      "feedback": "Precisely the check authorities publish: gov.sg sender, the voucher.redeem.gov.sg prefix, no fee, no urgency theatre. Learning what safe looks like, in detail, is what keeps “suspicious of everything” from becoming “blind through fear”."
+    },
+    {
+      "id": "b",
+      "label": "Still type voucher.redeem.gov.sg into the browser myself, from memory.",
+      "outcome": "safe",
+      "feedback": "Even for the real message: the door you type yourself beats the door you are handed, every time, at no cost. This habit never needs the message to be honest to keep you safe — which is exactly why it feels calm."
+    },
+    {
+      "id": "c",
+      "label": "It mentions Singpass, so report it as phishing to be careful.",
+      "outcome": "ok",
+      "feedback": "Understandable — and a reminder that “asks for log-in” is not the whole test; the address is. Real notices about vouchers exist, and if every one of them cowers, the scammers have quietly won by making caution unavailable. Verify the domain, then claim in peace."
+    },
+    {
+      "id": "d",
+      "label": "Reply asking if my neighbour’s vouchers also came.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "gov.sg senders do not read replies, and a chat opened with a stranger posing as a stranger is a chat opened. The information you wanted was already two characters away: the address itself."
+    }
+  ],
+  "analysis": "Genuine — and the point is comparison. Same topic as the fake voucher text; different manners entirely: the official sender name, the one correct prefix, the no-fee statement, no deadline invented this afternoon. Scams can copy logos, fonts and panic; they cannot copy a government domain you recognise by its true shape.",
+  "safeAction": "Recognise both halves of the lesson: what danger asks for, and what safety never does. Type official addresses yourself; then collect what is yours.",
+  "chapter": "the-verify-routine"
+}

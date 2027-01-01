@@ -1,0 +1,50 @@
+{
+  "id": "tax-refund",
+  "order": 21.3,
+  "title": "The refund owed to you",
+  "device": "laptop",
+  "channel": "Email",
+  "from": "“IRAS Refunds Dept” <notice@iras-payout-gov.com>",
+  "time": "10:10 am",
+  "message": "Important Notification: you are eligible for a tax payout of S$1,842 from overpaid assessments. Submit your bank details in the refund portal by Friday to receive the amount. Failure to claim within 7 days forfeits the payout.",
+  "genuine": false,
+  "reach": 4,
+  "hint": "Read the sender slowly: iras-payout-gov.com. Real refund money needs no details from you — they already have yours. Real government mail never hurries.",
+  "flags": [
+    "Look-alike domain",
+    "Urgency",
+    "Asks for personal information",
+    "Official name"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Fill the portal — a payout is mine, and Friday is close.",
+      "outcome": "risky",
+      "loss": 1842,
+      "feedback": "Nothing was overpaid, but plenty was underpaid to you: the form’s bank “verification” step asked your bank to authorise the payout with a code — and a real bank will honour a code it thinks is yours. The S$1,842 of the letter became S$1,842 out of your account."
+    },
+    {
+      "id": "b",
+      "label": "Type mytax.iras.gov.sg myself (from my bookmarks) and check any refund there.",
+      "outcome": "safe",
+      "feedback": "The real portal — found by your hands, not the email’s — showed no payout, and IRAS’s own banner thanks you for reading about scam emails, since genuine refunds flow automatically to registered accounts without any form at all."
+    },
+    {
+      "id": "c",
+      "label": "Reply and ask them to confirm by post first.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "A cautious question is still a reply, and the reply tells a stranger this mailbox reads. A legitimate office already has your mailing address — that is always true; it is only ever the fake letter that asks you to supply one."
+    },
+    {
+      "id": "d",
+      "label": "Forward it to my daughter, and report the email in my mail app.",
+      "outcome": "safe",
+      "feedback": "Two doors at once: family eyes on an odd domain, and the report button feeding the filter that protects the next inbox. The subject line (“Payout — you owe nothing!”) should have been the joke it is."
+    }
+  ],
+  "analysis": "Police named this variant in 2026 — email “from IRAS” saying a refund is coming, then harvesting bank details and a code in one fake form. Two honest rules untangle it: genuine tax money never arrives because you clicked; and the sender domain is a costume — the one letter of difference is the whole difference.",
+  "safeAction": "Never key details into a link you were sent. Type the official address yourself, or phone the number on your own tax paperwork. Refund emails that expire are refund emails that lie.",
+  "chapter": "the-verify-routine"
+}

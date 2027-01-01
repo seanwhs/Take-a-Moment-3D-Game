@@ -1,0 +1,45 @@
+{
+  "id": "seed-phrase",
+  "order": 22.1,
+  "title": "The twelve words",
+  "device": "laptop",
+  "channel": "Email",
+  "from": "“Custody Upgrade” <secure@wallet-migration.support>",
+  "time": "9:40 am",
+  "message": "Action required: due to a ledger migration, your holdings on our platform must be re-verified before Thursday. Enter your 12-word recovery phrase on the upgrade page to keep them insured. Otherwise balances move to cold storage irreversibly.",
+  "genuine": false,
+  "reach": 5,
+  "hint": "The twelve words are not a password you are asked for; they are the vault door itself. No firm that holds your money ever needs them — that is the whole design.",
+  "flags": ["Link you don’t know", "Urgency", "Ask for personal information", "Official name"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Type the twelve words — “irreversibly” is a word I dislike.",
+      "outcome": "risky",
+      "loss": 1500,
+      "feedback": "The moment the last word was submitted, copies of the wallet opened around the world and the balance walked out within the hour. A recovery phrase works exactly like the keys you hid under the mat: whoever has them does not need to ask."
+    },
+    {
+      "id": "b",
+      "label": "Open the wallet app myself, from my own device, and check for any migration notice.",
+      "outcome": "safe",
+      "feedback": "Nothing was pending, because nothing legitimate arrives by email with a countdown. Your own app, typed by your own hands, is the only “page” that ever needed your words — and not even it does."
+    },
+    {
+      "id": "c",
+      "label": "Call the number at the bottom of their email and ask if it is real.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The number answers as the same “support”, warm and credentialed, and offers to “verify” the phrase on your behalf. A phone number printed inside a lure is the trap’s front door."
+    },
+    {
+      "id": "d",
+      "label": "Delete it, block the sender, and tell my son the rule out loud: the words never leave the paper.",
+      "outcome": "safe",
+      "feedback": "Spoken once, the rule protects every future email — and the paper in the drawer stays a family fact rather than a secret with an expiry. The best migration is the one you do not attend."
+    }
+  ],
+  "analysis": "Wallets are guarded by twelve ordinary words — and anyone who asks for them is, by definition, not on your side. Exchanges, banks and “insurance desks” never need a recovery phrase to move or protect genuine funds; a migration deadline invented by an invented letter is the tell.",
+  "safeAction": "Never type the phrase into a page someone sent you; report and delete. If you fear a real change on your account, open your own app yourself — or visit a trusted person with the device.",
+  "chapter": "otps-the-code-that-opens-the-door"
+}

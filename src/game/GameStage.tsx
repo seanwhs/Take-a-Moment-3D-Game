@@ -34,6 +34,8 @@ export interface StageProps {
   dailyDone: boolean
   dateLabel: string
   onTea: () => void
+  canPet: boolean
+  onPet: () => void
 }
 
 /** The 3D room. If WebGL is missing or fails, the game carries on in text-only mode. */

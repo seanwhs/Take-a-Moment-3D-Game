@@ -1,10 +1,14 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
-import { Download, Gamepad2, GraduationCap, RotateCcw, ShieldCheck, Shapes, Timer } from 'lucide-react'
+import { Download, FileUp, Gamepad2, GraduationCap, RotateCcw, ShieldCheck, Shapes, Timer } from 'lucide-react'
 import { achievements } from '@/modules/data'
 import { freshProgress, getProgress, lastDays, metricValue, type Progress } from '@/modules/progress'
+import { scenarios } from '@/game/scenarios'
 import { useTitle } from '@/lib/useTitle'
 import { cn } from '@/lib/utils'
+
+/** Every local key this site writes — a backup is the whole reader, not half. */
+const BACKUP_KEYS = ['tam-v2-progress', 'tam:game:results', 'tam:game:firsts', 'tam:game:attempts', 'tam:game:settings', 'tam:game:daily', 'tam:game:rounds', 'tam:game:cat', 'tam:prefs']
 
 export default function ProgressPage() {
   useTitle('My Progress')
@@ -19,14 +23,38 @@ export default function ProgressPage() {
     for (const a of p.attempts) { cur = a.safe ? cur + 1 : 0; if (cur > best) best = cur }
     return best
   }
+  const fileRef = useRef<HTMLInputElement>(null)
+  const [backupNote, setBackupNote] = useState('')
+
   function exportData() {
-    const blob = new Blob([JSON.stringify(p, null, 2)], { type: 'application/json' })
+    const data: Record<string, unknown> = {}
+    for (const k of BACKUP_KEYS) { const v = localStorage.getItem(k); if (v !== null) { try { data[k] = JSON.parse(v) } catch { data[k] = v } } }
+    const blob = new Blob([JSON.stringify({ app: 'take-a-moment', exportedAt: new Date().toISOString(), data }, null, 2)], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = 'take-a-moment-progress.json'
+    a.download = 'take-a-moment-backup.json'
     a.click()
     URL.revokeObjectURL(url)
+    setBackupNote('Backup saved to your downloads. It contains only your own practice records — keep the file the way you keep anything personal.')
+  }
+  function importBackup(file: File) {
+    const rd = new FileReader()
+    rd.onload = () => {
+      try {
+        const obj = JSON.parse(String(rd.result)) as { app?: string; data?: Record<string, unknown> }
+        if (obj.app !== 'take-a-moment' || !obj.data || typeof obj.data !== 'object') throw new Error('shape')
+        for (const [k, v] of Object.entries(obj.data)) {
+          if (!/^tam/.test(k)) continue
+          if (typeof v === 'string') localStorage.setItem(k, v)
+          else localStorage.setItem(k, JSON.stringify(v))
+        }
+        location.reload()
+      } catch {
+        setBackupNote('That file does not look like a Take a Moment backup, so nothing was changed.')
+      }
+    }
+    rd.readAsText(file)
   }
   function reset() {
     if (confirm('Clear all Take a Moment learning progress on this device? This cannot be undone.')) {
@@ -67,6 +95,32 @@ export default function ProgressPage() {
         <p className="text-muted-foreground mt-4 flex items-center gap-2 font-semibold text-lg"><Timer className="size-5" /> Best streak of safer choices: {bestStreak()}</p>
         <p className="text-muted-foreground mt-1 text-lg">Daily pauses kept: <strong className="text-foreground">{new Set(p.daily ?? []).size}</strong> — one short scenario a day is how the reflex stays awake.</p>
         {(p.roundsPlayed ?? 0) > 0 && <p className="text-muted-foreground mt-1 text-lg">Rapid rounds: <strong className="text-foreground">{p.roundsPlayed}</strong> · best <strong className="text-foreground">{p.roundsBest}/10</strong> — ten quick “scam or safe” calls in the Pause Room.</p>}
+        {(() => {
+          const weekAgo = Date.now() - 7 * 864e5
+          const inWeek = p.attempts.filter((a) => new Date(a.date).getTime() >= weekAgo)
+          const weekDays = new Set(inWeek.map((a) => new Date(a.date).toDateString())).size
+          const roomsPlayed = getProgress().attempts.filter((a) => a.source === 'pause-room').map((a) => a.scenarioId)
+          const roomsLeft = new Set(scenarios.map((sc) => sc.id)).size - new Set(roomsPlayed).size
+          const roomP = JSON.parse(localStorage.getItem('tam:game:results') || '{}') as Record<string, unknown>
+          const roomsDone = Object.keys(roomP).length
+          const next = inWeek.length === 0
+            ? <Link className="text-link font-bold underline" to="/play">Start with today’s pause →</Link>
+            : roomsDone === 0
+              ? <Link className="text-link font-bold underline" to="/play">Open the Pause Room for your first message →</Link>
+              : !(p.roundsPlayed ?? 0)
+                ? <>Try a <Link className="text-link font-bold underline" to="/play?round=1">rapid round</Link> — ten snap calls, about two minutes.</>
+                : (p.roundsBest ?? 0) < 9
+                  ? <>Another <Link className="text-link font-bold underline" to="/play?round=1">rapid round</Link> to sharpen: nine out of ten earns the owl.</>
+                  : roomsLeft > 0
+                    ? <><strong>{roomsLeft}</strong> rooms still unplayed — <Link className="text-link font-bold underline" to="/play">the shelf is waiting.</Link></>
+                    : <>The room is fully walked. <Link className="text-link font-bold underline" to="/check">Test the message checker</Link> or revisit a tricky one.</>
+          return (
+            <div className="bg-secondary/60 mt-4 rounded-xl border-2 p-4 text-lg">
+              <p className="font-bold">This week: {inWeek.length} choice{inWeek.length === 1 ? '' : 's'} across {weekDays} day{weekDays === 1 ? '' : 's'}.</p>
+              <p className="text-muted-foreground mt-1">Next small step: {next}</p>
+            </div>
+          )
+        })()}
       </section>
 
       <section className="mt-8">
@@ -123,10 +177,13 @@ export default function ProgressPage() {
         </div>
       </section>
 
-      <div className="mt-6 flex flex-wrap gap-3">
-        <button onClick={exportData} className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 font-bold text-primary-foreground"><Download size={16} /> Export progress</button>
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <button onClick={exportData} className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 font-bold text-primary-foreground"><Download size={16} /> Back up my progress</button>
+        <button onClick={() => fileRef.current?.click()} className="inline-flex items-center gap-2 rounded-lg border px-4 py-2 font-bold"><FileUp size={16} /> Restore from backup</button>
+        <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) importBackup(f); e.target.value = '' }} />
         <button onClick={reset} className="inline-flex items-center gap-2 rounded-lg border px-4 py-2 font-bold"><RotateCcw size={16} /> Reset progress</button>
       </div>
+      {backupNote && <p aria-live="polite" className="text-muted-foreground mt-3 text-base">{backupNote}</p>}
     </div>
   )
 }

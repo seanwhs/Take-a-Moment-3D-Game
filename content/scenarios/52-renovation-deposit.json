@@ -1,0 +1,64 @@
+{
+  "id": "renovation-deposit",
+  "order": 21.7,
+  "title": "The price that ends Friday",
+  "device": "phone",
+  "channel": "WhatsApp",
+  "from": "“GoodValue Interiors” · new number",
+  "time": "1:15 pm",
+  "message": "Uncle! Your neighbour’s kitchen was ours last month — review photos inside. We can do yours S$3,900, start Monday. 50% deposit today to lock materials at the old price; cash or transfer, no paperwork needed, promise on my worker.",
+  "genuine": false,
+  "reach": 4,
+  "hint": "A real contractor fears no paperwork; the rush, the cash route and the “no paperwork” are one and the same sentence.",
+  "flags": ["Payment outside the platform", "Urgency", "Asks for money", "Look-alike"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Pay the half today — Monday matters more than paperwork.",
+      "outcome": "risky",
+      "loss": 1950,
+      "feedback": "Two workmen appeared on Tuesday and vanished by Thursday with the tiles. Every price after that was “extra”: removal S$300, materials S$800, “manager approval” for anything the deposit should already have covered.",
+      "then": {
+        "stage": 4,
+        "message": "On the Friday, from a different number: “The site supervisor asks — without the S$800 top-up we stop the waterproofing. Your neighbour signed hers yesterday. We cannot hold the crew till next week.”",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Send the S$800 — the flat is already half dug up.",
+            "outcome": "risky",
+            "loss": 800,
+            "feedback": "Deposits that arrive in stages are the scam, not the scaffolding. Each payment buys a little more hope, and a crew has no invoice to protect."
+          },
+          {
+            "id": "a2",
+            "label": "Stop paying, photograph everything, report and complain to the council.",
+            "outcome": "safe",
+            "feedback": "The money already gone is hard to return, but the pattern — numbers changed, crews vanished, cash only — is exactly what reports connect. Your half-finished kitchen built one more wall for the next neighbour."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Ask for a written quote, licence, and milestone payments — and check the firm myself.",
+      "outcome": "safe",
+      "feedback": "Legitimate firms hand these over proudly: registration details, signed quote, payment only at agreed milestones, and never a cash-only route. A proposal that dissolves when paper is requested was never a proposal."
+    },
+    {
+      "id": "c",
+      "label": "Visit the “neighbour” whose kitchen it was, since the photos look familiar.",
+      "outcome": "ok",
+      "feedback": "Wonderfully old-fashioned — and half the time the photos are lifted from a showroom. Still: the same energy spent asking for the licence, the quote and the registry entry ends the matter in one afternoon."
+    },
+    {
+      "id": "d",
+      "label": "Say I will think about it; keep the number in case they come back.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "Keeping the number keeps a channel open to the person who knows you hesitated. “The price goes up on Monday” is not information — it is the pressure, delivered on schedule."
+    }
+  ],
+  "analysis": "Renovation scams follow the same shape all year: an unbelievably easy quote, a deposit that must move today, cash or transfer instead of contract, then work that stalls while the asks continue. A contractor who refuses paperwork has told you their plan in plain words.",
+  "safeAction": "Written quote, company registration, signed contract, milestone payments through traceable channels — and slow. The right firm survives all four requests. The wrong one changes the subject.",
+  "chapter": "practice-lab-scam-or-safe"
+}

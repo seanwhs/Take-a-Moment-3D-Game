@@ -23,6 +23,7 @@ function write(key: string, value: unknown) {
 }
 
 interface Settings { textOnly: boolean; low: boolean; sound: boolean }
+const CAT_KEY = 'tam:game:cat'
 
 interface GameState {
   phase: Phase
@@ -32,6 +33,8 @@ interface GameState {
   attempts: ScenarioAttempt[]
   /** Completed rapid rounds, oldest first (last 50 kept). */
   rounds: RoundRecord[]
+  /** Times the armchair cat has been greeted (a kindness counter, nothing more). */
+  hellos: number
   /** Local calendar days on which a scenario was finished (Today's pause). */
   daily: string[]
   hintUsedThisTurn: boolean
@@ -47,6 +50,7 @@ interface GameState {
   showHint: () => void
   markDaily: (key: string) => void
   recordRound: (rec: RoundRecord) => void
+  petCat: () => void
   setSetting: <K extends keyof Settings>(k: K, v: Settings[K]) => void
 }
 
@@ -57,6 +61,7 @@ export const useGame = create<GameState>((set, get) => ({
   firsts: read<Record<string, Outcome>>(FIRSTS_KEY, {}),
   attempts: readList<ScenarioAttempt>(ATTEMPTS_KEY),
   rounds: readList<RoundRecord>(ROUNDS_KEY),
+  hellos: (() => { const n = parseInt(localStorage.getItem(CAT_KEY) || '0', 10); return Number.isFinite(n) ? n : 0 })(),
   daily: readDailyLog(),
   hintUsedThisTurn: false,
   hintShown: false,
@@ -122,6 +127,11 @@ export const useGame = create<GameState>((set, get) => ({
     writeDailyLog(daily)
     set({ daily })
     updateProgress((p) => ({ ...p, daily: Array.from(new Set([...(p.daily ?? []), key])) }))
+  },
+  petCat: () => {
+    const hellos = get().hellos + 1
+    try { localStorage.setItem(CAT_KEY, String(hellos)) } catch { /* private mode */ }
+    set({ hellos })
   },
   setSetting: (k, v) => {
     const settings = { ...get().settings, [k]: v }

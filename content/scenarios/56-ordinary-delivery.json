@@ -1,0 +1,43 @@
+{
+  "id": "ordinary-delivery",
+  "order": 23.2,
+  "title": "The message that wants nothing",
+  "device": "phone",
+  "channel": "App notification",
+  "from": "Your food app from lunch",
+  "time": "3:30 pm",
+  "message": "Your delivery arrived and is at the guardhouse. Receipt is in your order history — nothing further to do. Enjoy the rest of your day!",
+  "genuine": true,
+  "reach": 0,
+  "hint": "Count the asks: not one. No link, no fee, no code, no deadline, no feelings. This is what a finished thing sounds like.",
+  "flags": [],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Read it, smile, go collect the soup.",
+      "outcome": "safe",
+      "feedback": "The whole defence can be summed up here: a message that wants nothing can be closed like weather. Not every notification is a door; some are just a Tuesday."
+    },
+    {
+      "id": "b",
+      "label": "Check the receipt inside the app since I never saw this notification.",
+      "outcome": "safe",
+      "feedback": "Perfect habit, zero cost: checking the receipt inside the app is how you notice a notification is missing from the app — and how the real ones grow more trustworthy every time."
+    },
+    {
+      "id": "c",
+      "label": "Report it as spam just in case.",
+      "outcome": "ok",
+      "feedback": "Careful is good; but the reports you save for real scams will do real work. A message from your own app asking for nothing is the one noise worth un-blocking the world with."
+    },
+    {
+      "id": "d",
+      "label": "Reply “thanks!” to the delivery person.",
+      "outcome": "safe",
+      "feedback": "The rare reply that is entirely right: the channel is one you started this morning, ordering your own lunch. You know the number. Nobody asked for anything."
+    }
+  ],
+  "analysis": "Genuine, and the point is that you can feel the difference now: your own app, your own order, no payment, no code, no hurry, no fear, no flattery. Scammers cannot copy this shape, because the shape is asking nothing of you.",
+  "safeAction": "Close the notification and eat. This is the standard everything else is measured against: when a message asks for something, the ask is exactly what is worth checking.",
+  "chapter": "practice-lab-scam-or-safe"
+}

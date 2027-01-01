@@ -270,8 +270,9 @@ function RapidRound({ queue, onFinish, onQuit }: { queue: Scenario[]; onFinish: 
 
 export default function Play() {
   useTitle('The Pause Room')
-  const { phase, scenarioId, results, hintShown, settings, attempts, daily, rounds, start, open, choose, retry, next, toMenu, resetAll, showHint, setSetting, markDaily, recordRound, firsts } = useGame()
+  const { phase, scenarioId, results, hintShown, settings, attempts, daily, rounds, hellos, start, open, choose, retry, next, toMenu, resetAll, showHint, setSetting, markDaily, recordRound, petCat, firsts } = useGame()
   const [roundQueue, setRoundQueue] = useState<Scenario[] | null>(null)
+  const [roundSummary, setRoundSummary] = useState<RoundRecord | null>(null)
   const reduceMotion = useReducedMotion()
   const [webgl] = useState(hasWebGL)
   const scenario = scenarioById(scenarioId)
@@ -288,8 +289,9 @@ export default function Play() {
   useEffect(() => {
     const s = params.get('s')
     if (s && scenarioById(s)) { start(s); return }
-    if (params.get('daily')) { const d = pickDaily(scenarios); if (d) start(d.id) }
-    if (params.get('round')) { const q = buildRound(scenarios, 10, 0).queue; if (q.length) setRoundQueue(q) }
+    // Valueless flags (?daily, ?round) arrive as empty strings — check presence, not truth.
+    if (params.has('daily')) { const d = pickDaily(scenarios); if (d) start(d.id) }
+    if (params.has('round')) { const q = buildRound(scenarios, 10, 0).queue; if (q.length) setRoundQueue(q) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   // Sound follows the player's toggle and never plays before a first gesture.
@@ -367,6 +369,7 @@ export default function Play() {
   function finishRound(rec: RoundRecord) {
     recordRound(rec)
     setRoundQueue(null)
+    setRoundSummary(rec)
     if (!daily.includes(rec.dayKey)) markDaily(rec.dayKey)
     play('chime-up')
   }
@@ -442,6 +445,8 @@ export default function Play() {
             onFail={() => setSetting('textOnly', true)}
             minutes={sceneMinutes}
             showLabels={phase === 'menu' && !roundQueue}
+            canPet={phase === 'menu' && !roundQueue}
+            onPet={() => { unlockAudio(); play('purr'); petCat() }}
             dailyDone={didToday}
             dateLabel={new Date().toLocaleDateString('en-SG', { weekday: 'short', day: 'numeric', month: 'short' })}
             onTea={() => { unlockAudio(); play('pour'); setPaused(true) }}
@@ -476,12 +481,35 @@ export default function Play() {
         {roundQueue && <RapidRound queue={roundQueue} onFinish={finishRound} onQuit={() => setRoundQueue(null)} />}
         {!roundQueue && phase === 'menu' && (
           <section className="space-y-6">
+            {roundSummary && (
+              <section className={cn('rounded-2xl border-2 p-5 sm:p-6', roundSummary.correct >= 8 ? 'border-go bg-go-soft' : 'bg-card')} aria-label="Rapid round result" role="status">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h3 className="font-display text-2xl font-extrabold">Round complete — {roundSummary.correct} of {roundSummary.total}</h3>
+                  <Button variant="ghost" size="sm" onClick={() => setRoundSummary(null)}>Close</Button>
+                </div>
+                <p className="text-lg">
+                  {roundSummary.correct >= 9 ? 'Nine or ten: the reflex is yours now — real messages will meet this same calm.'
+                    : roundSummary.correct >= 7 ? 'Solid. The misses are the lesson, and the next round brings them back until they click.'
+                    : 'Rounds like this are the bargain of the room — pretend slips, real habits. The tricky ones come again.'}
+                  {roundSummary.bestStreak >= 4 && <> Longest run inside it: <strong>{roundSummary.bestStreak} in a row</strong>.</>}
+                </p>
+                {roundSummary.wrong.length > 0 && (
+                  <p className="text-muted-foreground mt-2 text-base">
+                    Sit with these again:{' '}
+                    {roundSummary.wrong.map((id) => scenarioById(id)).filter(Boolean).map((sc) => (
+                      <button key={sc!.id} type="button" onClick={() => { setRoundSummary(null); start(sc!.id) }} className="text-link font-bold underline cursor-pointer mr-2">{sc!.title} →</button>
+                    ))}
+                  </p>
+                )}
+                <Button className="mt-3" onClick={startRound}><Zap /> Another round</Button>
+              </section>
+            )}
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 className="font-display text-3xl font-extrabold">Choose a scenario</h2>
                 <p className="text-muted-foreground mt-1 text-lg">{done} of {scenarios.length} finished. Start anywhere. {quietSafe > 0 && <span className="font-semibold">{quietSafe} handled calmly and unaided.</span>} {medal && (
                   <span className="ml-1 rounded-full bg-pause px-3 py-1 text-base font-bold text-primary" title={MEDAL_INFO[medal].text}>Medal: {MEDAL_INFO[medal].name}</span>
-                )}</p>
+                )} {hellos > 0 && <span title="Greeting the cat is not a feature; it is just allowed.">· Milo has been greeted {hellos} time{hellos > 1 ? 's' : ''}.</span>}</p>
               </div>
               <Button size="lg" onClick={() => { const first = scenarios.find((s) => !results[s.id]) ?? scenarios[0]; start(first.id) }}>
                 {done === 0 ? 'Start the first one' : done === scenarios.length ? 'Play again' : 'Continue'} <ArrowRight />
@@ -639,6 +667,7 @@ export default function Play() {
                   </li>
                 ))}
               </ul>
+            <p aria-hidden className="text-muted-foreground text-sm font-semibold">Keyboard: {shuffled.map((_, i) => i + 1).join(', ')} pick a choice · H hint · B a moment.</p>
               {hintShown ? (
                 <p className="bg-pause-soft rounded-xl border-2 border-pause p-4 text-lg"><strong>Hint:</strong> {scenario.hint} Remember: {siteConfig.rule.map((r) => r.word).join(' ')}</p>
               ) : (

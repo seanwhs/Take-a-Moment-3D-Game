@@ -1,0 +1,64 @@
+{
+  "id": "fake-buyer",
+  "order": 24.3,
+  "title": "The eager buyer",
+  "device": "laptop",
+  "channel": "Marketplace chat",
+  "from": "“Daniel Tan · just joined”",
+  "time": "9:20 am",
+  "message": "Hi Uncle! I take it at your price, no fuss — I have already paid S$180 through the buyer-protection page. Sorry the app shows pending because my payment is overseas: just complete this seller verification link to receive it, then I collect tonight!",
+  "genuine": false,
+  "reach": 4,
+  "hint": "Since when does the money you receive depend on a link the buyer sends? In every payment, the person receiving has nothing to verify.",
+  "flags": ["Unexpected", "Link you don’t know", "New bank account", "Urgency"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Open the verification link and enter my bank — the man has already paid.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The page is a copy of the platform’s, with one letter borrowed; its “secure login” harvests the bank credentials your S$180 never needed. Sellers lose in exactly the way buyers do — by trusting the other side’s links.",
+      "then": {
+        "stage": 4,
+        "message": "That evening a bank SMS arrives that you did not authorise: “Online purchase S$299 — reply to cancel. If not you, please call: 800-4491-220.”",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Call that number on the SMS — surely the bank?",
+            "outcome": "risky",
+            "loss": 300,
+            "feedback": "The same workshop drew the SMS and answered that number. Support lines that arrive inside the incident are the incident; a bank’s number lives on the back of your card, printed long before today’s trouble."
+          },
+          {
+            "id": "a2",
+            "label": "Hang up nothing — call the bank from the card’s own number and lock the account.",
+            "outcome": "safe",
+            "feedback": "The S$299 is refused within the hour because you went straight to the real door. Two pieces of advice to remember: the number on your card, and the rule that every “cancel this” call is the trap’s encore."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Keep everything on the platform: in-app payment, in-app chat, meet in a public place.",
+      "outcome": "safe",
+      "feedback": "Exactly how selling should flow — money and talk inside the app that can see both. A buyer who must leave the rails to pay is a buyer steering you off them."
+    },
+    {
+      "id": "c",
+      "label": "Agree to meet tonight and take a bank transfer on my phone at the MRT.",
+      "outcome": "ok",
+      "feedback": "Better than any link, and the meeting is polite. Still hold the item until the money actually sits in your account — transfer “receipts” are the cheapest thing scammers print."
+    },
+    {
+      "id": "d",
+      "label": "Send him my Singpass to “prove I’m the seller” since he asked.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "Selling a used fan does not require identity proof from the seller — that request, that is the shape of an account being opened in your name someday. Nothing on a second-hand goods form needs your NRIC or Singpass, ever."
+    }
+  ],
+  "analysis": "Police recorded this variant in late 2026: scammers pretend to buy listed items, then invent a payment problem only the “seller” can fix — through a link they supply. The fake payment screenshot is the whole machine; genuine platforms protect both sides inside themselves, which is why the request to leave the app is itself the verdict.",
+  "safeAction": "Never open payment links, QR codes or “verification” pages a buyer sends you. Payment is something that arrives, not something you click for — when the money is in, hand over the goods.",
+  "chapter": "fake-messages-links-and-qr-codes"
+}

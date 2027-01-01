@@ -1,0 +1,24 @@
+{
+  "name": "Take a Moment — scam safety",
+  "short_name": "Take a Moment",
+  "description": "Plain-English scam safety: guides, stories and The Pause Room practice game. Free, private, nothing uploaded.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f8",
+  "theme_color": "#12263a",
+  "icons": [
+    {
+      "src": "./icons/tam-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/tam-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

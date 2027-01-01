@@ -20,6 +20,7 @@ export type SoundName =
   | 'round-wrong'
   | 'pour'
   | 'page'
+  | 'purr'
 
 let ctx: AudioContext | null = null
 let master: GainNode | null = null
@@ -145,6 +146,11 @@ function playOnce(name: Exclude<SoundName, 'ring-landline'>) {
       break
     case 'page': // turning to the next card
       noiseBurst(t, 0.14, 0.05, 2200)
+      break
+    case 'purr': // Milo answers a greeting: three low, warm pulses
+      tone(96, t, 0.16, 'triangle', 0.10, 88)
+      tone(92, t + 0.22, 0.16, 'triangle', 0.09, 84)
+      tone(90, t + 0.44, 0.22, 'triangle', 0.09, 80)
       break
   }
 }

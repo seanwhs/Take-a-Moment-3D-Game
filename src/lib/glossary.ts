@@ -21,12 +21,12 @@ export const glossary: GlossaryEntry[] = [
     plain: 'A message that copies a real organisation — your bank, a courier, a government app — to make you click a link or hand over a detail. It is not aimed at one person; thousands get the same message, hoping one replies.',
     tells: ['A link you did not ask for', 'Names that almost match', 'Worry dressed up as a “notice”'],
     doNow: 'Do not click. Open the real app or type the official website yourself, and check there.',
-    try: ['bank-alert', 'singpass', 'parcel', 'toll-summons'], read: 'check-before-you-click' },
+    try: ['bank-alert', 'singpass', 'parcel', 'toll-summons', 'tax-refund'], read: 'check-before-you-click' },
   { id: 'smishing', term: 'Smishing', aka: ['SMS scam', 'text scam'],
     plain: 'Phishing delivered by text message. Screens look friendly and short, which is exactly why a link in a text gets tapped without thinking.',
     tells: ['Comes from a mobile number, not the organisation', 'Asks you to “update”, “verify” or “pay” today'],
     doNow: 'If you think the matter could be real, check in the organisation’s own app — never through the text.',
-    try: ['parcel', 'utility-shutdown', 'imessage-token', 'one-ring'], read: 'before-you-reply-to-that-text' },
+    try: ['parcel', 'utility-shutdown', 'imessage-token', 'one-ring', 'camera-lure'], read: 'before-you-reply-to-that-text' },
   { id: 'vishing', term: 'Vishing', aka: ['voice phishing', 'automated call'],
     plain: 'A phone call (or robocall) that pretends to be a bank, utility or government office. Automated voices say “press 1”; live callers sound calm and official because they are reading from a script.',
     tells: ['You did not call them', 'A threat with a deadline', 'They keep you on the line “to help”'],
@@ -76,7 +76,7 @@ export const glossary: GlossaryEntry[] = [
     plain: 'A friendly group (often grown from a dating match or random chat) shows profit screenshots and small “wins”. Withdrawals then need “taxes” and “upgrades”. The platform is a slideshow pretending to be an exchange.',
     tells: ['Guaranteed returns', 'Profits you can see but not quite withdraw', 'Members who all praise the mentor'],
     doNow: 'Stop adding money. Screenshot everything, report it, and check the firm on the regulator’s official list.',
-    try: ['investment', 'crypto-kiosk', 'investment-mentor', 'seminar-lunch'], read: 'why-scams-work-on-clever-people' },
+    try: ['investment', 'crypto-kiosk', 'investment-mentor', 'seminar-lunch', 'star-endorsement', 'seed-phrase'], read: 'why-scams-work-on-clever-people' },
   { id: 'invoice-swap', term: 'Payment-detail swap', aka: ['invoice fraud', 'new bank account'],
     plain: 'A familiar supplier or relative emails with “updated bank details” for the next payment. The new account belongs to a mule, not your supplier.',
     tells: ['Bank details change suddenly', 'Same logo, different sending address', 'A deadline to pay “today”'],
@@ -86,22 +86,22 @@ export const glossary: GlossaryEntry[] = [
     plain: 'Two directions, one trick: someone says a refund is coming but needs a small fee first, or says you were over-paid and must send some back. Both invent money that does not exist.',
     tells: ['Refund you did not request', 'Asks to fix something through a link or transfer', 'Call comes days after a real purchase'],
     doNow: 'Open the shop or bank app yourself and look. Real corrections happen inside the app, not in a chat.',
-    try: ['recovery-call', 'refund-overpay', 'refund-proper'], read: 'if-you-think-you-have-been-scammed' },
+    try: ['recovery-call', 'refund-overpay', 'refund-proper', 'tax-refund', 'seed-phrase'], read: 'if-you-think-you-have-been-scammed' },
   { id: 'quishing', term: 'QR-code scam', aka: ['quishing', 'sticker over code'],
     plain: 'A printed or screenshotted QR code that points to a fake payment page — sometimes stuck right over a real code in a carpark or shop. Scanning hides the address until it is too late.',
     tells: ['Sticker over an official code', 'Payment page inside a chat app', 'Nothing on the sticker explains who is paid'],
     doNow: 'If it is odd or new, ask staff (in person), or type the official website into your browser instead.',
-    try: ['qr-code'], read: 'check-before-you-click' },
+    try: ['qr-code', 'wedding-invite'], read: 'check-before-you-click' },
   { id: 'deepfake', term: 'Deepfake voice or video', aka: ['AI voice', 'AI face'],
     plain: 'A computer imitation of a real person’s face or voice, made from short clips they posted online. It can be convincing, and it can only be defeated by calling the actual person on their usual number.',
     tells: ['Bad video quality blamed on “travel”', 'Answers that dodge family details', 'Money needed before anyone else can be told'],
     doNow: 'End it, phone their saved number, wake a family member. A family check-in routine kills this scam.',
-    try: ['deepfake-video', 'relative', 'voice-note', 'family-protocol'], read: 'when-the-voice-sounds-real' },
+    try: ['deepfake-video', 'relative', 'voice-note', 'family-protocol', 'star-endorsement'], read: 'when-the-voice-sounds-real' },
   { id: 'mule', term: 'Money mule', aka: ['pass the money on'],
     plain: 'Someone is paid to “just receive and transfer” money through their own account. What they are moving is stolen money, and when the victims report it, the transfers come back to the mule’s name.',
     tells: ['Easy work: receive, keep a cut, forward', 'Payments from strangers', '“You’ll be safe because you didn’t ask who sent it”'],
     doNow: 'Never let money pass through your account for others. If you already have, tell your bank before they tell you.',
-    try: ['investment', 'job-offer', 'mule-job', 'approval-flood'], read: ''},
+    try: ['investment', 'job-offer', 'mule-job', 'approval-flood', 'wrong-transfer'], read: ''},
   { id: 'job-scam', term: 'Job and task scam', aka: ['easy daily pay'],
     plain: 'Work that pays strangely well for minutes a day: rating products, “boosting” app orders, or a remote role needing an “onboarding fee” first. The job is a machine for collecting your money and details.',
     tells: ['Pay before any real task', 'Interview only by chat', 'Your “earnings” require deposits to unlock'],
@@ -172,6 +172,36 @@ export const glossary: GlossaryEntry[] = [
     tells: ['Credit “approved” by SMS from a mobile number', 'Any fee before any disbursement', 'Rates that sound like a mistake (they are bait)'],
     doNow: 'Do not reply; reply marks you available. Licensed lending needs a channel you chose: the firm’s own office or verified website.',
     try: ['loan-sms', 'prize-fee'], read: 'why-scams-work-on-clever-people' },
+  { id: 'malware-app', term: 'Malicious “app” lure', aka: ['the camera app', 'download to view', 'SMS stealer'],
+    plain: 'A text or a friend’s hijacked chat says the only way to see the CCTV footage, the unpaid bill, or the “camera fault” is to install a small app. Outside the official store, that app has one quiet job: to copy the one-time codes your bank trusts. Nothing needs clicking twice — the money simply leaves.',
+    tells: ['Apps offered by link instead of the store', 'Officials who need your phone to hold their software', 'Install prompts that arrive with a deadline and a refund'],
+    doNow: 'Do not install. If you did: power the phone off, use another line to call your bank, then report the number. Apps from messages are not tools — they are visitors.',
+    try: ['camera-lure', 'popup-lockdown'], read: 'check-before-you-click' },
+  { id: 'seed-phrase', term: 'Recovery-phrase request', aka: ['twelve words', 'wallet migration'],
+    plain: 'The twelve ordinary words behind a crypto wallet are not a password someone may ask for — they are the vault with the door removed. Exchanges, banks and “insurers” never need them; every request is, by definition, the theft beginning.',
+    tells: ['A migration, upgrade or insurance that needs your phrase', 'Countdowns attached to money that should simply be safe', 'Support that offers to “hold” the words for you'],
+    doNow: 'Never type them anywhere a message pointed you. Your own device and app show real account changes; anything else is the enemy pretending to be the locksmith.',
+    try: ['seed-phrase'], read: 'check-before-you-click' },
+  { id: 'renovation', term: 'Deposit-first renovation', aka: ['the contractor in chat', 'price ends Friday'],
+    plain: 'An easy quote from a new number, half the money today to “lock materials”, cash or transfer to dodge paperwork — then crews that vanish and costs that “just” grew. Trades that fear a contract are confessing without one.',
+    tells: ['Deposits demanded before anything begins', 'Discounts for paying off-paper', 'Every problem after day one costs more money'],
+    doNow: 'Written quote, registration, signed contract, milestone payments — and time. A real firm hands these over gladly; the request itself is the test, and the fake ones fail it.',
+    try: ['renovation-deposit'], read: 'check-before-you-click' },
+  { id: 'gov-takeover', term: 'Fake government payouts', aka: ['voucher phishing', 'the expiring credit'],
+    plain: 'A text “from the government” about vouchers, rebates or payouts about to lapse, claimed through a clever look-alike address — and increasingly asking not for your bank but for a login, a Telegram or Singpass code: the account itself, so it can borrow your voice to your family at no charge.',
+    tells: ['Sender that is not gov.sg, or a link outside the official prefix', '“Expires this week”, then a code to “speed it up”', 'Whatever it asks, you did not start it today'],
+    doNow: 'Type the one official address (voucher.redeem.gov.sg) or open your own app: real credits wait patiently. Never key a code from a stranger’s page.',
+    try: ['voucher-link', 'gov-sms-true'], read: 'check-before-you-click' },
+  { id: 'fake-buyer', term: 'The too-eager buyer', aka: ['seller phishing', 'payment pending'],
+    plain: 'The eager buyer of your second-hand anything has already “paid” — via a link or QR the seller must open to “verify”. Collections never require the collector to click: the page harvests bank log-ins, and platforms protect payment only from inside themselves.',
+    tells: ['A buyer arriving with payment proof in hand', 'A link or QR to confirm what you receive', 'Rush about tonight’s collection'],
+    doNow: 'Keep chat and payment in-app; money must actually sit in your account before the item leaves your hand. No seller task is ever a “verification”.',
+    try: ['fake-buyer', 'anxious-buyer'], read: 'check-before-you-click' },
+  { id: 'debt-relief', term: 'Debt-rescue fee', aka: ['the bankruptcy bureau', 'relief retainer'],
+    plain: 'A caller says courts are coming, and a bureau can place you into a protection scheme for a retainer — sometimes even lending you the retainer. The file, the list, the bureau: invented. The fee was the whole product; the loan makes it a trap with two jaws.',
+    tells: ['First contact ever, about a court you have never seen', 'A fee to stop something that has no dates yet', 'A “lending partner” for the fee itself'],
+    doNow: 'Hang up; if debt is real, go to the country’s free, published counselling service through a number you found, and tell one person at home.',
+    try: ['debt-rescue'], read: 'if-you-think-you-have-been-scammed' },
   { id: 'fake-helpline', term: 'Fake helpline', aka: ['the ad on top', 'the “number I looked up”'],
     plain: 'Verification itself can be booby-trapped. Scammers buy the top search result for a bank’s or agency’s helpline number, or plant one on a fake notice, so the call-back you were told to make lands on their desk. The script even congratulates you for calling to check.',
     tells: ['A “support” number costing advertising above the real one', 'They praise your caution, then keep you on the line', 'A safety account, stop-transfer or code reading appears in the call'],
@@ -188,6 +218,10 @@ export function glossaryForFlag(flag: string): GlossaryEntry | undefined {
   if (/urgency|deadline|hurry|pressure|tonight|empty slots/.test(f)) return byId('urgency')
   if (/outside the (platform|app|checkout)|pre-?order/.test(f)) return byId('fake-listing')
   if (/personal.*account|someone else|third[- ]party|different.*account|new bank account/.test(f)) return byId('invoice-swap')
+  if (/download|install.*app|apk|camera footage|cctv/.test(f)) return byId('malware-app')
+  if (/recovery phrase|twelve words|seed/.test(f)) return byId('seed-phrase')
+  if (/contractor|renovation|deposit.*material|no paperwork/.test(f)) return byId('renovation')
+  if (/voucher|payout (out of nowhere)?|fee first|retainer/.test(f)) return byId(f.includes('fee') || f.includes('retainer') ? 'debt-relief' : 'gov-takeover')
   if (/approv/.test(f)) return byId('token-approval')
   if (/pop.?up|billing|unusual (activity|charge)/.test(f)) return byId('tech-support')
   if (/cash handover|cash only|valuabl|doorstep|kiosk|collect|hand over/.test(f)) return byId('doorstep')
@@ -202,7 +236,8 @@ export function glossaryForFlag(flag: string): GlossaryEntry | undefined {
   if (/emotional|familiar (voice|face)|old friend|stranger online|never meets/.test(f)) return byId('impersonation')
   if (/asks for money|asks for payment|money|paynow|irreversible/.test(f)) return byId('advance-fee')
   if (/code|otp/.test(f)) return byId('otp')
-  if (/link|domain|website|address|attachment|qr/.test(f)) return byId('lookalike')
+  if (/qr/.test(f)) return byId('quishing')
+  if (/link|domain|website|address|attachment/.test(f)) return byId('lookalike')
   if (/impress|official|police|court|fine|threat|arrest/.test(f)) return byId('authority')
   if (/frightening|afraid|scared|secret|keep it from|do not tell|tell no one/.test(f)) return byId('secrecy')
   if (/impersonat|pretends|cloned|person you know|voice|video/.test(f)) return byId('impersonation')

@@ -2,6 +2,79 @@
 
 Plain-language log of what changed in this repository. Newest first.
 
+## 2.6.0 — Vouchers, invitations, eager buyers and borrowing (January 2027)
+
+Research this round: the People's Association's voucher-link advisory (gov.sg sender, the
+`voucher.redeem.gov.sg` prefix — checked 2 Jan 2026), SPF’s 2025–26 advisories on fake
+CDC/SG60 voucher schemes that hijack Telegram accounts, the late-2026 wedding-e-invitation
+QR wave, SPF’s October 2026 **fake-buyer seller-phishing** advisory (63 cases, ~S$180k), and
+2025–26 reporting on fee-charging “debt consultants” around the bankruptcy-avoidance scheme.
+
+1. **Five more scenarios — 56 → 61.** The expiring-voucher blast (a chain that ends in your
+   own Telegram messaging your nephew), the gold-leafed **fake wedding e-invite** with its
+   QR angbao, the marketplace buyer who “already paid” and needs the *seller* to verify
+   (chain), the “National Debt Bureau” charging S$3,500 to stop a court that was never
+   coming — and the deliberate twin of the first one: the **genuine gov.sg voucher SMS**,
+   so the room teaches what trustworthy looks like, in full detail, not just what to dread.
+   The room now holds 10 genuine messages among 61.
+2. **Radar grows to nine lines** (voucher blasts, seller-phishing, debt-bureau retainers).
+3. **Scam Dictionary +3** — fake government payouts, the too-eager buyer, the debt-rescue fee —
+   and the QR dictionary entry now practises the wedding invite. Five new message-checker
+   detectors (payout bait, seller verification, debt fees, plus the earlier eight) keep the
+   paste-a-text reviewer current; flag→dictionary wiring covers the new shapes.
+4. **Back up my progress.** My Progress now exports *everything the site remembers* (the
+   learning record plus the whole Pause Room: results, first-time outcomes, rounds, streaks,
+   settings, Milo included) as a single readable JSON, and restores it on a new device.
+   Still nothing uploaded — the file goes where you download it and nowhere else.
+5. **“Next small step” on the progress page** — a one-line nudge that adapts: a first room,
+   a rapid round, chasing nine-out-of-ten, the unplayed rooms left, or the checker once the
+   shelf is complete. This-week activity counts arrive with it.
+6. **The Family page grows its hardest section:** *If it has already happened* — the first
+   hour in order (bank, police, evidence, rest), the book chapter and report pages linked
+   inline, and the rule the whole page exists for: **no “how could you”**, because blame is
+   what makes the next confession arrive too late to freeze anything.
+7. **Installable.** A web-app manifest with proper icons now lets the whole site be added to
+   a phone or tablet home screen (Add to Home Screen) — one more door for families who keep
+   meaning to show Grandma the site later. No service worker, nothing cached cleverly, no
+   network calls of any kind.
+8. **`npm test` rises to 2,650 content assertions** — schema and chain checks for all 61
+   rooms, every guide/chapter/radar/glossary/pattern link resolved, QR flags routed, and a
+   floor of sixty scenarios so future pruning needs intent, not accident.
+
+## 2.5.0 — Wave two: late-2026 threats, the family front door, and Milo (January 2027)
+
+Research this round: SPF's malicious-WhatsApp-file advisory (2 Nov 2026) and SMS-stealer
+campaign reports, the IRAS/phishing advisories of Jan + Nov 2026, UK/JP deepfake-endorsement
+warnings (Sept–Dec 2026), and 2026 renovation-deposit reporting. Same rules as ever — local
+only, no dependencies, calm voice.
+
+1. **Seven more scenarios — 49 → 56.** The malicious “CCTV repair” app lure (a chain that
+   actually drains codes from the phone), the IRAS refund email with the harvest form, the
+   renovation quote that dies without paperwork (chain), the twelve-words “wallet migration”,
+   the wrong-transfer that quietly makes you a mule (chain), an AI deepfake of a beloved
+   presenter selling a webinar, and — deliberately — *lunch that just arrived*: a genuinely
+   ordinary app message with nothing asked, so safety stays recognisable as calm, not fear.
+2. **Rapid round, completed properly.** Finishing a round now returns a **round-complete card**:
+   score, best in-round streak, and one-click “sit with these again” links for the missed ones.
+3. **Three printable one-pagers** in the library: *Setting up a family code word* (the
+   voice-clone defence, with the dinner-table ritual), *House rules for the family chat group*
+   (four rules + a copy-paste group banner), and 华文版 **家人防骗速查卡 · Family anti-scam
+   quick card** — the first vernacular handout, aligned with police outreach to seniors.
+4. **The Family page grew a front door:** the three handouts are linked right under the
+   verification-phrase box, where families are already sitting together.
+5. **Milo can be greeted.** In the room menu, the armchair cat answers a click with a purr and
+   a small paper heart; the menu keeps a quiet count — “Milo has been greeted N times” —
+   because kindness in a practice room is practice too.
+6. **Scam Dictionary + checker learn the new shapes**: entries for the malicious “app” lure,
+   recovery-phrase requests and deposit-first renovations; the message checker gains five
+   detectors (app-install bait, tax-refund forms, renovation pressure, seed-phrase harvesting,
+   celebrity-webinar theatre), all wired to their dictionary pages.
+7. **`npm test`** now runs the content build plus a 2,400-assertion integrity suite: schema and
+   branching sanity for every scenario, guide/chapter/radar/glossary link checks, loss bounds,
+   regex validity, contact essentials. A broken JSON can no longer reach the internet.
+8. **Keyboard tips** appear inside the message phase, and the menu's keyboard line covers 1–4,
+   H and B for those who prefer not to chase buttons.
+
 ## 2.4.0 — The big practice expansion (January 2027)
 
 The room, the dictionary and the checker all grew, aimed squarely at what police flagged

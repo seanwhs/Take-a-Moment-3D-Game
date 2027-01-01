@@ -1,0 +1,63 @@
+{
+  "id": "voucher-link",
+  "order": 23.5,
+  "title": "The vouchers about to expire",
+  "device": "phone",
+  "channel": "SMS",
+  "from": "+65 8•• •• 601",
+  "time": "12:40 pm",
+  "message": "PA notice: your family's CDC vouchers (S$300) expire this Sunday. Redeem here before lapse: https://cdc-voucher.sg-claim.top — log in with your Telegram to speed up the claim.",
+  "genuine": false,
+  "reach": 4,
+  "hint": "There is only one question, and it takes two seconds to ask: does the address begin voucher.redeem.gov.sg? Anything else is not the redeem page.",
+  "flags": ["Look-alike domain", "Urgency", "Link you don’t know", "Official name"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Claim now — the vouchers are ours and Sunday is close.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The “redeem” page asks for a phone number and Telegram code — not bank details. That is because the item being collected is your account: vouchers are small change compared to an address book full of families they can now impersonate.",
+      "then": {
+        "stage": 4,
+        "message": "An hour later your own Telegram sends your nephew: “Aunty’s account is stuck, can you help verify with a code?” — from your login photo, in your grammar.",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Ring my nephew and tell him to ignore it, then log out of all sessions and re-secure.",
+            "outcome": "safe",
+            "feedback": "The right clean-up, urgently. Voice first — the account that messages your family is no longer yours to trust in chat. Deactivating sessions and a new password (with the code kept from the real app) closes the stolen door."
+          },
+          {
+            "id": "a2",
+            "label": "Reply to the page’s “support” chat asking them to stop.",
+            "outcome": "risky",
+            "loss": 0,
+            "feedback": "The support chat is the same house that took the account. Every reply teaches them your family’s names for the next message; the only helpful move was a call and a password change."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Type the official site in myself (voucher.redeem.gov.sg) and check there.",
+      "outcome": "safe",
+      "feedback": "Your real vouchers sit unhurried in the real portal — nothing lapses “this Sunday” in the official system, and the PA publishes exactly this tell: gov.sg sender, and a link that starts voucher.redeem.gov.sg. Your fingers did the typing; that is the whole habit."
+    },
+    {
+      "id": "c",
+      "label": "Ask a neighbour if they got the same text.",
+      "outcome": "ok",
+      "feedback": "Solid community reflex — and it will confirm fake, since these blasts sweep whole blocks at once. Keep the last ten seconds of that plan: do the gov.sg check anyway, so the answer comes from the source."
+    },
+    {
+      "id": "d",
+      "label": "Forward it to the family group “to warn everyone”.",
+      "outcome": "ok",
+      "feedback": "Good heart, but forward the warning by call or in person, not the message — the copy-paste carries the working lure into the inboxes of people who love you. Screenshot with the link crossed out if you must post it."
+    }
+  ],
+  "analysis": "Authorities warned about this exact costume in 2025–2026: fake CDC/SG60/“payout voucher” messages on SMS, Telegram and Instagram, pushing a code or log-in that steals the account rather than the wallet. Government vouchers live at one address, and the address itself is the verification.",
+  "safeAction": "Only voucher.redeem.gov.sg redeems vouchers — type it yourself, or open the official app. A voucher page that wants a login, a code, or your Telegram is collecting something else entirely.",
+  "chapter": "the-verify-routine"
+}

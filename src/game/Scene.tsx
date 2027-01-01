@@ -86,6 +86,9 @@ interface SceneProps {
   dateLabel: string
   /** Clicking the tea cup calls the breathing pause. */
   onTea: () => void
+  /** The menu phase lets you greet the cat. */
+  canPet: boolean
+  onPet: () => void
 }
 
 /** 0 = dark of night, 1 = full day. Dawn 06:00–08:00, dusk 17:00–19:30. */
@@ -237,16 +240,37 @@ function Steam({ show }: { show: boolean }) {
 }
 
 /** The armchair cat. Tail flick speed answers the room's mood. */
-function Cat({ threat, reduce, position }: { threat: boolean; reduce: boolean; position: [number, number, number] }) {
+function Cat({ threat, reduce, position, canPet, onPet }: { threat: boolean; reduce: boolean; position: [number, number, number]; canPet: boolean; onPet: () => void }) {
   const tail = useRef<THREE.Group>(null)
+  const heart = useRef<THREE.Group>(null)
+  const last = useRef(-99)
+  const want = useRef(false)
   useFrame(({ clock }) => {
+    if (want.current) { last.current = clock.elapsedTime; want.current = false }
     if (!tail.current) return
     const sp = threat ? 5.5 : 1.7
     const amp = threat ? 0.5 : 0.26
     tail.current.rotation.y = reduce ? 0.2 : Math.sin(clock.elapsedTime * sp) * amp
+    // a greeting: the tail quickens and a paper heart floats up, then fades
+    const since = clock.elapsedTime - last.current
+    if (heart.current) {
+      const show = since < 1.9
+      heart.current.visible = show
+      if (show) {
+        heart.current.position.y = 0.2 + since * 0.16
+        const m = (heart.current.children[0] as THREE.Mesh).material as THREE.MeshBasicMaterial
+        m.opacity = Math.max(0, 1 - since / 1.9)
+      }
+    }
   })
   return (
-    <group position={position} rotation-y={0.5}>
+    <group
+      position={position}
+      rotation-y={0.5}
+      onClick={(e) => { e.stopPropagation(); if (canPet) { onPet(); want.current = true } }}
+      onPointerOver={() => { if (canPet) document.body.style.cursor = 'pointer' }}
+      onPointerOut={() => { document.body.style.cursor = '' }}
+    >
       {/* curled body */}
       <mesh rotation-z={Math.PI / 2}><capsuleGeometry args={[0.11, 0.24, 6, 14]} /><meshStandardMaterial color="#8a7460" /></mesh>
       {/* head */}
@@ -264,9 +288,14 @@ function Cat({ threat, reduce, position }: { threat: boolean; reduce: boolean; p
       </group>
       {/* cream chest patch */}
       <mesh position={[0.12, -0.045, 0]} rotation-z={Math.PI / 2}><capsuleGeometry args={[0.06, 0.14, 5, 12]} /><meshStandardMaterial color="#e6d7bd" /></mesh>
+      {/* greeting heart — appears for a beat after a pat */}
+      <group ref={heart} position={[0.18, 0.2, 0.08]} visible={false}>
+        <Tag position={[0, 0, 0]} text="♥" width={0.16} tone="stop" facing={0} />
+      </group>
     </group>
   )
 }
+
 
 function Device({ name, active, reduce, onDevice, children, position, tag }: {
   name: Device; active: boolean; reduce: boolean; onDevice: (d: Device) => void
@@ -557,7 +586,7 @@ function Room({ s }: { s: SceneProps }) {
         <RoundedBox args={[0.9, 0.45, 0.85]} radius={0.12} position={[0, 0.33, 0]} castShadow><meshStandardMaterial color={C.sofa} /></RoundedBox>
         <RoundedBox args={[0.9, 0.65, 0.22]} radius={0.1} position={[0, 0.72, -0.32]} castShadow><meshStandardMaterial color={C.sofa} /></RoundedBox>
         <RoundedBox args={[0.34, 0.16, 0.34]} radius={0.07} position={[-0.16, 0.58, 0.05]} castShadow><meshStandardMaterial color={C.cushion} /></RoundedBox>
-        <Cat threat={s.threat} reduce={s.reduceMotion} position={[-0.16, 0.79, 0.05]} />
+        <Cat threat={s.threat} reduce={s.reduceMotion} position={[-0.16, 0.79, 0.05]} canPet={s.canPet} onPet={s.onPet} />
         {[[-0.36, -0.3], [0.36, -0.3], [-0.36, 0.3], [0.36, 0.3]].map(([x, z]) => (
           <mesh key={`${x}${z}`} position={[x, 0.06, z]}><cylinderGeometry args={[0.045, 0.05, 0.14, 8]} /><meshStandardMaterial color={C.wood} /></mesh>
         ))}
@@ -596,6 +625,11 @@ function Room({ s }: { s: SceneProps }) {
       {s.showLabels && <Tag position={[1.9, 1.98, -2.88]} text="The room’s clock" width={0.5} />}
       {s.showLabels && <Tag position={[0, 3.02, -2.86]} text="How far a scam gets if you don’t pause" width={1.7} />}
 
+      {s.showLabels && (
+        <group position={[3.1, 1.32, 1.5]}>
+          <Tag position={[0, 0, 0]} text="Milo · say hello" width={0.5} />
+        </group>
+      )}
       {/* fridge with the child's drawing */}
       <group position={[3.0, 1.05, -2.3]}>
         <RoundedBox args={[1.1, 2.1, 0.9]} radius={0.05} castShadow><meshStandardMaterial color={C.white} /></RoundedBox>
