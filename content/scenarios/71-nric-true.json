@@ -1,0 +1,44 @@
+{
+  "id": "nric-true",
+  "order": 27.9,
+  "title": "The law that asks nothing",
+  "device": "phone",
+  "channel": "Gov SMS",
+  "from": "gov.sg (official sender)",
+  "time": "4:30 pm",
+  "message": "From 1 Jan 2027, organisations must stop collecting or using your NRIC where it is not needed. Nothing you need to do. You may ask any firm why it still wants your NRIC. No forms, no links, no fees.",
+  "genuine": true,
+  "reach": 0,
+  "hint": "Compare this with the other message about the very same law. One protects your number; the other is frightened of losing it. Which one is doing what?",
+  "flags": [],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Keep it in mind as a sentence to use: “the law now says you shouldn’t need my NRIC.”",
+      "outcome": "safe",
+      "feedback": "The right way for a rule to change your life: quietly, as a sentence you can say at a counter. From 2027 this line is yours at shops, gyms and stalls, and it asks nothing of anyone but a reason."
+    },
+    {
+      "id": "b",
+      "label": "Ignore — but save a screenshot to remind my grandchildren’s generation at the next club signup.",
+      "outcome": "safe",
+      "feedback": "Generational hand-me-down knowledge is how these rules actually land. The club form asking for full NRIC “for the member list” is precisely what changed; a screenshot and a question fix one signup each time."
+    },
+    {
+      "id": "c",
+      "label": "Reply to the SMS with my NRIC to update the register.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The lesson and the trap, in one message’s skin: the official notice exists to stop NRIC being collected — so a reply “updating” anything at the same sender-name is the opposite gesture. Gov.sg short-codes do not take dictation."
+    },
+    {
+      "id": "d",
+      "label": "Delete; real government notices also appear in the official apps, I read there.",
+      "outcome": "ok",
+      "feedback": "Safe, and a little lonely — the fact here is a gift you can hand to whoever is being asked for their card today. Delete from the phone, keep the sentence."
+    }
+  ],
+  "analysis": "The true signal for the same 2027 rule this room also practises against (nric-compliance): the regulator’s change tells organisations to ask less; the scam tells citizens to submit more. Read side by side, the pair teaches the deepest tell of all: genuine public rule-changes give people rights and nothing to do.",
+  "safeAction": "Carry the sentence, not the form. When a shop wants your full NRIC, ask what for; when a stranger’s notice wants you to send it, that notice is the crime scene.",
+  "chapter": "practice-lab-scam-or-safe"
+}

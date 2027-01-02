@@ -31,6 +31,8 @@ export const PATTERN_TESTS: PatternTest[] = [
   { id: 'seller-verify', label: 'A buyer asking the seller to “verify” a payment', re: /(buyer|pays?|paid).*(verify|verification|confirm.*(link|page))|verification (link|code|page)|payment (is )?pending.*(overseas|bank)|complete.*to receive/i, glossary: 'fake-buyer' },
   { id: 'debt-fee', label: 'Debt help that costs money first', re: /(bankrupt(cy)?|court (file|date)|debt (bureau|relief|scheme)).*(fee|retainer|charge|pay)|retainer.*(file|scheme)|protect(ion) (scheme|file).*\$?\d/i, glossary: 'debt-relief' },
   { id: 'endorsement-bait', label: 'Celebrity or “webinar” investment theatre', re: /webinar|free ?.?(talk|session|master ?class)|(at|aged) \d\d I (learned|found)|the (routine|system|method) (banks|brokers) (hate|don'?t want)|\d+ ?(people|seats) (left|only)/i, glossary: 'investment' },
+  { id: 'compliance-ask', label: 'A law change used as a reason to re-send NRIC or “comply” now', re: /(new|revised|updated).?(law|rules|act|policy).*(NRIC|verify|register)|re-?(register|verify|confirm).*(NRIC|identity|compliance)|gazett.*compliance|surcharge.*(unless|by)/i, glossary: 'rule-costume' },
+  { id: 'doorstep-service', label: 'An annual “service” that never appeared in your calendar', re: /(aircon|air ?con|water heater|pest|termite|pipe|meter|valve).*(service|wash|inspect|audit)|(routine|annual|mandatory).*(service|check|cleaning)|technician.*(today|downstairs|coming)|group (price|discount)/i, glossary: 'doorstep' },
   { id: 'mule-bait', label: 'Money passing through your account for a cut', re: /(receive|deposit).*(forward|transfer).*(account)|hold (the |your )?(money|funds)|settlement agent|payment (agent|assistant)|keep (a |your )?(cut|commission)|payout.*(hour|day) bonus/i, glossary: 'mule' },
 ]
 

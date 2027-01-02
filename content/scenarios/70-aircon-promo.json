@@ -1,0 +1,44 @@
+{
+  "id": "aircon-promo",
+  "order": 27.7,
+  "title": "The block’s aircon service day",
+  "device": "landline",
+  "channel": "Incoming call",
+  "from": "“Block maintenance partner”",
+  "time": "11:20 am",
+  "message": "Once a year we service this floor’s aircon units — yours was missed two years running. Our man is downstairs now; S$80 today covers the full chemical wash at the group price (normally S$220). We accept cash or the QR on the work order; booking today keeps the old price.",
+  "genuine": false,
+  "reach": 4,
+  "hint": "Houses do not receive scheduled care they never asked for. A “community” price that exists only today, collected by whoever is standing in the lobby, is a shop sign, not a service.",
+  "flags": ["Kiosk or voucher payment", "Urgency", "Official name", "Too good to be true"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Let the technician up and pay the S$80 deposit on the spot.",
+      "outcome": "risky",
+      "loss": 290,
+      "feedback": "Twenty minutes of “inspection” produced three faults, an emergency part, and a total the group price was never supposed to cover. The work order had no address to return to, which was the point: nobody returns to bill a job that was finished."
+    },
+    {
+      "id": "b",
+      "label": "Say no, then check with my neighbours whether they were called too.",
+      "outcome": "safe",
+      "feedback": "The sweep is the fingerprint: same call, different flats. A quick floor of questions — and any report to the town council and ScamShield — turns one door closed into the round ending for the floor."
+    },
+    {
+      "id": "c",
+      "label": "Ask him to come back with the company name so I can book it myself, properly.",
+      "outcome": "ok",
+      "feedback": "Reasonable and courteous — and the booking will find an odd shell: no ACV registration to check, only a phone number and photos. The right lesson here lives in the asking: firms whose work you can verify after the price vanishes was never the offer’s point."
+    },
+    {
+      "id": "d",
+      "label": "Hang up and book servicing through the provider my family used before.",
+      "outcome": "safe",
+      "feedback": "The old invoice on the family group’s drive, the number answered for three years — service that already lives in your history is the only “scheduled visit” that ever needs to arrive unannounced in reverse."
+    }
+  ],
+  "analysis": "Home-services pressure — aircon, water heaters, pest control, “meter” and “pipe” visits — is the doorstep cousin of the utility-audit scam: an invented annual duty, a man “already downstairs”, payment on paper before anything is done. Seniors in rental blocks are targeted because a knock feels civic; regulation posters in lifts make “partners” sound official.",
+  "safeAction": "No entry and no payment for anything you did not arrange. Verify the company yourself (registration, a real address, reviews older than today), and tell the neighbours — the floor is the target, not you alone.",
+  "chapter": "fake-messages-links-and-qr-codes"
+}

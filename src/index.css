@@ -235,6 +235,12 @@
 .reader .callout-plain { background: var(--muted); }
 [data-contrast="high"] .reader .callout { background: #fff; border-color: #000; }
 
+/* certificate-only printing: when the body wears .printing-cert, only the card shows */
+@media print {
+  body.printing-cert * { visibility: hidden; }
+  body.printing-cert .cert-card, body.printing-cert .cert-card * { visibility: visible; }
+  body.printing-cert .cert-card { position: absolute; left: 0; top: 0; width: 100%; border-width: 8px !important; }
+}
 @media print {
   .no-print { display: none !important; }
   body { background: #fff; }

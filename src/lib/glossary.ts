@@ -101,13 +101,13 @@ export const glossary: GlossaryEntry[] = [
     plain: 'Two directions, one trick: someone says a refund is coming but needs a small fee first, or says you were over-paid and must send some back. Both invent money that does not exist.',
     tells: ['Refund you did not request', 'Asks to fix something through a link or transfer', 'Call comes days after a real purchase'],
     doNow: 'Open the shop or bank app yourself and look. Real corrections happen inside the app, not in a chat.',
-    try: ['recovery-call', 'refund-overpay', 'refund-proper', 'tax-refund', 'seed-phrase'], read: 'if-you-think-you-have-been-scammed',
+    try: ['recovery-call', 'refund-overpay', 'refund-proper', 'tax-refund', 'seed-phrase','tax-bill'], read: 'if-you-think-you-have-been-scammed',
     also: ['advance-fee', 'gov-takeover'] },
   { id: 'quishing', term: 'QR-code scam', aka: ['quishing', 'sticker over code'],
     plain: 'A printed or screenshotted QR code that points to a fake payment page — sometimes stuck right over a real code in a carpark or shop. Scanning hides the address until it is too late.',
     tells: ['Sticker over an official code', 'Payment page inside a chat app', 'Nothing on the sticker explains who is paid'],
     doNow: 'If it is odd or new, ask staff (in person), or type the official website into your browser instead.',
-    try: ['qr-code', 'wedding-invite'], read: 'check-before-you-click',
+    try: ['qr-code', 'wedding-invite','aircon-promo'], read: 'check-before-you-click',
     also: ['ride-fare', 'lookalike'] },
   { id: 'deepfake', term: 'Deepfake voice or video', aka: ['AI voice', 'AI face'],
     plain: 'A computer imitation of a real person’s face or voice, made from short clips they posted online. It can be convincing, and it can only be defeated by calling the actual person on their usual number.',
@@ -265,6 +265,11 @@ export const glossary: GlossaryEntry[] = [
     doNow: 'Verify at cpf.gov.sg or the helpline you find yourself; CPF’s own channels say plainly no such exit route exists. Tell two people before signing anything with “renounce” on it.',
     try: ['cpf-renounce', 'cpf-true-topup', 'government-call'], read: 'why-scams-work-on-clever-people',
     also: ['safe-account', 'authority'] },
+  { id: 'rule-costume', term: 'Rule-change costume', aka: ['the new-law notice', 're-registration scam'],
+    plain: 'When a real rule changes (the 2027 NRIC-authentication rules, tax season, new passport formats), scam operators print the change in their own words and bolt a “re-” onto your day: re-verify, re-register, re-confirm. Real rule-changes tell you things, and ask for nothing; the fake variety cannot stop asking.',
+    tells: ['An urgency invented on top of a law that has none', 'A form, fee or file for “compliance”, sent by someone new', 'The regulator’s name doing the asking its own notice forbids'],
+    doNow: 'Read the law from the regulator’s own published page, not the notice quoting it. If the genuine version needs nothing of you, this version is the impostor.',
+    try: ['nric-compliance', 'nric-true', 'tax-bill'], read: 'check-before-you-click' },
   { id: 'fake-helpline', term: 'Fake helpline', aka: ['the ad on top', 'the “number I looked up”'],
     plain: 'Verification itself can be booby-trapped. Scammers buy the top search result for a bank’s or agency’s helpline number, or plant one on a fake notice, so the call-back you were told to make lands on their desk. The script even congratulates you for calling to check.',
     tells: ['A “support” number costing advertising above the real one', 'They praise your caution, then keep you on the line', 'A safety account, stop-transfer or code reading appears in the call'],
@@ -289,8 +294,9 @@ export function glossaryForFlag(flag: string): GlossaryEntry | undefined {
   if (/face|selfie|blink|liveness/.test(f)) return byId('liveness-theft')
   if (/singpass|login|log-in|myinfo|credential/.test(f)) return byId('singpass-misuse')
   if (/look.?alike/.test(f)) return byId('lookalike')
-  if (/information|identity|nric/.test(f)) return byId('singpass-misuse')
+  if (/information|identity|nric/.test(f)) return byId('rule-costume')
   if (/cpf|citizenship|renounc/.test(f)) return byId('cpf-unlock')
+  if (/re-?regist|compliance|gazett/.test(f)) return byId('rule-costume')
   if (/approv/.test(f)) return byId('token-approval')
   if (/pop.?up|billing|unusual (activity|charge)/.test(f)) return byId('tech-support')
   if (/cash handover|cash only|valuabl|doorstep|kiosk|collect|hand over/.test(f)) return byId('doorstep')

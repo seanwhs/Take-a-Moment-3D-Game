@@ -126,6 +126,8 @@ export default function ProgressPage() {
         })()}
       </section>
 
+      <CoverageGrid />
+
       <MasteryPanel />
 
       <section className="mt-8">
@@ -199,6 +201,37 @@ export default function ProgressPage() {
  * first-flag outcomes — deliberately kind: topics needing work come with the exact
  * room that practises them and the dictionary page that names them.
  */
+/**
+ * Coverage map of the whole Pause Room shelf: one tile per room, coloured by
+ * your latest outcome, dotted edge for the genuine ones (the room practises
+ * calm, not just fear). Click any tile to sit in it again.
+ */
+function CoverageGrid() {
+  const { results: roomResults } = useGame()
+  const sorted = [...scenarios].sort((a, b) => a.order - b.order)
+  const played = sorted.filter((sc) => roomResults[sc.id]).length
+  return (
+    <section className="mt-8 rounded-2xl border-2 bg-card p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="font-display text-2xl font-bold">The whole shelf</h2>
+        <p className="text-muted-foreground font-semibold">{played} of {sorted.length} rooms visited</p>
+      </div>
+      <p className="text-muted-foreground mt-1 text-lg">Green is safe, amber is “fine but there is a better move”, red is the one worth replaying; dotted edges are the genuine messages that teach what “nothing to fear” looks like.</p>
+      <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Pause Room coverage">
+        {sorted.map((sc) => {
+          const r = roomResults[sc.id]
+          const tone = sc.genuine ? 'ring-2 ring-link ring-offset-1 bg-card' : r ? (r.outcome === 'risky' ? 'bg-stop' : r.outcome === 'ok' ? 'bg-pause' : 'bg-go') : 'bg-secondary'
+          return (
+            <li key={sc.id}>
+              <Link to={`/play?s=${sc.id}`} title={`${sc.title}${sc.genuine ? ' — genuine message' : ''}${r ? ` · your latest: ${r.outcome}` : ' — not played yet'}`} aria-label={`${sc.title}${r ? ' — played, last answer ' + r.outcome : ' — not played'}`} className={cn('inline-block size-6 rounded-md border transition-transform hover:scale-125', sc.genuine && !r && 'border-dashed', tone)} />
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
 function MasteryPanel() {
   const { results: roomResults, firsts } = useGame()
   const played = Object.keys(roomResults)

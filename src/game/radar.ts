@@ -11,7 +11,7 @@ export interface RadarItem {
   scenarioId: string
 }
 
-export const RADAR_SEASON = 'Singapore police mid-2026 brief, plus late-2026 advisories'
+export const RADAR_SEASON = 'Singapore police mid-2026 brief, and the late-2026 / Jan-2027 advisories (PDPC, IRAS, ICA)'
 
 export const RADAR: RadarItem[] = [
   { label: 'Pre-orders that never ship', blurb: 'Deposits for cards & collectables, paid outside the app', scenarioId: 'pokemon-preorder' },
@@ -30,4 +30,7 @@ export const RADAR: RadarItem[] = [
   { label: 'Detained-relative panic calls', blurb: 'Cloned voices, “checkpoint” files, two-hour deposits', scenarioId: 'ica-detained' },
   { label: '“Release your CPF early”', blurb: 'Renunciation filings sold as unlocking retirement savings', scenarioId: 'cpf-renounce' },
   { label: 'Ride-app “fare adjustments”', blurb: 'Driver-first texts with payment links, late-2026 wave', scenarioId: 'ride-driver' },
+  { label: 'NRIC “re-registration”', blurb: 'The new anti-collecting law, worn as a must-submit-now notice', scenarioId: 'nric-compliance' },
+  { label: 'Revised tax-bill emails', blurb: 'Attachments and surcharge countdowns, IRAS-warned Dec 2026', scenarioId: 'tax-bill' },
+  { label: 'Doorstep “annual service”', blurb: 'The aircon man who is already downstairs', scenarioId: 'aircon-promo' },
 ]

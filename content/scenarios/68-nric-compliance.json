@@ -1,0 +1,64 @@
+{
+  "id": "nric-compliance",
+  "order": 27.1,
+  "title": "The re-registration under the new law",
+  "device": "laptop",
+  "channel": "Email",
+  "from": "“National Data Compliance Board”",
+  "time": "10:05 am",
+  "message": "Notice: from 1 January 2027 all NRIC records must be re-registered under the new authentication rules. Yours was not matched. Complete the re-listing form by Friday or accounts and memberships may be suspended. Verify with the last three characters of your NRIC.",
+  "genuine": false,
+  "reach": 4,
+  "hint": "A real change in the law is being worn as a costume: the actual rule tells organisations to stop using NRIC, never asks you to re-submit it. And no one verifies you with the very thing they claim to fix.",
+  "flags": ["Ask for personal information", "Official name", "Look-alike domain", "Urgency", "Threat of loss"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Fill the form — I don’t want my accounts suspended over a typo in the new law.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The form wants your full NRIC, date of birth, and a photo of the card — the exact kit for synthetic accounts opened later. By January 2027, any request to resubmit NRIC data “because of the new rules” tells on itself: the new rules are that fewer people need your NRIC.",
+      "then": {
+        "stage": 4,
+        "message": "Weeks later your telco flags an account opened in your name, and a “PDPC case officer” calls to “help you file”, already holding your details.",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Refuse to speak with any caller-side “officer”, report the misuse yourself to PDPC and the police.",
+            "outcome": "safe",
+            "feedback": "Authorities investigate; they do not cold-call victims to arrange paperwork. Reporting the fake call alongside the identity misuse, both through published channels, is the right pair of letters. You are the reporter now, not the suspect."
+          },
+          {
+            "id": "a2",
+            "label": "Cooperate — the officer knows my number so they must be real.",
+            "outcome": "risky",
+            "loss": 600,
+            "feedback": "Knowing what you submitted is not identification; it is receipt. The “officer” is the same desk, now billing you for silence. Officials quoted to you by a scammer prove only the scammer read the news too."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Do nothing from the email — the rule applies to organisations, not to me.",
+      "outcome": "safe",
+      "feedback": "Exactly. The January 2027 change obliges companies to stop using NRIC for verification; no citizen owes anything, no form exists, and suspensions “by Friday” are decoration. A law the public must hurry to obey under threat is a law invented by whoever wrote the email."
+    },
+    {
+      "id": "c",
+      "label": "Search the official Personal Data Protection Commission site myself before deciding.",
+      "outcome": "safe",
+      "feedback": "The commission’s own pages state it plainly — and even name this: scammers pose as its officers, and it will never call asking for data or fees. Verifying through a door older than the message is the whole method."
+    },
+    {
+      "id": "d",
+      "label": "Reply asking them to send the gazette reference number for the re-registration law",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "A clever challenge, but answering keeps your mailbox on their call list; the reply will carry a perfect PDF with a real gazette number lifted from the actual announcement. Go to the official notice yourself; a request that flees your verification was only ever collecting you."
+    }
+  ],
+  "analysis": "From 1 January 2027 Singapore organisations were told to stop using NRIC numbers for authentication and the regulator said it would step up enforcement — and, it warned, scammers impersonate its officers. This room plays both halves: the real rule (fewer NRIC asks) and the fake one (a “re-registration” demanding the data the rule protects, plus a “compliance” caller who knows your file).",
+  "safeAction": "Nothing a citizen must submit because of this rule exists. If asked for NRIC data “to re-register” it: stop, verify at the regulator’s own published page or number, and report the caller.",
+  "chapter": "fake-messages-links-and-qr-codes"
+}

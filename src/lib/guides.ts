@@ -75,4 +75,8 @@ export const SCENARIO_GUIDES: Record<string, string> = {
   'cpf-renounce': 'why-scams-work-on-clever-people',
   'cpf-true-topup': 'our-family-scam-plan',
   'ride-driver': 'check-before-you-click',
+  'nric-compliance': 'is-it-really-them',
+  'tax-bill': 'check-before-you-click',
+  'aircon-promo': 'is-it-really-them',
+  'nric-true': 'our-family-scam-plan',
 }

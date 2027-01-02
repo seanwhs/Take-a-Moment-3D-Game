@@ -47,7 +47,7 @@ for (const f of fs.readdirSync(sdir).filter((n) => n.endsWith('.json'))) {
   }
   walk(s.choices, 1, new Set())
 }
-ok(ids.size >= 60, `expected at least 60 scenarios (found ${ids.size})`)
+ok(ids.size >= 70, `expected at least 70 scenarios (found ${ids.size})`)
 ok(chains >= 10, `expected a dozen branching turns (found ${chains})`)
 
 // ── library (generated) ──
@@ -121,9 +121,31 @@ for (const m of pt.matchAll(/re:\s*\/(.+)\/i,/g)) { try { new RegExp(m[1], 'i') 
   }
 }
 
+// ── academy quiz sanity ──
+{
+  const dw = read('src/modules/data.ts')
+  const blocks = [...dw.matchAll(/quiz: \[([\s\S]*?)\n    \],/g)]
+  ok(blocks.length >= 6, `every pathway has a quiz (found ${blocks.length})`)
+  for (const b of blocks) {
+    const qs = [...b[1].matchAll(/\{ q: '(.+?)', opts: \[([\s\S]*?)\], a: (\d+), why: '(.+?)' \}/g)]
+    ok(qs.length >= 3 && qs.length <= 6, `quiz has 3-6 questions (got ${qs.length})`)
+    for (const m of qs) {
+      const opts = [...m[2].matchAll(/'(?:[^']|\\')+'/g)].length
+      ok(opts >= 3, `quiz option lists have ≥3 answers`)
+      ok(Number(m[3]) < opts && Number(m[3]) >= 0, `quiz answer index within options`)
+    }
+  }
+}
+
+// ── languages card coverage ──
+{
+  const lg = read('src/pages/Languages.tsx')
+  for (const code of ['en', 'zh', 'ms', 'ta']) ok(lg.includes(`code: '${code}'`), `languages page has ${code} card`)
+  for (const num of ['1799', '1800-255-0000', '999']) ok(lg.includes(num), `language cards keep the number ${num}`)
+}
 // ── site content basics ──
 const siteCfg = read('src/site.config.ts')
 for (const need of ['1799', '1800-255-0000', '999']) ok(siteCfg.includes(need), `site.config missing contact: ${need}`)
 
-console.log(`\ncontent tests: ${checks - fails}/${checks} passed${fails ? ' — FAILURES above' : ', all good (67 rooms)'} )`)
+console.log(`\ncontent tests (${ids.size} rooms, ${chains} branching turns): ${checks - fails}/${checks} passed${fails ? ' — FAILURES above' : ', all good'}`)
 process.exit(fails ? 1 : 0)

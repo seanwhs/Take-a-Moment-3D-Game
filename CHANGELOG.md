@@ -2,6 +2,45 @@
 
 Plain-language log of what changed in this repository. Newest first.
 
+## 2.8.0 — Four languages, a certificate, and January’s costumes (January 2027)
+
+Research this round: PDPC’s announcement that organisations cease NRIC authentication
+**by 31 December 2026** with stepped-up enforcement from 1 January 2027 (and its warning
+about scammers impersonating *its own* officers), IRAS’s 23 Dec 2026 advisory on fake
+**“revised Notice of Assessment” bill emails**, the June-2026 aircon/home-services pressure
+reports, and the police brief’s own commitment to **vernacular outreach for seniors** —
+which this site now actually ships.
+
+1. **`/languages` — the defence in four tongues.** A printable, one-page card in English,
+   华文, Bahasa Melayu and தமிழ்: the three rules, the “put the phone down and breathe”
+   paragraph, and the numbers (1799, police hotline, 999, card-back) — the first feature
+   built for the household where Grandmother reads the fridge, not the website. Each card
+   prints alone; each has a read-aloud button (device voice); English stays the
+   writing-of-record with an honest “the official page is right, the poster is not” line
+   and a review-needed note on every translation.
+2. **Academy module check: retrieval practice + certificates.** Every one of the six
+   pathways now ends with a short quiz (24 questions banked, all keyed to the module’s own
+   lessons, every wrong tap answered with a *why* line). Passing marks the module and
+   produces a **printable Certificate of a Habit Kept** — name optional, date automatic,
+   prints alone with one button. Recall, not rereading, is what the ageing-brain research
+   actually supports; the site now practises what it preaches.
+3. **The whole shelf, at a glance.** My Progress gains a coverage heat map: 71 tiles —
+   green/amber/red by your latest answer, dotted-edge tiles for the genuine rooms — each
+   one a door back into that exact room.
+4. **Four more rooms — 67 → 71** (12 genuine now): the NRIC **re-registration scam** born
+   the same week the real rule took effect (chain, plus PDPC-officer impersonation), the
+   IRAS **“revised bill”** fearscam (refund-phishing’s ugly twin — money *out*), the aircon
+   “block service day” doorstep pressure, and a deliberate positive control: the genuine
+   gov.sg notice about the same NRIC law, which asks for nothing at all — the pair hangs
+   the tell on the wall: *real rule-changes never hand you a form.*
+5. **The dictionary, checker and radar absorb the wave**: new entry *Rule-change costume*;
+   the NRIC/attachment/doorstep flags route to their names; two new checker detectors
+   (compliance-ask, doorstep-service); the radar line grows to 17 patterns, season-stamped
+   “PDPC, IRAS, ICA, January 2027”.
+6. **The tests keep pace**: 3,258 assertions, now including *quiz sanity* (answer indexes
+   inside their option lists, three-plus questions each) and *language-card coverage*
+   (all four tongues present, the three real numbers kept verbatim in every card).
+
 ## 2.7.0 — The year turns: identity, detention calls, and 67 rooms (January 2027)
 
 Research this round: the SPF/GovTech joint advisory on job scams abusing **Singpass/MyInfo**

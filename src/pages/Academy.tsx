@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowRight, BookOpen, Check, ChevronDown, Download, GraduationCap, Printer } from 'lucide-react'
-import { pathways, type Lesson } from '@/modules/data'
+import { ArrowRight, BookOpen, Check, ChevronDown, Download, GraduationCap, Printer, Stamp } from 'lucide-react'
+import { pathways, type Lesson, type Pathway, type QuizQ } from '@/modules/data'
+import { Button } from '@/components/ui/button'
 import { getProgress, updateProgress } from '@/modules/progress'
 import { downloadCheatSheet, openCheatSheet } from '@/lib/cheatsheets'
 import { useTitle } from '@/lib/useTitle'
@@ -54,11 +55,114 @@ function LessonCard({ lesson, index, isDone, onComplete }: {
   )
 }
 
+
+/**
+ * Retrieval practice: a short check after the module, answered from memory
+ * (research on older learners is blunt about this — recalling beats rereading).
+ * A pass marks the module and unlocks a printable certificate of the finished habit.
+ */
+function ModuleQuiz({ course, passed, onPass }: { course: Pathway; passed: boolean; onPass: () => void }) {
+  const [i, setI] = useState(0)
+  const [chosen, setChosen] = useState<number | null>(null)
+  const [right, setRight] = useState(0)
+  const [done, setDone] = useState(false)
+  const [name, setName] = useState('')
+  const cert = useRef<HTMLDivElement>(null)
+  const total = course.quiz.length
+  const q: QuizQ = course.quiz[Math.min(i, total - 1)]
+
+  function pick(n: number) {
+    if (chosen !== null) return
+    setChosen(n)
+    if (n === q.a) setRight((r) => r + 1)
+  }
+  function advance() {
+    setChosen(null)
+    if (i + 1 >= total) {
+      const score = right
+      setDone(true)
+      if (score >= Math.ceil(total * 0.75)) onPass()
+    } else setI(i + 1)
+  }
+  function printCert() {
+    const el = cert.current
+    if (!el) return
+    el.classList.add('cert-print')
+    document.body.classList.add('printing-cert')
+    const cleanup = () => { el.classList.remove('cert-print'); document.body.classList.remove('printing-cert'); window.removeEventListener('afterprint', cleanup) }
+    window.addEventListener('afterprint', cleanup)
+    window.print()
+  }
+
+  const passedAlready = passed
+  if (done || passedAlready) {
+    const score = right
+    return (
+      <div className="rounded-2xl border-2 border-go bg-go-soft p-6 space-y-4">
+        <h4 className="font-display flex items-center gap-2 text-2xl font-extrabold text-go"><Check className="size-6" /> Module check {passedAlready && score === 0 ? 'already earned' : `complete — ${score} of ${total}`} </h4>
+        <p className="text-lg">Retrieval works like a muscle: this check is the last rep. A short lapse is not failure — the “why” line next to every question is the lesson finishing itself.</p>
+        <div className="rounded-xl border-2 bg-card p-5">
+          <label className="block font-bold" htmlFor="cert-name">Name on the certificate (optional)</label>
+          <input id="cert-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="A Take a Moment reader" className="mt-2 w-full max-w-sm rounded-lg border-2 bg-background px-3 py-2 text-lg" />
+          <button type="button" onClick={printCert} className="mt-3 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 font-bold text-primary-foreground"><Printer size={17} /> Print certificate</button>
+        </div>
+        <div ref={cert} className="cert-card bg-card rounded-2xl border-4 border-primary p-8 text-center">
+          <Stamp className="mx-auto size-8 text-primary" aria-hidden />
+          <p className="font-display mt-2 text-3xl font-black">Take a Moment</p>
+          <p className="text-muted-foreground text-sm font-bold uppercase tracking-widest">Certificate of a habit kept</p>
+          <p className="font-display mt-4 text-2xl font-extrabold">{name.trim() || 'A Take a Moment reader'}</p>
+          <p className="mt-2 text-lg">has completed the module</p>
+          <p className="font-display text-2xl font-bold text-link">“{course.title}”</p>
+          <p className="text-muted-foreground mt-2 text-base">…and can name its rules aloud: {course.summary.rules.slice(0, 2).join(' · ')}</p>
+          <p className="mt-4 text-base font-semibold">{new Date().toLocaleDateString('en-SG', { day: 'numeric', month: 'long', year: 'numeric' })} · the Pause Room remembers no details of this page; print and sign it yourself.</p>
+        </div>
+      </div>
+    )
+  }
+  return (
+    <div className="rounded-2xl border-2 border-primary bg-card p-6" aria-label="Module check">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h4 className="font-display text-2xl font-extrabold">Finish with five minutes of recall</h4>
+        <p className="text-muted-foreground font-bold">Question {i + 1} of {total}</p>
+      </div>
+      <p className="mt-3 text-lg font-semibold">{q.q}</p>
+      <ul className="mt-3 space-y-2">
+        {q.opts.map((o, n) => (
+          <li key={o}>
+            <button
+              type="button"
+              disabled={chosen !== null}
+              onClick={() => pick(n)}
+              className={cn(
+                'w-full rounded-xl border-2 p-3.5 text-left text-lg font-semibold cursor-pointer transition-colors',
+                chosen === null && 'hover:border-primary hover:bg-accent',
+                chosen !== null && n === q.a && 'border-go bg-go-soft',
+                chosen !== null && chosen === n && n !== q.a && 'border-stop bg-stop-soft',
+                chosen !== null && n !== q.a && chosen !== n && 'opacity-60',
+              )}
+            >
+              {o}
+            </button>
+          </li>
+        ))}
+      </ul>
+      {chosen !== null && (
+        <div aria-live="polite" className={cn('mt-4 rounded-xl border-2 p-4 text-lg', chosen === q.a ? 'border-go bg-go-soft' : 'border-pause bg-pause-soft')}>
+          <p className="font-bold">{chosen === q.a ? 'Yes — that is the one.' : 'An easy mistake — read this line with the right answer in mind.'}</p>
+          <p className="mt-1">{q.why}</p>
+          <Button className="mt-3" onClick={advance}>{i + 1 >= total ? 'See my result' : 'Next question'} <ArrowRight /></Button>
+        </div>
+      )}
+    </div>
+  )
+}
+
 export default function Academy() {
   useTitle('Safety Academy')
   const [done, setDone] = useState<string[]>([])
+  const [quizPassed, setQuizPassed] = useState<string[]>([])
   const [selected, setSelected] = useState<string | null>(null)
-  useEffect(() => setDone(getProgress().completedLessons), [])
+  useEffect(() => { const g = getProgress(); setDone(g.completedLessons); setQuizPassed(g.completedQuizzes ?? []) }, [])
   const course = pathways.find((x) => x.id === selected)
 
   function complete(courseId: string, lesson: Lesson) {
@@ -124,6 +228,11 @@ export default function Academy() {
               ))}
             </ul>
           </div>
+
+          <ModuleQuiz course={course} passed={quizPassed.includes(course.id)} onPass={() => {
+            const p = updateProgress((x) => ({ ...x, completedQuizzes: [...new Set([...(x.completedQuizzes ?? []), course.id])] }))
+            setQuizPassed(p.completedQuizzes ?? [])
+          }} />
 
           <div className="rounded-2xl border-2 bg-card p-6">
             <h3 className="font-display text-2xl font-extrabold">Take it with you</h3>

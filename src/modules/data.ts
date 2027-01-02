@@ -14,6 +14,8 @@ export type Lesson = {
   try?: { label: string; to: string }
 }
 
+export type QuizQ = { q: string; opts: string[]; a: number; why: string }
+
 export type Pathway = {
   id: string
   title: string
@@ -26,6 +28,8 @@ export type Pathway = {
   cheat: { intro: string; groups: { h: string; items: string[] }[] }
   /** Extra practice links shown under the summary. */
   practise: { label: string; to: string }[]
+  /** Retrieval-practice check at the end of the module. */
+  quiz: QuizQ[]
 }
 
 export const pathways: Pathway[] = [
@@ -132,6 +136,12 @@ export const pathways: Pathway[] = [
     practise: [
       { label: 'Play The Pause Room', to: '/play' },
       { label: 'Read: Anatomy of a scam (library, from the book)', to: '/library' },
+    ],
+    quiz: [
+      { q: 'A caller says your pension account is compromised and you must move money to a “safe account” today. What is the truest alarm here?', opts: ['The caller used your name', 'The deadline — real protection never races you', 'The company sounded official', 'They knew your bank'], a: 1, why: 'Manufactured urgency is the engine of almost every scam. Real institutions can wait an hour while you check; scripts cannot.' },
+      { q: 'Which list runs the five stages of a scam, from first contact to final loss?', opts: ['Hook, Pressure, Doorway, Harvest, Cash out', 'Link, Login, Code, Transfer, Silence', 'Worry, Wish, Click, Call, Forget', 'Hello, Haste, Help, Hint, Home'], a: 0, why: 'Name the stage you are standing in and you can refuse it for free. Cash out is the only stage you cannot undo.' },
+      { q: 'A scam message says “tell no one, not even family.” Why is that the loudest flag?', opts: ['It proves the caller is discreet', 'Secrecy prevents the second opinion that kills scams', 'It is usual for legal matters', 'Only police keep cases confidential'], a: 1, why: 'Isolation is the scam’s oxygen. Every honest process survives a second voice in the room.' },
+      { q: 'Being targeted by a scam means, most accurately:', opts: ['You were careless', 'You are not clever', 'You were one number in thousands the script was dialling; it is volume, not judgment', 'You must have leaked a password first'], a: 2, why: 'Scripts are tuned to work on someone; falling for one is statistics, not character. Practice converts the statistic.' },
     ],
   },
   {
@@ -240,6 +250,12 @@ export const pathways: Pathway[] = [
       { label: 'Print the fridge card', to: '/card' },
       { label: 'Read: You are allowed to hang up', to: '/library' },
     ],
+    quiz: [
+      { q: 'Your “bank” calls about a suspicious charge and asks for the code they just sent you. You should:', opts: ['Read it so they can stop the fraud', 'Never share it — hang up and ring the number on your card', 'Type it on their secure line', 'Share only the last digits'], a: 1, why: 'Whoever asks for an OTP holds the door key. No genuine bank desk ever needs the very code its own system sends.' },
+      { q: 'The caller ID shows your bank’s real hotline number. That proves:', opts: ['Nothing — caller ID is typed data, it is not identity', 'It is definitely the bank', 'The fraud team exists', 'You can safely stay on the line'], a: 0, why: 'Spoofing is free. Trust is only ever earned by channels you started: the card number, the app, a call you dialled.' },
+      { q: 'A recorded voice says your electricity stops tonight unless you press two. Real disconnections run on:', opts: ['Automated voice threats', 'Weeks of paper in your account or on your door — never a robocall ransom', 'Late-night chats', 'SMS payment links'], a: 1, why: 'Utilities bill by the month, not by midnight. Vishing borrows a fear that no legitimate process ever arranges by robot.' },
+      { q: 'You called back a bank helpline found at the top of a search and they knew everything. What went wrong?', opts: ['Your account was hacked before', 'Verification can be booby-trapped: ads plant fake helplines — use printed numbers instead', 'Search engines disallow banks', 'You should have texted first'], a: 1, why: 'Bought-top results are a known fake-desk channel. The trusted number lives on your card, your letter, your own paperwork.' },
+    ],
   },
   {
     id: 'financial',
@@ -346,6 +362,12 @@ export const pathways: Pathway[] = [
       { label: 'Play the money scenarios', to: '/play' },
       { label: 'Check a payment request', to: '/check' },
       { label: 'Set the family plan', to: '/family' },
+    ],
+    quiz: [
+      { q: 'A WhatsApp group shows daily profit screenshots from a “mentor.” Who is celebrating?', opts: ['Real community members', 'Many “members” are the same operation applauding itself', 'Platform support', 'Your already-invested relatives'], a: 1, why: 'The applause is scripted. The 2026 reports name it: borrowed famous names, fake mentors, manufactured witnesses.' },
+      { q: 'An “exchange” will process your withdrawal once you pay a 2% release tax. This is:', opts: ['Standard finance', 'The advance-fee engine: money that must pay to be released is money that never arrives', 'Fair processing', 'Normal tax law'], a: 1, why: 'Real returns need no ransom. A fee demanded before a payout is the product; the “investment” was the bait.' },
+      { q: '“Guaranteed 6% monthly” is impossible because:', opts: ['Gold is heavy', 'No honest market guarantees returns, let alone triple the world’s best investors', 'Taxes eat 2%', 'Months are short'], a: 1, why: 'Guarantee + superior rate = costume. Check the firm against the regulator’s alert list — one lookup ends the pitch.' },
+      { q: 'A “recovery lawyer” finds you after your loss and can retrieve the money for a deposit. Truth:', opts: ['Victims recover privately all the time', 'Nothing recovers through strangers who found you; bank/police only — and never for a fee', 'Recovery always takes 3%', 'Deposits are refundable'], a: 1, why: 'Recovery scams run on victim lists. The calm answer is always your own bank and police, first and un-brokered.' },
     ],
   },
   {
@@ -501,6 +523,12 @@ export const pathways: Pathway[] = [
       { label: 'Read: is it really them?', to: '/library' },
       { label: 'Set up the family plan', to: '/family' },
     ],
+    quiz: [
+      { q: 'Your granddaughter calls, crying about an accident. Even when the voice is convincing, you should:', opts: ['Believe her instantly', 'Hang up and ring her saved number — voices now clone from seconds of video', 'Ask her private questions', 'Send help, then verify'], a: 1, why: 'A familiar voice is a costume, not proof. Callback ends the attack; the family word makes the callback quick and kind.' },
+      { q: 'A video “officer” asks you to hold up your NRIC and blink at the camera. They are collecting:', opts: ['Your face and documents to beat identity checks elsewhere, in your name', 'A routine police selfie', 'Proof of address', 'Nothing — it is standard'], a: 0, why: 'Liveness footage + NRIC is synthetic-identity raw material. No institution verifies you this way on a call it started itself.' },
+      { q: 'A familiar celebrity in a video ad recommends a trading platform. The face proves:', opts: ['The endorsement is real', 'Nothing — likeness is borrowed or AI-made; judge the money route, not the recognisable face', 'The firm is licensed', 'Ads are checked'], a: 1, why: 'Famous faces are the most stolen property online. A platform reachable only via the ad is already telling you what it is.' },
+      { q: 'You suspect a caller is AI-cloned. Best move:', opts: ['Argue until the voice slips', 'End the call and verify — the defence is your own channel, not out-earning the machine', 'Ask them technical questions', 'Record it and send it back'], a: 1, why: 'Listener detection hovers near chance. Verification — time, callback, the saved number — does what ears cannot.' },
+    ],
   },
   {
     id: 'shopping',
@@ -611,6 +639,12 @@ export const pathways: Pathway[] = [
       { label: 'Play the shopping pair', to: '/play?s=qr-code' },
       { label: 'Check a real “delivery” text', to: '/check' },
     ],
+    quiz: [
+      { q: 'A marketplace “buyer” has already paid you and sends a link so you can confirm it. You are:', opts: ['The seller being phished — receiving money is never a click task', 'About to earn protection fees', 'Inside buyer protection', 'Just a little rushed'], a: 0, why: 'Payment is arrival, not assignment. Any “verify to receive” link is collection pointed the other way.' },
+      { q: 'A parcel SMS asks for a S$0.50 redelivery fee. The genuine route to a parcel is:', opts: ['Tap once; 50 cents is harmless', 'Your own courier app or the shop’s order page — never the text’s fee page', 'Reply STOP', 'Call the number in the text'], a: 1, why: 'Redelivery lives inside the app that owns the parcel. The small fee is a card-capture; replying only marks you live.' },
+      { q: 'A QR code sticker stuck over a carpark payment code should earn:', opts: ['A quick scan', 'A question to staff in person — and not scanning', 'A screenshot', 'A photo of your plate'], a: 1, why: 'QR hides the address until it is too late. Over-stuck codes are the original quishing move.' },
+      { q: 'A seller offers “secure off-platform payment, deposit first, ship next month.” Off-platform means:', opts: ['Safer', 'Protection switched off, by request — that is the whole plan', 'Better prices', 'Fine if the chat is kind'], a: 1, why: 'In-app checkout is the escrow. Every reason given to leave it is the reason protection dies.' },
+    ],
   },
   {
     id: 'response',
@@ -717,6 +751,12 @@ export const pathways: Pathway[] = [
       { label: 'Help page — numbers to dial now', to: '/help' },
       { label: 'Report, block & delete steps', to: '/report' },
       { label: 'Read: if you think you have been scammed', to: '/library' },
+    ],
+    quiz: [
+      { q: 'Money has just left your account to a scammer. First action:', opts: ['Complaint tomorrow', 'Call your bank now — on the number printed on your card — before anything else', 'Post online first', 'Delete the evidence'], a: 1, why: 'Freeze and recall are minutes, not days. Evidence follows; shame must not steer the clock.' },
+      { q: 'You shared an OTP during a call. Best summary of the situation:', opts: ['Nothing happened', 'Treat it as a door left open: bank on your own number, watch transfers, report the same day', 'Only that app knows', 'Send another code to test'], a: 1, why: 'An OTP alone may not finish the crime — the safe rule is to act as if it nearly did, today.' },
+      { q: 'Before deleting a scam message, the order we teach is:', opts: ['Report → screenshot → block → delete', 'Screenshot → report → block → delete', 'Block → delete → forget', 'Delete → screenshot → grieve'], a: 1, why: 'Proof first, always; reports need screenshots. Block ends the channel; delete closes the door only after it is all recorded.' },
+      { q: 'A relative confesses a scam loss, drowning in shame. Most useful first words:', opts: ['“How could you?”', '“You are safe now. What did they touch? Let’s ring the bank together.”', '“I told you so.”', '“Never speak of it again.”'], a: 1, why: 'Blame delays confessions until nothing can be frozen. Calm plus a dial tone is the rescue, and the lesson.' },
     ],
   },
 ]

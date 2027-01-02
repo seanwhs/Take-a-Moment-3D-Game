@@ -1,0 +1,45 @@
+{
+  "id": "tax-bill",
+  "order": 27.4,
+  "title": "The revised bill with interest",
+  "device": "laptop",
+  "channel": "Email",
+  "from": "tax.assessment@iras-notice27.com",
+  "time": "8:50 am",
+  "message": "REVISED ASSESSMENT: your account shows additional tax of S$1,204 payable. The revised Notice of Assessment is attached as a PDF; payment by Friday avoids 5% surcharge and enforcement. For the payment portal use this quick link.",
+  "genuine": false,
+  "reach": 4,
+  "hint": "Read the shape: fear instead of greed, but the same fingerprints — an attachment, a deadline, a link they chose. In tax season the costume is new; the trick is not.",
+  "flags": ["Attachment", "Look-alike domain", "Urgency", "Official name", "Irreversible payment"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Open the attached PDF and pay through its quick link to dodge the surcharge.",
+      "outcome": "risky",
+      "loss": 1204,
+      "feedback": "The PDF’s fonts and logo were lifted from a real letter in minutes; the quick link billed your card with nothing owed. December 2026’s official warning on this exact “revised assessment” costume asked one thing of the public: do not open such attachments."
+    },
+    {
+      "id": "b",
+      "label": "Log into the official tax portal myself to see if any revision exists.",
+      "outcome": "safe",
+      "feedback": "The real portal shows your real assessments — and would show this one if it were real. Notices you must pay appear inside the system you already use, never only inside someone else’s email attachment."
+    },
+    {
+      "id": "c",
+      "label": "Forward the email to a friend who helps people with their taxes.",
+      "outcome": "ok",
+      "feedback": "A second pair of eyes is rarely wrong, and this one saves both the surcharge scare and its interest. Just keep the original path in view: an attachment you were sent is for deleting after the look, not opening to check."
+    },
+    {
+      "id": "d",
+      "label": "Send a small part today — “showing good faith” can only help.",
+      "outcome": "risky",
+      "loss": 300,
+      "feedback": "Fraud desks love a down payment: it proves a live payer, and the remaining balance then needs “a settlement agreement” with its own fees, then its own lawyer. There was no tax; the only assessment being revised was what could be taken from you this month."
+    }
+  ],
+  "analysis": "Late 2026, the tax authority warned of scam emails pretending to be revised Notices of Assessment, carrying attachments and payment links. This is fear-phishing in the season when everyone half-expects a bill: the difference from the refund variant is direction — money out instead of money in — and it can be more convincing precisely because nobody wants “unpaid tax” in their future.",
+  "safeAction": "Never open attachments or pay through links in tax emails yourself. Type the official portal address you already know, look for the real assessment, and if unclear, call the authority’s published number before surcharges or sleep.",
+  "chapter": "the-verify-routine"
+}
