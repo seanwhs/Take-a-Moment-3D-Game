@@ -2,6 +2,77 @@
 
 Plain-language log of what changed in this repository. Newest first.
 
+## 2.10.0 — It works with no bars: offline, the Anatomy Lab, and the first hour (January 2027)
+
+Research this round: the police advisory of 18 Jun 2026 on **malware-enabled government-impersonation
+scams targeting senior citizens on Android** (sideloaded “agency” apps that forward SMS codes),
+the CNY-season family messages about fake digital angbao/payout links, and the standing
+January–March refund/closure wave that term starts each year.
+
+1. **Two more rooms — 75 → 77:** *the official app not in the store* (a payout call that routes
+   past the Play Store; chain into the code-reading visit) and *the angbao that wants opening*
+   (festival double-payout phishing, chained into the hijacked-account echo). Both wired to
+   guides, seasons, radar-adjacent glossary entries, and the checker’s vocabulary.
+2. **Truly offline.** A small, honest, dependency-free service worker (`public/sw.js`) caches
+   the shell forever, the hashed build assets forever, and every page this device has opened —
+   network-first so it stays fresh when bars exist, shell-fallback so the whole site still
+   opens with none. A new `/offline` page states exactly what is kept, in bytes, with an
+   on/off switch and one button that returns the device to zero. The header now carries a quiet
+   “Offline — still works” chip when the bars vanish. (Hospital wards, lifts, villages, buses,
+   the 2 a.m. worry: the guide should not need a signal to be there.)
+3. **The Anatomy Lab (`/anatomy`).** Six messages — drawn from the rooms themselves — can now be
+   *taken apart* rather than answered: every fragment tagged as the move it performs (mask,
+   feeling, clock, ask, tell), each reveal carrying its own written note, scored per message,
+   progress kept on the device. This is the reading skill beneath all the site’s rules: once a
+   person can point at the ask inside a paragraph of kindness, the kindness stops working alone.
+   The scenario schema grew an optional `parts` array (annotated for parcel, bank-adjacent
+   voucher, tax-bill, lucky-number, official-app, cny-hair-hee); the test suite validates that
+   fragments reconstruct each message exactly, in order — no drift allowed between the lab and
+   the room.
+4. **The first hour, planned.** A guided six-room walk through The Pause Room, ordered the way
+   lessons build: the parcel, a deliberate *genuine* message beside it, the OTP call, the
+   authority call, the first escalating chain (wall lights climbing live), and a calm Sunday-
+   dinner closer; each stop carries a before-intention and an after-lesson note. Progress in the
+   menu quietly says N/6 kept.
+5. **The suite keeps its teeth:** 3,681 assertions (was 3,473), now including anatomy-schema
+   reconstruction, tour-room existence, and static checks on the service worker (versioned
+   cache, same-origin-only, production registration, clean claim).
+
+## 2.9.0 — Habits that last: the scam year, the revive clock, and 75 rooms (January 2027)
+
+Research this round: the Nov-2025 sentencing of the fake-PayNow-screenshot diner
+(~S$9,000, nearly two years) and the 30 Dec 2026 coffee-stall repeat attempt (the wig visit),
+draw-weekend 4D-prize SMS waves, term-season tuition “closure refunds”, and the year-end
+“holiday fraud risk” advisories noting that payout seasons are predictable copies-of-copies.
+The theme: a defence learned once decays — so this wave is about durability, not volume.
+
+1. **Four more rooms — 71 → 75** (13 genuine): *the payment that never landed* — a customer’s
+   perfect PayNow screenshot at an elder-hawker’s stall (the defence: the credit lives in YOUR
+   app, and courts now agree, with jail for the picture); its positive twin *the beep that is
+   yours* (a real credit push, with the rule written as muscle memory); *the number that
+   matched* — 4D draw-prize advance-fee SMS (chain: the S$30 becomes an escalator); and the
+   term-season *closure refund* portal for a tuition centre that really closed (chain into
+   the court-fee encore).
+2. **The scam year.** The Pause Room’s radar section gains a 12-month calendar strip: each
+   season named with its weather (payout months attract payout fakes; gifting months, gift
+   fakes; closures bring refund forms) and wired to the exact rooms that practise it. This
+   month carries a “live now” mark — the site now knows what time of year it is for scammers.
+3. **A spaced-repetition engine.** A new pure module scores every dictionary topic by its
+   real age in your own history — warm ≤ 14 days, settling ≤ 45, fading ≤ 90, due-to-revive
+   beyond — and a risky last answer ages it a grade faster. My Progress gains a *Memory care*
+   panel: your fading tricks as chips, each linked to its dictionary page.
+4. **The Revive round.** One button (in the room and from Memory care) builds a round only
+   from the fading topics’ rooms, padded with genuine ones so the reflex stays two-sided.
+   `#/play?revive=1` deep-links it. The spacing effect, applied to the shelf itself.
+5. **Wallet cards, cut from the fridge sheet.** The `/card` print now includes two 88 mm
+   dashed-cut cards — front: the three rules and “money in my account is money I can see”;
+   back: the numbers (yours where filled, 1799/1800-255-0000/999 otherwise) with its scissors,
+   because a purse is where the decision actually happens.
+6. **Tests catch themselves being useful:** the new revive unit checks **found a live bug**
+   (a day/ms mix-up that aged every topic 1,000×) — the first regression this suite has
+   refused to ship; plus guide-mapping notes, 5 new flag links, two fresh checker detectors,
+   three radar lines, and a test floor at 74 rooms. `npm test`: **3,473 assertions**, green.
+
 ## 2.8.0 — Four languages, a certificate, and January’s costumes (January 2027)
 
 Research this round: PDPC’s announcement that organisations cease NRIC authentication

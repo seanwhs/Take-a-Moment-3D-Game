@@ -1,4 +1,5 @@
 import { NavLink, Link, useLocation } from 'react-router'
+import { CloudOff } from 'lucide-react'
 import { Menu } from 'lucide-react'
 import { Logo } from '@/components/Logo'
 import { ReadingControls } from '@/components/ReadingControls'
@@ -8,6 +9,23 @@ import { KIND_META, kindsPresent } from '@/lib/library'
 import { cn } from '@/lib/utils'
 import { usePrefs } from '@/lib/prefs'
 import { useEffect, useState } from 'react'
+
+
+/** Honest little status dot: the site works offline; the chip says which mode you are in. */
+function ConnectionChip() {
+  const [on, setOn] = useState(() => typeof navigator === 'undefined' ? true : navigator.onLine)
+  useEffect(() => {
+    const up = () => setOn(true), down = () => setOn(false)
+    window.addEventListener('online', up); window.addEventListener('offline', down)
+    return () => { window.removeEventListener('online', up); window.removeEventListener('offline', down) }
+  }, [])
+  if (on) return null
+  return (
+    <span title="This page lives on your device; everything you opened before still loads." className="bg-stop-soft text-stop inline-flex items-center gap-1.5 rounded-full border-2 border-stop px-2.5 py-0.5 text-sm font-bold">
+      <CloudOff aria-hidden className="size-4" /> Offline — still works
+    </span>
+  )
+}
 
 const links = [
   ...kindsPresent.map((k) => ({ to: `/library?kind=${KIND_META[k].param}`, label: KIND_META[k].plural })),
@@ -40,7 +58,8 @@ export function SiteHeader() {
 
   return (
     <header className="no-print bg-card sticky top-0 z-40 border-b-2 border-primary">
-      <a href="#main" className="bg-primary text-primary-foreground sr-only z-50 rounded-lg px-4 py-3 font-semibold focus:not-sr-only focus:absolute focus:top-2 focus:left-2">
+      <ConnectionChip />
+        <a href="#main" className="bg-primary text-primary-foreground sr-only z-50 rounded-lg px-4 py-3 font-semibold focus:not-sr-only focus:absolute focus:top-2 focus:left-2">
         Skip to content
       </a>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">

@@ -71,7 +71,7 @@ export const glossary: GlossaryEntry[] = [
     plain: 'A big promise — prize, refund, loan, salary — that needs one small payment first. Once you pay, the promise grows and the fees keep coming. The “small fee” is the actual scam.',
     tells: ['You won or receive something you did not apply for', 'A “small” processing fee, tax or charge', 'Fees that keep changing names'],
     doNow: 'No legitimate prize or refund asks the winner to pay. Stop, report, block.',
-    try: ['prize-fee', 'crypto-kiosk'], read: 'why-scams-work-on-clever-people',
+    try: ['prize-fee', 'crypto-kiosk', 'lucky-number', 'closure-refund'], read: 'why-scams-work-on-clever-people',
     also: ['loan-trap', 'refund-scam', 'charity-scam'] },
   { id: 'safe-account', term: 'The “safe account” lie', aka: ['move your money', 'safety account'],
     plain: 'A caller insists your money is at risk and must be moved to a “safe account”, held back for an investigation, or secured through a friendly-looking transfer. There is no safe account. Only theirs.',
@@ -173,7 +173,7 @@ export const glossary: GlossaryEntry[] = [
     plain: 'Goods that exist only as a photograph — trading cards, collectables, a “batch arriving next month”. A deposit is asked for outside the app, “to hold your set”. Later there is always one more fee before a delivery that cannot come, because nothing was ever on order.',
     tells: ['Payment to a bank account instead of the platform checkout', 'A rare item cheap, and “today only”', 'New fees appearing after you pay'],
     doNow: 'Pay in-app with tracked delivery, or at a shop you can visit. Every fee that arrives after payment is the actual scam.',
-    try: ['pokemon-preorder', 'anxious-buyer'], read: 'check-before-you-click',
+    try: ['pokemon-preorder', 'anxious-buyer', 'paid-truly'], read: 'check-before-you-click',
     also: ['advance-fee', 'ride-fare'] },
   { id: 'wangiri', term: 'One-ring call', aka: ['wangiri', 'the call that hung up', 'missed call bait'],
     plain: 'A missed call from a strange number that rang once — the bait is politeness. Those who ring back connect to a premium line billed every minute, and answering flags the number as live for the next wave.',
@@ -215,7 +215,7 @@ export const glossary: GlossaryEntry[] = [
     plain: 'A text or a friend’s hijacked chat says the only way to see the CCTV footage, the unpaid bill, or the “camera fault” is to install a small app. Outside the official store, that app has one quiet job: to copy the one-time codes your bank trusts. Nothing needs clicking twice — the money simply leaves.',
     tells: ['Apps offered by link instead of the store', 'Officials who need your phone to hold their software', 'Install prompts that arrive with a deadline and a refund'],
     doNow: 'Do not install. If you did: power the phone off, use another line to call your bank, then report the number. Apps from messages are not tools — they are visitors.',
-    try: ['camera-lure', 'popup-lockdown'], read: 'check-before-you-click',
+    try: ['camera-lure', 'popup-lockdown', 'official-app'], read: 'check-before-you-click',
     also: ['remote-access', 'otp'] },
   { id: 'seed-phrase', term: 'Recovery-phrase request', aka: ['twelve words', 'wallet migration'],
     plain: 'The twelve ordinary words behind a crypto wallet are not a password someone may ask for — they are the vault with the door removed. Exchanges, banks and “insurers” never need them; every request is, by definition, the theft beginning.',
@@ -295,8 +295,11 @@ export function glossaryForFlag(flag: string): GlossaryEntry | undefined {
   if (/singpass|login|log-in|myinfo|credential/.test(f)) return byId('singpass-misuse')
   if (/look.?alike/.test(f)) return byId('lookalike')
   if (/information|identity|nric/.test(f)) return byId('rule-costume')
+  if (/code you will get|six digits|release.*code/.test(f)) return byId('otp')
+  if (/festival|angbao|gift.*double|share to/.test(f)) return byId('advance-fee')
   if (/cpf|citizenship|renounc/.test(f)) return byId('cpf-unlock')
   if (/re-?regist|compliance|gazett/.test(f)) return byId('rule-costume')
+  if (/keeps changing|changes names|different story/.test(f)) return byId('advance-fee')
   if (/approv/.test(f)) return byId('token-approval')
   if (/pop.?up|billing|unusual (activity|charge)/.test(f)) return byId('tech-support')
   if (/cash handover|cash only|valuabl|doorstep|kiosk|collect|hand over/.test(f)) return byId('doorstep')

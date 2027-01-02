@@ -72,6 +72,35 @@ export default function FridgeCard() {
           {helpline.name}: {helpline.number}<br />{police.name}: {police.number}<br />In danger: {siteConfig.emergency.number}
         </p>
       </section>
+
+      {/* cut-out wallet cards — print with the fridge card above; scissors optional */}
+      <section aria-label="Wallet cards" className="mt-12 w-full max-w-6xl lg:col-span-2">
+        <p className="no-print text-lg"><strong>Also on this page: two wallet cards.</strong> Print the sheet, cut the dashed lines, tape one inside a purse or a house-key fob pouch. Same three rules, the numbers already filled where you filled them. If you prefer a fridge-only print, ignore them — they cannot leave the sheet on their own.</p>
+        <div className="mt-4 grid gap-8 sm:grid-cols-2">
+          {[[0, 1], [2, 3]].map(([a, b], cardNo) => (
+            <div key={cardNo} className="relative mx-auto w-[88mm] max-w-full break-inside-avoid rounded-xl border-2 border-dashed border-black/60 bg-white p-4 text-black">
+              <span className="no-print absolute -top-3 -left-3 text-xl" aria-hidden>✂</span>
+              <p className="font-display font-black leading-tight">Take a moment.</p>
+              <ul className="mt-1.5 space-y-0.5 text-[13px] font-bold leading-snug">
+                <li>{a === 0 ? siteConfig.rule[0].word : siteConfig.rule[1].word}</li>
+                <li>{a === 0 ? siteConfig.rule[1].word : siteConfig.rule[2].word}</li>
+                <li>{a === 0 ? 'Money in my account is money I can see — nothing proves it but my own app.' : 'Who contacted whom? Their message: my door to check.'}</li>
+              </ul>
+              <div className="mt-2 border-t border-black pt-2 text-[12px] font-semibold leading-snug">
+                {/* card B is the numbers card when the family filled theirs */}
+                {b === 3 ? ((v.phone1 || v.phone2 || v.bank) ? (
+                  <>{v.name1 && v.phone1 && <p>{v.name1}: {v.phone1}</p>}{v.name2 && v.phone2 && <p>{v.name2}: {v.phone2}</p>}{v.bank && <p>My bank: {v.bank}</p>}</>
+                ) : (
+                  <>ScamShield 1799 · Police 1800-255-0000 · Emergency 999<br />Bank — the number on the back of the card, never in a message.</>
+                )) : (
+                  <>Lost something today? Call the bank first (number on the card), tell one person, report it. Being fooled is a date, not a character.</>
+                )}
+              </div>
+              <p className="mt-1 text-[10px] font-bold uppercase tracking-wide text-black/60">{cardNo === 0 ? 'front — the three rules' : 'back — the numbers'} · wallet card, cut here</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   )
 }

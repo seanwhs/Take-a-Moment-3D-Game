@@ -1,0 +1,101 @@
+{
+  "id": "cny-hair-hee",
+  "order": 29.2,
+  "title": "The angbao that wants opening",
+  "device": "phone",
+  "channel": "WhatsApp",
+  "from": "“Kun Agong 🧧 (family group)”",
+  "time": "9:15 pm",
+  "message": "HAI HEE Uncle! This year’s special digital angbao — open it and the bank doubles it up to S$388 before CNY eve! Only 40 left in your area: tap here, enter card + code to receive. Gong Xi Fa Cai 🧧🧧 Share to 3 groups and receive a bigger one!",
+  "genuine": false,
+  "reach": 3,
+  "hint": "Prosperity offers that want a card to receive them are not prosperity; they are the same advance-fee costume in festival red. Real angbao need nothing from the receiver.",
+  "flags": [
+    "Too good to be true",
+    "Link you don’t know",
+    "Fee first",
+    "Emotional pull"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Open it — the festival is almost here and it doubles to S$388!",
+      "outcome": "risky",
+      "loss": 388,
+      "feedback": "The “open” page wants a card and a code to “receive the bank’s match” — and codes given to a receiving link are the same key as codes given to a caller. The double blessing turned out to be a double withdrawal.",
+      "then": {
+        "stage": 4,
+        "message": "Next morning your own WhatsApp sends the same angbao to seven family groups — logged out of your phone, still working under your face name.",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Ring each group’s admin by voice from a saved number, warn them it was me-not-me, and re-secure the WhatsApp.",
+            "outcome": "safe",
+            "feedback": "Voice first, text never — and “I sent that” warnings travel faster than shame. The re-secure (new phone number verification, two-step PIN) closes the borrowed mouth; the groups forgive the noise, the lesson sticks for a season."
+          },
+          {
+            "id": "a2",
+            "label": "Say nothing; the family will think it silly, and probably delete by then.",
+            "outcome": "risky",
+            "loss": 120,
+            "feedback": "Silence is how angbao-phishing runs its postman through you: cousins trust your name, tap, and the harvest multiplies on love. The small shame you avoided now belongs to everyone who got the “you” that wasn’t."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Reply in the group by voice: Auntie, is this you sending angbao now?",
+      "outcome": "ok",
+      "feedback": "A good double-check: real Kun Agong laughs, says he never sent it, and the whole family is warned in a day. Only — do not tap or type the link yourself on the way; the question to the sender belongs on their saved number, not their forwarded message."
+    },
+    {
+      "id": "c",
+      "label": "The numbers: 88, the double, the share-onward… report the number and block, then wish the group out loud.",
+      "outcome": "safe",
+      "feedback": "The festival maths: a real angbao costs the giver, never the receiver, and no auspicious number fixes one. Reporting it in season is a kindness to every auntie’s home group — the site calls a block and a report a small good deed. It is the truest hair hee."
+    },
+    {
+      "id": "d",
+      "label": "Forward to your children “to see if this is nice.”",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The trap was built for exactly this warmth — a forwarded festive link carries the family name on it, multiplying trust and reach. Check it by the rule first: the receiver paying nothing is what a real gift is."
+    }
+  ],
+  "analysis": "Every Lunar season brings the digital angbao wave: doubles, lucky amounts, share-to-3-groups luck, and harvest forms asking card and code “to receive.” Police and family-education advice name the same tell each year: nothing owed you demands a payment method to arrive. Genuine digital angbao are direct bank credits or chat apps’ own envelopes — always from the giver’s name, never asking the receiver for anything.",
+  "safeAction": "Never enter card or code to receive a gift; verify by voice to the sender’s saved number. The only share that helps is the warning, worded without the link.",
+  "chapter": "impersonation-borrowed-authority-and-affection",
+  "parts": [
+    {
+      "t": "HAI HEE Uncle!",
+      "r": "hook",
+      "note": "Festival warmth as bait — joy is one of the two fuels every script runs on."
+    },
+    {
+      "t": " This year’s special digital angbao —",
+      "r": "mask",
+      "note": "An old object borrowed for new theft: real angbao cost only the giver."
+    },
+    {
+      "t": " open it and the bank doubles it up to S$388 before CNY eve!",
+      "r": "clue",
+      "note": "Banks do not match red packets; lucky arithmetic plus a bank’s name is the tell."
+    },
+    {
+      "t": " Only 40 left in your area:",
+      "r": "pressure",
+      "note": "Scarcity on something “free” — gifts that arrive have no stock limit."
+    },
+    {
+      "t": " tap here, enter card + code to receive.",
+      "r": "ask",
+      "note": "The receiver paying to receive: four words that end any payout argument."
+    },
+    {
+      "t": "Gong Xi Fa Cai 🧧🧧 Share to 3 groups and receive a bigger one!",
+      "r": "clue",
+      "note": "The receiver paying to receive: four words that end any payout argument."
+    }
+  ]
+}

@@ -79,4 +79,10 @@ export const SCENARIO_GUIDES: Record<string, string> = {
   'tax-bill': 'check-before-you-click',
   'aircon-promo': 'is-it-really-them',
   'nric-true': 'our-family-scam-plan',
+  'hawker-paid': 'check-before-you-click',
+  'lucky-number': 'why-scams-work-on-clever-people',
+  'closure-refund': 'if-you-think-you-have-been-scammed',
+  'paid-truly': 'our-family-scam-plan',
+  'cny-hair-hee': 'before-you-reply-to-that-text',
+  'official-app': 'check-before-you-click',
 }

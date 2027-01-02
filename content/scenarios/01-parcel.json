@@ -46,5 +46,27 @@
   "analysis": "A classic parcel scam. The tiny amount is there to lower your guard, and the link leads to a fake courier site that steals card details.",
   "safeAction": "Do not click. Open the courier’s official app or website yourself, and check whether you are expecting a parcel.",
   "from": "+65 8•• •• 214",
-  "chapter": "practice-lab-scam-or-safe"
+  "chapter": "practice-lab-scam-or-safe",
+  "parts": [
+    {
+      "t": "Your parcel could not be delivered",
+      "r": "hook",
+      "note": "A worry about something ordinary — the hook is the flinch, not the event."
+    },
+    {
+      "t": " because the address is incomplete.",
+      "r": "mask",
+      "note": "Couriers do know addresses; “incomplete” is accusation as pretext."
+    },
+    {
+      "t": " Pay S$0.50 to reschedule:",
+      "r": "ask",
+      "note": "A payment dressed as a formality, for a delivery that already arrived on its own."
+    },
+    {
+      "t": " [link]",
+      "r": "clue",
+      "note": "The link is the whole scam; the fee is just politeness toward it."
+    }
+  ]
 }

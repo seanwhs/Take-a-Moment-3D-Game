@@ -12,6 +12,8 @@ import Help from '@/pages/Help'
 import Report from '@/pages/Report'
 import FridgeCard from '@/pages/FridgeCard'
 import Languages from '@/pages/Languages'
+import Offline from '@/pages/Offline'
+import Anatomy from '@/pages/Anatomy'
 import About from '@/pages/About'
 import NotFound from '@/pages/NotFound'
 import Academy from '@/pages/Academy'
@@ -61,6 +63,8 @@ export default function App() {
             <Route path="/report" element={<Report />} />
             <Route path="/card" element={<FridgeCard />} />
             <Route path="/languages" element={<Languages />} />
+            <Route path="/offline" element={<Offline />} />
+            <Route path="/anatomy" element={<Anatomy />} />
             <Route path="/help" element={<Help />} />
             <Route path="/about" element={<About />} />
             <Route path="*" element={<NotFound />} />

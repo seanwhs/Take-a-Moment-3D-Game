@@ -28,6 +28,8 @@ export function SiteFooter() {
             {' · '}
             <Link to="/card" className="underline">Fridge card</Link>
             {' · '}
+            <Link to="/offline" className="underline">Works offline</Link>
+            {' · '}
             <Link to="/about" className="underline">About this site</Link>
           </p>
         </div>

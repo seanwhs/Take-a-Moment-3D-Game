@@ -1,7 +1,7 @@
 import { achievements, type Achievement } from './data'
 const KEY='tam-v2-progress'
 export type Attempt={scenarioId:string;safe:boolean;date:string;source?:'practice'|'pause-room'|'rapid';label?:string}
-export type Progress={attempts:Attempt[];completedLessons:string[];completedCourses:string[];checklist:string[];daily:string[];roundsPlayed?:number;roundsBest?:number;completedQuizzes?:string[]}
+export type Progress={attempts:Attempt[];completedLessons:string[];completedCourses:string[];checklist:string[];daily:string[];roundsPlayed?:number;roundsBest?:number;completedQuizzes?:string[];anatomy?:{done:number;attempts:number}}
 const empty:Progress={attempts:[],completedLessons:[],completedCourses:[],checklist:[],daily:[],roundsPlayed:0,roundsBest:0,completedQuizzes:[]}
 /** A clean slate — for initial render and for the reset button. */
 export const freshProgress=():Progress=>({attempts:[],completedLessons:[],completedCourses:[],checklist:[],daily:[]})

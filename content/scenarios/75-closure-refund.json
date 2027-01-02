@@ -1,0 +1,63 @@
+{
+  "id": "closure-refund",
+  "order": 28.9,
+  "title": "The centre has closed; the cheque waits",
+  "device": "laptop",
+  "channel": "Email",
+  "from": "“Refunds — BrightMinds Tuition”",
+  "time": "7:30 pm",
+  "message": "Dear parent: BrightMinds ceases operations 31 May. Your child’s fees balance (S$1,180) is approved for priority refund; complete the bank/claim portal by Friday via the attachment or we must forfeit the pool to creditors. — Liquidation desk",
+  "genuine": false,
+  "reach": 4,
+  "hint": "Grief about a closed centre and a Friday before money returns to you: the sadness is borrowed, the form is the trap. Real refunds from real insolvencies are filed with the official receiver — never through an attachment.",
+  "flags": ["Attachment", "Urgency", "Asks for personal information", "Official name", "Emotional pull"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Fill the portal — the centre’s logo, your child’s class; it knows everything.",
+      "outcome": "risky",
+      "loss": 1180,
+      "feedback": "The details came from the receipt you emailed them years ago, and the logo costs nothing. The “portal” harvested bank credentials that were used within a week — and a true refund never asks your bank back from you; the payer already holds it.",
+      "then": {
+        "stage": 4,
+        "message": "Twelve days later — a call from the “insolvency firm” handling the closure: a S$90 court-stamp fee is needed before your queued refund releases, or it lapses back into the pool.",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Pay the S$90 to unlock the queued refund.",
+            "outcome": "risky",
+            "loss": 90,
+            "feedback": "The escalator: fee, bond, courier, “release number” — each payment buys a bigger chair and never the door. A refund that costs progressively more to receive was never money; it was a billing schedule."
+          },
+          {
+            "id": "a2",
+            "label": "“Send me the court file number; I will watch the public insolvency register” — hang up, report the number.",
+            "outcome": "safe",
+            "feedback": "That is how real claims live: on public registers with weeks-long deadlines and no phone urgency. The false desk vanishes at the phrase “file number” — proof that its whole office was the phone call."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Verify the closure yourself: the centre’s own channels, news, and the official insolvency notices you search up.",
+      "outcome": "safe",
+      "feedback": "Truth is patient and public: closures run through registers and newspapers, claims through forms on official domains. If the event is real, one honest search finds it; if no portal appears except the one in your inbox, the only attachment worth opening was always going to be from the address you typed."
+    },
+    {
+      "id": "c",
+      "label": "Reply asking for the registration, case number, and liquidator’s published name.",
+      "outcome": "ok",
+      "feedback": "They will produce neat, copied everything. Questions are right only when followed by the other channel: the old receipts’ original contact, the public register, the trustee’s published line. Ask, then verify where they are not standing."
+    },
+    {
+      "id": "d",
+      "label": "Print nothing; forward to the other parents’ group so everyone checks together.",
+      "outcome": "safe",
+      "feedback": "Collective verification is the oldest defence: three parents, three channels, one fake inside twenty minutes. And when a true closure does run, the group reads the notice together and files together — the sad thing handled with clean hands."
+    }
+  ],
+  "analysis": "Fake closure/refund letters piggyback on real events — centres close, insolvencies happen, parents are owed — then weaponise disappointment and Friday. Genuine machinery is public and slow precisely to bear scrutiny: registers, notices, official domains, weeks not hours, and never a bank-detail form sent to the side that already has your payment.",
+  "safeAction": "Verify the closure through your own searches and the centre’s original contacts; file only at official domains. Never fill attachment forms, never pay to be paid. The parents’ group is your fastest fact-checker.",
+  "chapter": "if-it-has-already-happened"
+}

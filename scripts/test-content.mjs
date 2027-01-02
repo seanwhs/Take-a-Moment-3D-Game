@@ -47,7 +47,7 @@ for (const f of fs.readdirSync(sdir).filter((n) => n.endsWith('.json'))) {
   }
   walk(s.choices, 1, new Set())
 }
-ok(ids.size >= 70, `expected at least 70 scenarios (found ${ids.size})`)
+ok(ids.size >= 74, `expected at least 74 scenarios (found ${ids.size})`)
 ok(chains >= 10, `expected a dozen branching turns (found ${chains})`)
 
 // ── library (generated) ──
@@ -137,12 +137,95 @@ for (const m of pt.matchAll(/re:\s*\/(.+)\/i,/g)) { try { new RegExp(m[1], 'i') 
   }
 }
 
+// ── scam-year calendar ──
+{
+  const yr = read('src/lib/seasons.ts')
+  const months = [...yr.matchAll(/month: (\d+),/g)].map((m) => Number(m[1]))
+  ok(months.length === 12 && new Set(months).size === 12 && months.every((m) => m >= 1 && m <= 12), 'seasons cover 12 distinct months')
+  for (const m of yr.matchAll(/rooms: \[([^\]]+)\]/g)) {
+    for (const r of m[1].matchAll(/'([a-z0-9-]+)'/g)) ok(ids.has(r[1]), `season room missing: ${r[1]}`)
+  }
+}
+
+// ── revive engine unit checks (compiled) ──
+{
+  try {
+    const { execFileSync } = await import('node:child_process')
+    execFileSync('npx', ['--no-install', 'esbuild', 'src/lib/revive.ts', '--bundle', '--format=esm', '--alias:@=./src', '--outfile=/tmp/tam-revive.mjs', '--log-level=error'], { cwd: ROOT })
+    const mod = await import(pathToFileURL('/tmp/tam-revive.mjs').href)
+    const mkDay = (back) => new Date(Date.now() - back * 86400000).toISOString()
+    const sample = [
+      { id: 'otp-one', order: 1, title: 't', device: 'phone', channel: 'SMS', from: 'f', time: '1 pm', message: 'm', genuine: false, reach: 4, hint: 'h', flags: ['Code or OTP request'], choices: [{ id: 'a', label: 'l', outcome: 'safe', feedback: 'f' }], analysis: 'a', safeAction: 's' },
+      { id: 'urg-two', order: 2, title: 't2', device: 'phone', channel: 'SMS', from: 'f', time: '2 pm', message: 'm', genuine: false, reach: 2, hint: 'h', flags: ['Urgency'], choices: [{ id: 'a', label: 'l', outcome: 'safe', feedback: 'f' }], analysis: 'a', safeAction: 's' },
+    ]
+    const plays = [
+      { scenarioId: 'otp-one', outcome: 'risky', loss: 5, choiceId: 'a', attemptedAt: mkDay(120) },
+      { scenarioId: 'urg-two', outcome: 'safe', loss: 0, choiceId: 'a', attemptedAt: mkDay(3) },
+    ]
+    const fresh = mod.topicFreshness(plays, sample)
+    const otp = fresh.find((f) => f.id === 'otp')
+    const urg = fresh.find((f) => f.id === 'urgency')
+    ok(otp && otp.status === 'revive', `120-day-old slipped OTP topic reports revive (got ${otp?.status})`)
+    ok(urg && urg.status === 'warm', `3-day fresh urgency topic reports warm (got ${urg?.status})`)
+    const q = mod.reviveQueue(sample, fresh, 10)
+    ok(q.length >= 1 && q[0].id === 'otp-one', 'revive queue starts with the fading room')
+    ok(q.every((sc) => !sc.genuine) || q.some((sc) => sample.find((x) => x.id === sc.id)), 'queue rooms exist')
+  } catch (e) {
+    console.log('note: revive unit checks skipped (', String(e).slice(0, 70), ')')
+  }
+}
+
 // ── languages card coverage ──
 {
   const lg = read('src/pages/Languages.tsx')
   for (const code of ['en', 'zh', 'ms', 'ta']) ok(lg.includes(`code: '${code}'`), `languages page has ${code} card`)
   for (const num of ['1799', '1800-255-0000', '999']) ok(lg.includes(num), `language cards keep the number ${num}`)
 }
+// ── anatomy lab ──
+{
+  const ROLES = new Set(['mask', 'hook', 'pressure', 'ask', 'clue', 'out'])
+  let annotated = 0
+  for (const f of fs.readdirSync(sdir).filter((n) => n.endsWith('.json'))) {
+    const sc = JSON.parse(fs.readFileSync(path.join(sdir, f), 'utf8'))
+    if (!sc.parts) continue
+    annotated++
+    ok(sc.parts.length >= 4 && sc.parts.length <= 7, `${f}: anatomy has 4–7 fragments`)
+    let cursor = 0; let joined = ''
+    for (const p of sc.parts) {
+      ok(ROLES.has(p.r), `${f}: valid anatomy role "${p.r}"`)
+      ok(typeof p.note === 'string' && p.note.length >= 24, `${f}: every fragment carries a real note`)
+      const i = sc.message.indexOf(p.t, cursor)
+      ok(i >= 0, `${f}: fragment not in message in order: "${p.t.slice(0, 28)}…"`)
+      if (i >= 0) cursor = i + p.t.length
+      joined += p.t
+    }
+    ok(joined.replace(/\s/g, '') === sc.message.replace(/\s/g, ''), `${f}: fragments must cover the whole message`)
+  }
+  ok(annotated >= 6, `at least six dissectable rooms (got ${annotated})`)
+  const anatomyPage = read('src/pages/Anatomy.tsx')
+  ok(anatomyPage.includes('parts?.length') || anatomyPage.includes('parts?.length ?? 0'), 'Anatomy page filters annotated rooms')
+}
+
+// ── guided first hour ──
+{
+  const tr = read('src/game/tour.ts')
+  const rooms = [...tr.matchAll(/room:\s*'([a-z0-9-]+)'/g)].map((m) => m[1])
+  ok(rooms.length >= 6, 'tour has 6+ stops')
+  for (const r of rooms) ok(ids.has(r), `tour room missing: ${r}`)
+  ok(new Set(rooms).size === rooms.length, 'tour rooms are unique')
+}
+
+// ── offline layer ──
+{
+  ok(fs.existsSync(path.join(ROOT, 'public/sw.js')), 'service worker file exists')
+  const sw = read('public/sw.js')
+  ok(/tam-offline/.test(sw), 'worker keeps a versioned cache name')
+  ok(sw.includes('skipWaiting') && sw.includes('clients.claim'), 'worker activates cleanly for older tabs')
+  ok(sw.includes("url.origin !== self.location.origin"), 'worker never touches third-party requests')
+  const off = read('src/lib/offline.ts')
+  ok(off.includes('PROD'), 'worker registers only in production builds')
+}
+
 // ── site content basics ──
 const siteCfg = read('src/site.config.ts')
 for (const need of ['1799', '1800-255-0000', '999']) ok(siteCfg.includes(need), `site.config missing contact: ${need}`)

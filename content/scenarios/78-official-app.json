@@ -1,0 +1,95 @@
+{
+  "id": "official-app",
+  "order": 29.5,
+  "title": "The official app not in the store",
+  "device": "phone",
+  "channel": "SMS + call",
+  "from": "“Agency disbursement unit”",
+  "time": "2:40 pm",
+  "message": "Ma’am, your household assistance payout is ready (reference on file). Download our new official app to receive it — the Play Store version has a fault today, so use this link and install; after that, the bank code you get will release the sum.",
+  "genuine": false,
+  "reach": 5,
+  "hint": "Governments do not distribute money through apps that avoid their own stores, nor through a “code you will get later.” That second sentence is the whole mechanism: the app is a mailroom for your codes.",
+  "flags": [
+    "Download an app",
+    "Ask for personal information",
+    "Official name",
+    "Urgency"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Install it — the reference number is right and “Play Store fault” sounds like these things.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "Malware dressed as a government app is the precise pattern police named for seniors in 2026: installed from outside the stores, it forwards your SMS quietly, and later codes — bank codes, login codes — arrive at the same time they are read by someone else.",
+      "then": {
+        "stage": 4,
+        "message": "That night the “agency” calls warmly: “the payout needs a bank code to enter your account — please read the six digits now. It is routine; the app will ask you to stay on the line, to confirm.” Two codes arrive, neither of them yours.",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Power the phone off, call the bank from another phone on the card’s number, report the app at ScamShield.",
+            "outcome": "safe",
+            "feedback": "Correct and swift — the borrowed phone is a compromised door, so it is taken out of the conversation; the bank moves on your voice; reporting the app feeds the blocklist. It is also the sequence the 2026 advisories print for this exact malware."
+          },
+          {
+            "id": "a2",
+            "label": "Read one code only — surely two were sent by mistake.",
+            "outcome": "risky",
+            "loss": 1500,
+            "feedback": "One code is the door; “mistake” is the pause that keeps you polite. With it they authorise the transfer you are now hearing about rather than reading, because the confirmation SMS — the last real witness — is also being read by the app."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Refuse the bypass: official apps live in stores — search by the agency’s real name there, and open the payout in the app you already have.",
+      "outcome": "safe",
+      "feedback": "This is the rule in one motion: a body that calls itself official installs itself in public. Where nothing appears in the stores, the “app” was the crime; the real payout, if any, waits in your own log-ins without a download."
+    },
+    {
+      "id": "c",
+      "label": "Ask them to hold it while you ring the agency’s published number yourself.",
+      "outcome": "safe",
+      "feedback": "Verification through your own door ends it — the published line has never heard the reference. The hold request is powerful because a scam’s whole nature is refusal to wait; their anger becomes the answer."
+    },
+    {
+      "id": "d",
+      "label": "Screenshot the error, text the family group, let everyone check the store together.",
+      "outcome": "ok",
+      "feedback": "Collective checking is how families police these things; just keep the link itself off the group — the screenshot carries it. A “faulted store version” story spreads, verified by three nieces in two minutes: fake."
+    }
+  ],
+  "analysis": "In 2026 police warnings named malware-enabled government-impersonation scams targeting seniors precisely: fake disbursement calls that route the victim away from app stores toward “the official app tonight.” Sideloaded, such apps intercept one-time codes — the same theft as reading an OTP aloud, done silently, before the bank even suspects.",
+  "safeAction": "Official software is found in official stores, searched by you, never sent. And no payout, ever, needs the code your bank texts next. If you installed: power off, phone the bank from elsewhere, report the app, reset the codes that crossed it.",
+  "chapter": "new-frontiers-scams-in-the-age-of-ai",
+  "parts": [
+    {
+      "t": "Ma’am, your household assistance payout is ready",
+      "r": "hook",
+      "note": "Entitlement language to start — “your money is waiting”, which is never how money moves toward you."
+    },
+    {
+      "t": " (reference on file).",
+      "r": "mask",
+      "note": "Empty brackets: nothing in this sentence is checkable except what you can check yourself."
+    },
+    {
+      "t": " Download our new official app",
+      "r": "clue",
+      "note": "Every official body lives in the store; anything that must bypass it is the exception that convicts itself."
+    },
+    {
+      "t": " to receive it — the Play Store version has a fault today",
+      "r": "pressure",
+      "note": "A “technical fault” that conveniently points off the safe road — urgency dressed as IT support."
+    },
+    {
+      "t": ", so use this link and install; after that, the bank code you get will release the sum.",
+      "r": "ask",
+      "note": "The code arriving later belongs to the app now, quietly: the payout was a courier story for your codes."
+    }
+  ]
+}

@@ -11,6 +11,14 @@ export interface Choice {
   then?: { message: string; choices: Choice[]; stage?: number }
 }
 
+export type AnatomyRole = 'mask' | 'hook' | 'pressure' | 'ask' | 'clue' | 'out'
+
+export interface MessagePart {
+  t: string
+  r: AnatomyRole
+  note: string
+}
+
 export interface Scenario {
   id: string
   order: number
@@ -25,6 +33,9 @@ export interface Scenario {
   reach: number
   hint: string
   flags: string[]
+  /** Optional dissection for the Anatomy Lab: ordered fragments of the message,
+      each tagged with the move it performs (mask/hook/pressure/ask/clue/out) and a note. */
+  parts?: MessagePart[]
   choices: Choice[]
   analysis: string
   safeAction: string

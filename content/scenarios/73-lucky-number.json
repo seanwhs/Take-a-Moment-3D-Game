@@ -1,0 +1,97 @@
+{
+  "id": "lucky-number",
+  "order": 28.5,
+  "title": "The number that matched",
+  "device": "phone",
+  "channel": "SMS",
+  "from": "+60 3-•• •• 7781",
+  "time": "5:45 pm",
+  "message": "CONGRATULATIONS! Your phone number’s last digits matched our 4D draw of today: $2,800 released with tomorrow’s batch. Reply NAME + NRIC last 3 to claim; a small handling fee S$30 by PayNow makes you priority. Offer to 6pm only.",
+  "genuine": false,
+  "reach": 4,
+  "hint": "Your number was on their list, not in a draw. A prize that arrives for never having bought a ticket, with a fee to unlock, is one sentence: advance-fee, wearing local colours.",
+  "flags": [
+    "You never entered",
+    "Fee first",
+    "Urgency",
+    "Asks for personal information"
+  ],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Pay the S$30 to get it “in the priority batch” — twenty-eight hundred for thirty is arithmetic.",
+      "outcome": "risky",
+      "loss": 30,
+      "feedback": "The arithmetic is theirs: thirty from a hundred people is three thousand, before tomorrow’s “documentary stamp fee” and next week’s “release code upgrade”. Paying makes you a proven payer; the batch priority becomes a subscription.",
+      "then": {
+        "stage": 4,
+        "message": "“Sir, the $2,800 is approved. The release system shows your name needs one more verification: S$120 bond, refunded after payout, per lottery law.” A neat PDF of the “law” is attached.",
+        "choices": [
+          {
+            "id": "a1",
+            "label": "Pay the bond — the PDF has a government address on it.",
+            "outcome": "risky",
+            "loss": 120,
+            "feedback": "PDF addresses are copied from the real thing in seconds; genuine lotteries deduct fees from winnings, never ask winners to top up to be paid. The escalator of fees is the actual product."
+          },
+          {
+            "id": "a2",
+            "label": "Stop, report the number to ScamShield and block — keep their thirty dollars’ worth of lesson.",
+            "outcome": "safe",
+            "feedback": "The clean exit. You paid less than a ticket for a lesson that now guards your wallet every draw day; and the report makes their number cost more than it earns."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "label": "Block, report, and tell nobody won anything.",
+      "outcome": "safe",
+      "feedback": "Correct in one motion. Licensed draws invite you to pay them, not the reverse; a message that pays nothing to enter and wants something to release is the old advance-fee with local colours — police advisories name it every year around draw weekends."
+    },
+    {
+      "id": "c",
+      "label": "Reply NAME + the three digits — they’re public anyway.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "Nothing private survives assembly: three NRIC characters plus one name plus a live number are bricks for the calls that will come “from” your bank, your telco, a “lottery law” next quarter. The digits weren’t public; they were casual. That is precisely their plan."
+    },
+    {
+      "id": "d",
+      "label": "Ring the number back and ask to speak to the manager of the draw.",
+      "outcome": "risky",
+      "loss": 0,
+      "feedback": "The manager is warm, calls you by the name you half-gave, and read the same PDF. Calling their number joins their channel: what you say is material for the story; what they say is bought by the minute of international charge your call becomes."
+    }
+  ],
+  "analysis": "Prize-pool impersonation (4D/Toto dressed up, foreign shortcodes, a fee to release) has run in waves before and after every major draw announcement, peaking when big jackpots trend. The tell is physical law, not luck: legitimate prizes are paid FROM the prize; this model collects TO the prize — the advance-fee, local costume.",
+  "safeAction": "You entered nothing; you won nothing. No fee, name, or NRIC digit leaves your hand. Block, report — and mention it at the coffee stall, where these SMS lands hardest on the luckiest-seeming days.",
+  "chapter": "anatomy-of-a-scam",
+  "parts": [
+    {
+      "t": "CONGRATULATIONS!",
+      "r": "hook",
+      "note": "Celebration without participation — the first thing a prize should not need."
+    },
+    {
+      "t": " Your phone number’s last digits matched our 4D draw of today: $2,800 released with tomorrow’s batch.",
+      "r": "mask",
+      "note": "A draw that already knows you “matched”; legitimate operators never announce winners by text, and the prize has a schedule so you cannot get a calm one."
+    },
+    {
+      "t": " Reply NAME + NRIC last 3 to claim;",
+      "r": "ask",
+      "note": "Data parts, priced like a ticket: a name plus three characters of an identity number, to be “verified” at will by whoever calls next."
+    },
+    {
+      "t": " a small handling fee S$30 by PayNow makes you priority.",
+      "r": "clue",
+      "note": "The advance-fee in its purest form — the fee is the product."
+    },
+    {
+      "t": " Offer to 6pm only.",
+      "r": "pressure",
+      "note": "A disappearing window, so the story gets told before anyone rings home to test it."
+    }
+  ]
+}

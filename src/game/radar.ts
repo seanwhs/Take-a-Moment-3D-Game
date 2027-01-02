@@ -33,4 +33,7 @@ export const RADAR: RadarItem[] = [
   { label: 'NRIC “re-registration”', blurb: 'The new anti-collecting law, worn as a must-submit-now notice', scenarioId: 'nric-compliance' },
   { label: 'Revised tax-bill emails', blurb: 'Attachments and surcharge countdowns, IRAS-warned Dec 2026', scenarioId: 'tax-bill' },
   { label: 'Doorstep “annual service”', blurb: 'The aircon man who is already downstairs', scenarioId: 'aircon-promo' },
+  { label: 'The fake payment screenshot', blurb: '“Paid” on their phone; missing from yours — hawkers’ 2026 plague', scenarioId: 'hawker-paid' },
+  { label: '“Your number matched the draw”', blurb: '4D-prize advance-fee texts around draw weekends', scenarioId: 'lucky-number' },
+  { label: 'Closure “refund” portals', blurb: 'Dead centres, live forms: attachment refunds, term-season wave', scenarioId: 'closure-refund' },
 ]

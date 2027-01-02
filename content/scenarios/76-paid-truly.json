@@ -1,0 +1,43 @@
+{
+  "id": "paid-truly",
+  "order": 28.7,
+  "title": "The beep that is yours",
+  "device": "phone",
+  "channel": "Bank push",
+  "from": "Your own payments app",
+  "time": "8:22 am",
+  "message": "PAYNOW RECEIVED — S$6.30 from TAN WEI MING. Balance: S$1,233.44. Swipe for receipt, share with the morning regular who ‘paid’ already.",
+  "genuine": true,
+  "reach": 0,
+  "hint": "This is what the other side of the same moment looks like: the notice arrives in YOUR app, with your balance after it. Notice how little it asks you to feel.",
+  "flags": [],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Hand the kopi over, thank the customer, carry on.",
+      "outcome": "safe",
+      "feedback": "Credit visible, amount matched, name known — the payment existed and the queue moved. The entire lesson of the screenshot scam, told by its quiet opposite: money you can see is money that needs no argument."
+    },
+    {
+      "id": "b",
+      "label": "Keep this feeling as the rule: “when someone says paid, I look at mine, never theirs.”",
+      "outcome": "safe",
+      "feedback": "Rules learn best beside a felt example — the beep, the number, the toast. A year of this one sentence is the year that has no story in it. That is the whole win a stall can hope for, and this is what hope looks like when it is a habit."
+    },
+    {
+      "id": "c",
+      "label": "Show the young helper the balance line and ask him to write the one rule on the till card: payment seen in my app.",
+      "outcome": "safe",
+      "feedback": "Teaching it makes you the one who owns it, and the rule outlives your shifts. His generation will face the same trick in every QR they touch; yours will hand over the sentence as casually as the kaya toast. The best kind of inheritance."
+    },
+    {
+      "id": "d",
+      "label": "Save a screenshot as evidence to send family — the app works after all!",
+      "outcome": "ok",
+      "feedback": "Harmless and a little funny: you just made the very object you distrust, from the right side of it. Onward: evidence from the witness box beats evidence from the stranger’s phone — and if anyone ever doubts a payment from your stall, the ledger answers."
+    }
+  ],
+  "analysis": "The real payment. The proof lives in your bank — timestamp, sender, resulting balance — not in a photo of a stranger’s screen. Compare to the morning’s other message: one contains your account, the other contains an accusation of patience. That sentence is why you can relax with the beep and tense at the picture.",
+  "safeAction": "Serve when YOUR app names it. Everything else is theatre on someone else’s screen — good, sometimes, as a toast; never, ever as money.",
+  "chapter": "fake-messages-links-and-qr-codes"
+}

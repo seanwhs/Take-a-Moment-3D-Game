@@ -1,0 +1,44 @@
+{
+  "id": "hawker-paid",
+  "order": 28.2,
+  "title": "The payment that never landed",
+  "device": "phone",
+  "channel": "At the stall",
+  "from": "Customer at your coffee-stall counter",
+  "time": "8:15 am",
+  "message": "“Done, uncle! Three kopi, S$6.30 — look, PAYMENT SUCCESS.” He turns his phone to show a perfect PayNow screen, your stall’s name on it, amount correct, timestamp fresh. The queue is growing and his hand is reaching for the kaya toast.",
+  "genuine": false,
+  "reach": 3,
+  "hint": "His phone tells you about his money. Yours tells you about yours. When the two disagree, yours is the witness — the courts since 2025 have agreed, with jail terms for the screenshots.",
+  "flags": ["Cash only", "Story keeps changing", "Pressure"],
+  "choices": [
+    {
+      "id": "a",
+      "label": "Wave the toast over — the screen says paid, the queue says hurry.",
+      "outcome": "risky",
+      "loss": 6.3,
+      "feedback": "Six thirty is nothing once; multiplied by a hundred mornings it is a wage. The screenshot was built in a free app in two minutes, and the maker eats at stalls every day. Courts have sentenced exactly this fraud — nearly two years for S$9,000 of meals — but meals do not come back."
+    },
+    {
+      "id": "b",
+      "label": "“Kindly wait one minute — I check my own phone.” Credit or beep first, food after.",
+      "outcome": "safe",
+      "feedback": "The whole rule of the stall in twelve words: money in is a fact in YOUR app, a screenshot is a story in theirs. If it is real it lands while the toast is buttered; the fakers’ hand slows exactly there, and often they leave. Your queue will understand you by the third morning."
+    },
+    {
+      "id": "c",
+      "label": "Ask him to “cancel and send again” so it shows properly this time.",
+      "outcome": "ok",
+      "feedback": "Clever and gentle — a cancel-retry is his problem now, not yours; many bluffers retreat from a repeat request. Keep the last step anyway: the rule stays credit in your account, not a fresh screenshot on his."
+    },
+    {
+      "id": "d",
+      "label": "Say cash is simplest today and keep the toast while he finds notes.",
+      "outcome": "safe",
+      "feedback": "Cash settles before it walks away, and no one sues a stall for asking. The regulars adapt; the screenshot men do not come back, which was the point of the sentence."
+    }
+  ],
+  "analysis": "Fake PayNow proof-of-payment at food stalls kept making Singapore news through 2025–2026 — altered screenshots, even repeat offenders in wigs on the second visit — because elder hawkers feel rude doubting a screen, and queues pressure the hand. The defence is physical, not digital: your own notification (or your PayNow app ledger) is the only payment that exists.",
+  "safeAction": "Serve only after the credit is on YOUR device, amount matched, sender known. A photo of a screen is not money; being slow for one minute beats being robbed for a year.",
+  "chapter": "fake-messages-links-and-qr-codes"
+}

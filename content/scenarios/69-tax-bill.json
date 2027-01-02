@@ -10,7 +10,13 @@
   "genuine": false,
   "reach": 4,
   "hint": "Read the shape: fear instead of greed, but the same fingerprints — an attachment, a deadline, a link they chose. In tax season the costume is new; the trick is not.",
-  "flags": ["Attachment", "Look-alike domain", "Urgency", "Official name", "Irreversible payment"],
+  "flags": [
+    "Attachment",
+    "Look-alike domain",
+    "Urgency",
+    "Official name",
+    "Irreversible payment"
+  ],
   "choices": [
     {
       "id": "a",
@@ -41,5 +47,32 @@
   ],
   "analysis": "Late 2026, the tax authority warned of scam emails pretending to be revised Notices of Assessment, carrying attachments and payment links. This is fear-phishing in the season when everyone half-expects a bill: the difference from the refund variant is direction — money out instead of money in — and it can be more convincing precisely because nobody wants “unpaid tax” in their future.",
   "safeAction": "Never open attachments or pay through links in tax emails yourself. Type the official portal address you already know, look for the real assessment, and if unclear, call the authority’s published number before surcharges or sleep.",
-  "chapter": "the-verify-routine"
+  "chapter": "the-verify-routine",
+  "parts": [
+    {
+      "t": "REVISED ASSESSMENT:",
+      "r": "mask",
+      "note": "Two caps words lifted from real letters; in tax season, everyone half-expects this sentence."
+    },
+    {
+      "t": " your account shows additional tax of S$1,204 payable.",
+      "r": "hook",
+      "note": "Fear in the other direction — money out. Same engine opposite sign."
+    },
+    {
+      "t": " The revised Notice of Assessment is attached as a PDF;",
+      "r": "clue",
+      "note": "Real assessments are inside your portal, already logged; an attachment is a printing press."
+    },
+    {
+      "t": " payment by Friday",
+      "r": "pressure",
+      "note": "Genuine tax processes run on filing seasons, not five-day threat clocks."
+    },
+    {
+      "t": " avoids 5% surcharge and enforcement. For the payment portal use this quick link.",
+      "r": "ask",
+      "note": "The portal is the trapdoor; the tax bill was always a rehearsal of the link."
+    }
+  ]
 }

@@ -51,6 +51,7 @@ interface GameState {
   markDaily: (key: string) => void
   recordRound: (rec: RoundRecord) => void
   petCat: () => void
+  markAnatomy: (st: { done: string[]; score: number; attempts: number }) => void
   setSetting: <K extends keyof Settings>(k: K, v: Settings[K]) => void
 }
 
@@ -127,6 +128,9 @@ export const useGame = create<GameState>((set, get) => ({
     writeDailyLog(daily)
     set({ daily })
     updateProgress((p) => ({ ...p, daily: Array.from(new Set([...(p.daily ?? []), key])) }))
+  },
+  markAnatomy: (st) => {
+    updateProgress((p) => ({ ...p, anatomy: { done: st.done.length, attempts: st.attempts } }))
   },
   petCat: () => {
     const hellos = get().hellos + 1

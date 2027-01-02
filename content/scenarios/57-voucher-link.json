@@ -10,7 +10,12 @@
   "genuine": false,
   "reach": 4,
   "hint": "There is only one question, and it takes two seconds to ask: does the address begin voucher.redeem.gov.sg? Anything else is not the redeem page.",
-  "flags": ["Look-alike domain", "Urgency", "Link you don’t know", "Official name"],
+  "flags": [
+    "Look-alike domain",
+    "Urgency",
+    "Link you don’t know",
+    "Official name"
+  ],
   "choices": [
     {
       "id": "a",
@@ -59,5 +64,32 @@
   ],
   "analysis": "Authorities warned about this exact costume in 2025–2026: fake CDC/SG60/“payout voucher” messages on SMS, Telegram and Instagram, pushing a code or log-in that steals the account rather than the wallet. Government vouchers live at one address, and the address itself is the verification.",
   "safeAction": "Only voucher.redeem.gov.sg redeems vouchers — type it yourself, or open the official app. A voucher page that wants a login, a code, or your Telegram is collecting something else entirely.",
-  "chapter": "the-verify-routine"
+  "chapter": "the-verify-routine",
+  "parts": [
+    {
+      "t": "PA notice:",
+      "r": "mask",
+      "note": "Two borrowed initials doing all the costume work; a sender name is typed, never verified."
+    },
+    {
+      "t": " your family's CDC vouchers (S$300) expire this Sunday.",
+      "r": "pressure",
+      "note": "A weekend invented for your money — real credits wait without drama."
+    },
+    {
+      "t": " Redeem here before lapse:",
+      "r": "hook",
+      "note": "Addressed to the household at once: it wants every phone in the family group."
+    },
+    {
+      "t": " https://cdc-voucher.sg-claim.top",
+      "r": "clue",
+      "note": "The whole case sits in this address. Official vouchers begin voucher.redeem.gov.sg; anything else is a costume."
+    },
+    {
+      "t": " — log in with your Telegram to speed up the claim.",
+      "r": "ask",
+      "note": "The ask is never your bank — it is your account. Codes to “speed the claim” hand over the loudspeaker used on your family next."
+    }
+  ]
 }

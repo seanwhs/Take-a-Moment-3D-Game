@@ -14,6 +14,9 @@ import { bestPauseStreak, bestRound, medalOf, savingsOf, totalLoss, unpromptedSa
 import { dailyStreak, dayKey, pickDaily } from '@/game/daily'
 import { buildRound } from '@/game/rapid'
 import { RADAR, RADAR_SEASON } from '@/game/radar'
+import { TOUR } from '@/game/tour'
+import { SEASONS, seasonOf } from '@/lib/seasons'
+import { reviveQueue, topicFreshness } from '@/lib/revive'
 import { START_SAVINGS, STAGES, flatChoices, type Choice, type Device, type Medal, type Outcome, type RoundCardResult, type RoundGuess, type RoundRecord, type Scenario } from '@/game/types'
 import { play, setSoundEnabled, stopRing, unlockAudio } from '@/game/audio'
 import { items, itemPath } from '@/lib/library'
@@ -306,6 +309,7 @@ export default function Play() {
   const { phase, scenarioId, results, hintShown, settings, attempts, daily, rounds, hellos, start, open, choose, retry, next, toMenu, resetAll, showHint, setSetting, markDaily, recordRound, petCat, firsts } = useGame()
   const [roundQueue, setRoundQueue] = useState<Scenario[] | null>(null)
   const [roundSummary, setRoundSummary] = useState<RoundRecord | null>(null)
+  const [season, setSeason] = useState<number>(seasonOf().month)
   const reduceMotion = useReducedMotion()
   const [webgl] = useState(hasWebGL)
   const scenario = scenarioById(scenarioId)
@@ -400,6 +404,9 @@ export default function Play() {
   const lastWrong = rounds.at(-1)?.wrong ?? []
   const bestScore = bestRound(rounds)
   const medal = medalOf(results, firsts, attempts, rounds, scenarios.length)
+  const tourDone = TOUR.filter((t) => results[t.room]).length
+  const nextStop = TOUR.find((t) => !results[t.room])
+  const currentStop = scenario ? TOUR.find((t) => t.room === scenario.id) : undefined
 
   function startRound() {
     unlockAudio()
@@ -601,6 +608,23 @@ export default function Play() {
               </section>
             )}
 
+            {tourDone < TOUR.length && (
+              <section className="bg-card rounded-2xl border-2 border-primary p-5 sm:p-6" aria-label="Guided first hour">
+                <div className="flex flex-wrap items-end justify-between gap-3">
+                  <div>
+                    <h3 className="font-display text-2xl font-extrabold">Your first hour here</h3>
+                    <p className="text-lg">A six-room walk, in the order the lessons build on each other — two of them are not scams at all, so the room teaches calm as well as doubt. {tourDone}/6 kept{nextStop ? ` · next: “${scenarioById(nextStop.room)?.title}”` : ' — the map is yours; stay as long as you like.'}</p>
+                  </div>
+                  <Button onClick={() => { if (nextStop) { play('tap'); start(nextStop.room) } }}>
+                    {tourDone === 0 ? 'Begin the walk' : 'Continue the walk'} <ArrowRight />
+                  </Button>
+                </div>
+                <ol className="mt-3 flex flex-wrap gap-1.5" aria-hidden>
+                  {TOUR.map((t) => <li key={t.room} className={cn('size-3 rounded-full', results[t.room] ? 'bg-go' : 'bg-secondary')} />)}
+                </ol>
+              </section>
+            )}
+
             <section className="bg-card flex flex-wrap items-center gap-4 rounded-2xl border-2 border-pause p-5 sm:p-6" aria-label="Rapid round">
               <span aria-hidden className="bg-pause-soft text-primary grid size-14 shrink-0 place-items-center rounded-full text-3xl">⚡</span>
               <div className="min-w-0 grow">
@@ -633,6 +657,48 @@ export default function Play() {
                   )
                 })}
               </ul>
+
+              {/* the scam year */}
+              <div className="mt-5 border-t-2 pt-4">
+                <p className="font-display text-xl font-bold">The scam year</p>
+                <p className="text-muted-foreground text-base">Every season turns the dial somewhere. Tap a month to read its weather, and sit in the rooms that practise it.</p>
+                <ol className="mt-3 flex flex-wrap gap-1.5" role="tablist" aria-label="Months of the scam year">
+                  {SEASONS.map((se) => (
+                    <li key={se.month}>
+                      <button type="button" role="tab" aria-selected={season === se.month} onClick={() => { play('tap'); setSeason(se.month) }} className={cn('flex flex-col items-center gap-0.5 rounded-lg border-2 px-2.5 py-1.5 text-sm font-bold cursor-pointer', season === se.month ? 'border-primary bg-primary text-primary-foreground' : 'bg-card hover:border-primary')}>
+                        <span>{se.label}</span>
+                        {seasonOf().month === se.month && <span aria-hidden className={cn('size-1.5 rounded-full', season === se.month ? 'bg-pause' : 'bg-stop')} title="this month right now" />}
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+                {(() => {
+                  const se = SEASONS.find((x) => x.month === season)!
+                  return (
+                    <div className="bg-pause-soft mt-3 rounded-xl border-2 border-pause p-4">
+                      <p className="font-display text-lg font-bold">{se.theme}{se.month === seasonOf().month && <span className="bg-stop ml-2 rounded-full px-2 py-0.5 text-xs font-bold text-white">live now</span>}</p>
+                      <p className="text-lg">{se.why}</p>
+                      <ul className="mt-2 flex flex-wrap gap-2">
+                        {se.rooms.map((rid) => {
+                          const sc = scenarios.find((x) => x.id === rid)
+                          return sc ? (
+                            <li key={rid}>
+                              <button type="button" onClick={() => { setRoundQueue(null); start(sc.id) }} className="bg-card rounded-full border-2 border-primary px-3 py-1 text-base font-bold cursor-pointer hover:bg-accent">{sc.title} →</button>
+                            </li>
+                          ) : null
+                        })}
+                      </ul>
+                    </div>
+                  )
+                })()}
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <Button variant="outline" onClick={() => {
+                    const q = reviveQueue(scenarios, topicFreshness(attempts, scenarios), 10)
+                    if (q.length) { unlockAudio(); play('tap'); setRoundQueue(q) }
+                  }}><RotateCcw /> Revive round — my fading tricks <ArrowRight /></Button>
+                  <p className="text-muted-foreground text-sm">A short round built only from the rooms whose lessons are getting old — the spacing effect, applied to your own record.</p>
+                </div>
+              </div>
             </section>
 
             <div className="flex flex-wrap items-center gap-2" aria-label="Filter scenarios">
@@ -681,6 +747,7 @@ export default function Play() {
           return (
             <section className="bg-card max-w-2xl space-y-4 rounded-2xl border-2 p-6 sm:p-8">
               <p className="text-muted-foreground text-lg font-semibold">{scenario.time} · {scenario.title}</p>
+              {currentStop && !result && <p className="bg-pause-soft rounded-xl border-2 border-pause p-3.5 text-lg">{currentStop.before}</p>}
               <h2 className="font-display text-3xl font-extrabold">{arrive}</h2>
               {show3D && <p className="text-lg">Tap the glowing device in the room, or use the button.</p>}
               {result && (
@@ -746,6 +813,7 @@ export default function Play() {
                 {result.outcome === 'risky' && <p className="text-lg font-medium">Being fooled does not mean you are foolish. This is practice, and now you know.</p>}
               </div>
 
+              {currentStop && <p className="bg-go-soft rounded-xl border-2 border-go p-4 text-lg font-medium">Tour note: {currentStop.after}</p>}
               <Escalation scenario={scenario} outcome={result.outcome} />
 
               <div className="bg-card space-y-4 rounded-2xl border-2 p-6">

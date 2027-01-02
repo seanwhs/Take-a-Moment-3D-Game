@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
-import { Download, FileUp, Gamepad2, GraduationCap, RotateCcw, ShieldCheck, Shapes, Timer } from 'lucide-react'
+import { ArrowRight, Download, FileUp, Gamepad2, GraduationCap, RotateCcw, ShieldCheck, Shapes, Timer } from 'lucide-react'
 import { achievements } from '@/modules/data'
 import { freshProgress, getProgress, lastDays, metricValue, type Progress } from '@/modules/progress'
 import { scenarios } from '@/game/scenarios'
 import { scenarioById } from '@/game/scenarios'
+import { topicFreshness } from '@/lib/revive'
 import { useGame } from '@/game/store'
 import { glossary, glossaryForFlag } from '@/lib/glossary'
 import { useTitle } from '@/lib/useTitle'
@@ -128,6 +129,8 @@ export default function ProgressPage() {
 
       <CoverageGrid />
 
+      <MemoryCare />
+
       <MasteryPanel />
 
       <section className="mt-8">
@@ -206,6 +209,46 @@ export default function ProgressPage() {
  * your latest outcome, dotted edge for the genuine ones (the room practises
  * calm, not just fear). Click any tile to sit in it again.
  */
+
+/**
+ * The spacing effect, shown honestly: which named tricks are still warm in the
+ * body, and which the calendar says are due for a five-minute revive.
+ */
+function MemoryCare() {
+  const { attempts } = useGame()
+  const fresh = topicFreshness(attempts, scenarios)
+  if (attempts.length === 0) return null
+  const counts = { warm: 0, settling: 0, fading: 0, revive: 0, unmet: 0 } as Record<string, number>
+  for (const f of fresh) counts[f.status]++
+  const need = fresh.filter((f) => f.status === 'revive' || f.status === 'fading')
+  const badge = (st: string) => st === 'warm' ? 'border-go bg-go-soft text-go' : st === 'settling' ? 'border-pause bg-pause-soft text-primary' : st === 'fading' ? 'border-stop/50 bg-stop-soft text-stop' : 'border-stop bg-stop text-white'
+  return (
+    <section className="mt-8 rounded-2xl border-2 bg-card p-6">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="font-display text-2xl font-bold">Memory care</h2>
+        <p className="text-muted-foreground font-semibold">{counts.warm} warm · {counts.settling} settling · {counts.fading} fading · {counts.revive} due to revive</p>
+      </div>
+      <p className="text-muted-foreground mt-1 text-lg">What a lesson is worth is a function of what you did after it. These clocks run on your own first-answers: green means recent, and the rest get older kindly — a fading trick is not a failure, it is a five-minute appointment.</p>
+      {need.length > 0 ? (
+        <>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {need.slice(0, 8).map((f) => (
+              <li key={f.id}>
+                <Link to={`/glossary?find=${encodeURIComponent(f.term)}`} className={cn('rounded-full border-2 px-3 py-1 text-base font-bold no-underline', badge(f.status))}>
+                  {f.term} · {f.staleDays}d {!f.lastSafe && '· last one slipped'}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link to="/play?revive=1" className="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 font-bold text-primary-foreground no-underline">Start a revive round <ArrowRight size={16} /></Link>
+        </>
+      ) : (
+        <p className="mt-4 text-lg">Nothing is overdue — the clocks are all young. A revive round will appear here the day a trick starts fading.</p>
+      )}
+    </section>
+  )
+}
+
 function CoverageGrid() {
   const { results: roomResults } = useGame()
   const sorted = [...scenarios].sort((a, b) => a.order - b.order)
